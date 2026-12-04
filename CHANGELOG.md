@@ -1,5 +1,18 @@
 # Changelog
 
+## REMO brand restored (branch design/restore-remo-brand)
+
+- Colours now follow remo.rw: deep green #0B4E1A, lime #88CD2C and blue #2DA0F3, on white and light grey. The beige page, the dark forest green and the pale lime are gone. Lime buttons carry deep green text, and blue is not used for text.
+- Headings use Open Sans and text uses Inter, self-hosted. Source Serif 4 and Schibsted Grotesk are removed, with their files and licences. Line heights are 1.15 or more for headings and 1.6 for text.
+- Sections alternate white and light grey, with one deep green band on Home and About, and a light green block for the Home contact prompt, the About quality section and the Contact form.
+- The Home hero is a full-width office photograph with a deep green gradient behind the text. On narrow screens the green covers the whole photograph so the text stays readable.
+- Home has a contact prompt at the end and short labels above three section titles.
+- Inner page heroes, the header and the footer use deep green, white and lime. The active navigation item has a lime underline.
+- Buttons are pill-shaped. Project rows, team profiles and logo tiles are white cards with 16 px corners and no shadow. Logos are shown in colour and sized by their proportions.
+- Form fields have 10 px corners and a lime focus ring.
+- The East Africa map uses the new lime.
+- The photographs, logos and icons are still missing: remo.rw could not be reached from the environment used for this work, so `tools/fetch-images.py` has not been run.
+
 ## Consultancy findings (branch improvements/consultancy-findings)
 
 ### Design
