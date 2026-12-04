@@ -11,7 +11,7 @@ index.html, about.html, ...  One file per page. Served without ".html" (/about, 
 privacy.html                 Privacy notice, linked from the form and the footer.
 assets/css/styles.css        All styles. Design tokens (colours, type, spacing) are at the top.
 assets/js/main.js            Menus, reveals, in-page navigation and the consultation form.
-assets/fonts/                Schibsted Grotesk and Source Serif 4 (SIL Open Font Licence).
+assets/fonts/                Open Sans and Inter, variable WOFF2 (SIL Open Font Licence).
 assets/img/                  photos/, logos/, brand/ and maps/.
 tools/fetch-images.py        One-off copy of images from the WordPress media library.
 vercel.json                  Clean URLs, redirects from the old WordPress addresses, headers.
