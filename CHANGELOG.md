@@ -1,59 +1,64 @@
 # Changelog
 
-## 2026-12-04: Design, motion and accessibility upgrade
-
-The baseline is the supplied static site, committed unchanged as the first commit.
+## Consultancy findings (branch improvements/consultancy-findings)
 
 ### Design
-- Moved to an editorial, institutional art direction: full-bleed sections with hairline rules instead of floating rounded panels; square-cornered buttons, cards and media; restrained use of lime as an accent.
-- Introduced a serif display face (Source Serif 4) for headings, statements, figures and article text, paired with the existing Schibsted Grotesk for interface and body copy.
-- Refined the palette into tokens: a warmer off-white page, a stone alternate band, an ink and muted text scale, and line colours. Added an input-border colour that meets 3:1 contrast.
-- Home:
-  - New hero with a serif headline and a numbered practice index along the bottom.
-  - The bento service cards became a ruled, numbered practice index.
-  - Facts became large serif figures.
-  - Project, partner, commitment and insight sections were restyled.
-  - Every section has a short numbered label.
-- Inner pages:
-  - A consistent page hero with breadcrumb and a stacked fact list.
-  - Numbered service and partner sections with sticky headings.
-  - A sticky in-page tab bar on Services and Partners.
-  - Ruled project, team and method layouts.
-  - Calmer long-form article typography.
-- Added a footer statement and CTA. Removed duplicated inline styles in favour of classes.
-- On the services page, the CTA no longer links to the page itself; it now points to projects.
+- Home has one still photograph beside the headline instead of a three-image slideshow with a dark overlay. The headline, text and buttons sit on the page colour and appear at once, without animation. The map card and the row of practice links under the hero are gone; "What we do" lists the practices.
+- Inner page heroes are about half their previous height. The background lines and the corner map are gone, and the facts on About, Partners and the case pages sit in one row.
+- Primary buttons are forest green. Lime is kept for small accents on dark backgrounds (the eyebrow on case pages, links and focus rings in dark areas, the arrow in a forest button). The call to action at the foot of each page is a ruled band on the page colour instead of a lime panel with a map.
+- The dot map appears on About and on Contact only. On Contact it is hidden below 900 px wide.
+- Removed the staggered reveals on the contact details and the curtain reveal on the Home photograph. Sections still fade in once as they scroll into view, except when reduced motion is set.
+- Removed the shadows under the header and the dropdown menus; a hairline rule remains.
+- Images that fail to load leave a plain panel instead of the map pattern.
+- Added styles for an SVG wordmark in the header and footer. README.md explains how to swap it in.
+- Removed about 170 unused selectors from the stylesheet, and the slideshow script.
 
-### Motion
-- Small motion system: shared durations and easings, and transform/opacity-only transitions.
-- Scroll reveals use a single `IntersectionObserver` with gentle sibling staggers. Image reveals use a lifting curtain, so lazy loading is unaffected.
-- Home slideshow:
-  - Uses one timer, which fixes the original's timer multiplying on tab switches.
-  - Pauses when the tab is hidden or the hero is scrolled away.
-  - Shows a progress indicator and a pause/play button.
-- Refined hover and focus states: underline draws on navigation, arrows nudge on buttons and rows, and the dropdown and mobile menu fade and slide.
-- The header gains a hairline and soft shadow once the page scrolls, detected by an observer instead of a scroll listener.
-- `prefers-reduced-motion` is respected everywhere. Nothing is hidden or animated, there is no smooth scrolling, and the slideshow does not auto-advance.
+### Copy
+- Rewrote the copy on every page in British English, without the phrases the copy standard rules out and without dashes.
+- Home opens with what REMO does, for whom, where and since when. Its two buttons are "Discuss an assignment" and "See our work".
+- "Why REMO" on Home is three statements, each tied to a fact on the site: the founding year, the 51 organisations on the clients and partners page, and the named team on About.
+- Each page ends with its own call to action. Projects and the case pages ask for terms of reference.
+- "Request a consultation" appears only in the header. Each page has one other contact link at most.
+- Unpublished the article "Why monitoring and evaluation matters". It had no author. Removed the News page and the News link from the menu and footer. Their addresses redirect to Home and to the monitoring and evaluation section of Services.
+- The page heroes on Contact and the privacy notice use the same layout as the other inner pages.
 
-### Responsiveness
-- Checked at 1440, 1280, 768, 390 and 360 px with no horizontal overflow.
-- Full-screen mobile menu with large tap targets and a page-scroll lock; it closes on Escape, on an outside click and on breakpoint change.
-- Layouts reflow deliberately at each breakpoint: hero index, practice rows, facts, team, method steps, logo walls, article layout and contact form.
+### Structure
+- Each project has a case page under `/projects/`, with slots for client, funder, location, period, role, question, methods, deliverables, use of findings and practice lead. Only confirmed fields are shown.
+- Projects is now an assignment table that links to the case pages.
+- Clients are separated from consortium and subcontracting partners and regrouped. World Vision, VSO and Norwegian People's Aid sit with international NGOs, Unilever with the private sector, and AFR with Rwandan organisations.
+- Services list, for each practice, the questions clients bring, the methods and example assignments. Baselines, midlines and endlines have their own section. Project planning has become programme design and management (theory of change, results frameworks, workplans).
+- About carries the rewritten vision and mission and the one copy of "How an assignment runs". The copies on Home, Services and Projects are gone. History, quality assurance and company details are in place but hidden until REMO supplies them.
+- Team members use a profile layout with monograms and hidden slots for expertise, qualifications and languages.
+- The footer drops the slogan and the second call to action, and links to the privacy notice.
+- `.vercelignore` keeps the tools and the Markdown notes off the public site.
 
-### Accessibility
-- **Contact form:**
-  - A single polite status summary replaces many `role="alert"` regions.
-  - Focus moves to the first invalid field.
-  - There is a `<noscript>` fallback with email and phone.
-- **Honest form outcome:** the success state no longer says "Request sent". The form opens a pre-filled email and explains that nothing is sent until the visitor presses Send.
-- Copy-link now reports real success or failure (the original always claimed success) and announces the result.
-- External links that open new tabs say so to screen readers. Links to articles hosted on WordPress are labelled "Read on remo.rw".
-- Fixed heading order on the projects page, plus invalid markup (`address` inside `strong`) and a misused `aria-label`.
-- Visible focus rings throughout, and a skip link that slides in.
-- Contrast checked for all text and token pairs (AA). The hero practice bar background is strengthened.
-- Broken remote images no longer show broken-image icons or alt-text boxes; frames fall back to a brand surface and partner logos to names.
+### Launch foundations
+- Pages are served at clean addresses (`/about`, `/services`) and `vercel.json` redirects the old WordPress addresses to them.
+- Canonical URLs, Open Graph URLs, structured data and share links use `https://remo.rw`. Every page carries `noindex` until launch.
+- Added `robots.txt`, `sitemap.xml` and a favicon link.
+- Images now load from `assets/img/` (photos, logos, brand, maps), with WebP and a JPEG or PNG fallback. `tools/fetch-images.py` copies them from the WordPress media library and corrects their dimensions. The photos are declared at their real 1600 × 900 size.
+- Titles are under 60 characters and lead with the key term. Descriptions are 150 to 160 characters. About and Services each use a different office photo as their share image.
+- Fixed the heading levels of the method steps on Projects.
+- Added `.htmlvalidate.json` and `.stylelintrc.json` so the checks can be repeated.
 
-### Technical
-- Self-hosted fonts (SIL OFL, licence files included) with preloading and metric-matched fallbacks; the Google Fonts dependency is removed.
-- Rewrote `main.js` as dependency-free progressive enhancement. A head guard keeps content visible if the script fails.
-- HTML validates with html-validate (recommended preset, stylistic rules off), CSS passes stylelint-config-standard (ordering rules off), and there are no console errors on any page.
-- Added `README.md` (local run, deployment status, pre-launch decisions, form backend options) and this changelog.
+### Consultation form
+- The form posts to the address in `data-endpoint`. It thanks the visitor only after the endpoint confirms receipt. If sending fails, it shows the email address and phone number. Without JavaScript it falls back to email.
+- Added optional fields for a deadline and a terms of reference file (PDF or Word, up to 5 MB).
+- Service links preselect the service in the form.
+- Added a privacy notice, linked under the form and in the footer.
+- Removed the Google Maps embed, which searched for the street rather than the office. The address and a directions link remain.
+- The Home page now has a contact band instead of a second copy of the form.
+
+### Credibility
+- Removed stock photographs, including the globe image used for the Volcanoes National Park study. Article cards are now text-only.
+- Removed the 21 and 22 December 2025 dates from the projects. They were WordPress publishing dates, not project dates. A hidden slot shows the real period once it is supplied.
+- Removed the "Real impact stories" from the article, the two articles that only exist on WordPress, and the vision quote and commitments block from Home.
+- Labelled the Trócaire logo and listed every unconfirmed logo in CONTENT-NEEDED.md.
+
+## Earlier work
+
+- **Redesign (branch claude/peaceful-gauss-halk4w).**
+  - Editorial layout with a serif display face, self-hosted fonts and a token-based colour palette.
+  - Restrained scroll motion that respects reduced-motion settings.
+  - Accessibility fixes: skip link, labelled fields, focus management, contrast and honest form wording.
+- **Baseline.** The site as supplied, committed unchanged.

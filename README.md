@@ -1,81 +1,113 @@
-# Research Moguls (REMO): website
+# Research Moguls (REMO) website
 
-A static, multi-page website for Research Moguls (REMO), a research, monitoring and evaluation, and advisory consultancy based in Kigali and working across Rwanda, Uganda, Kenya and Burundi.
+The website of Research Moguls (REMO), a research, evaluation and advisory firm in Kigali. It is plain HTML, CSS and JavaScript: no framework, no build step and no runtime dependencies.
 
-It is plain HTML, CSS and JavaScript. There is no framework, no build step and no package dependencies.
+Content that REMO still has to supply (facts, photos, permissions) is tracked in [CONTENT-NEEDED.md](CONTENT-NEEDED.md). Nothing in that list appears on the site until it is supplied.
 
-## Structure
+## Files
 
 ```
-index.html                  Home
-about.html                  Who we are (vision, mission, presence, team)
-services.html               Services (four practice areas)
-projects.html               Projects
-partners.html               Partners (51 organisations in 6 categories)
-news.html                   News & insights
-news-why-me-matters.html    Article: why M&E matters
-contact.html                Contact details, consultation form, office map
-assets/css/styles.css       Shared stylesheet (design tokens at the top)
-assets/js/main.js           Shared script (progressive enhancement only)
-assets/fonts/               Self-hosted Schibsted Grotesk + Source Serif 4 (SIL OFL 1.1)
-assets/img/east-africa-dots.svg   Dot-matrix map of East Africa
+index.html, about.html, ...  One file per page. Served without ".html" (/about, /services).
+privacy.html                 Privacy notice, linked from the form and the footer.
+assets/css/styles.css        All styles. Design tokens (colours, type, spacing) are at the top.
+assets/js/main.js            Menus, reveals, in-page navigation and the consultation form.
+assets/fonts/                Schibsted Grotesk and Source Serif 4 (SIL Open Font Licence).
+assets/img/                  photos/, logos/, brand/ and maps/.
+tools/fetch-images.py        One-off copy of images from the WordPress media library.
+vercel.json                  Clean URLs, redirects from the old WordPress addresses, headers.
+robots.txt, sitemap.xml      For search engines. Update sitemap.xml when you add a page.
+CONTENT-NEEDED.md            What REMO still needs to supply.
 ```
 
-## Run locally
+## Run it locally
 
-Serve the folder over HTTP from the project root:
+The site uses clean URLs (`/about` rather than `/about.html`), so use a server that understands them:
 
 ```bash
-python3 -m http.server 8000
+npx serve .
 ```
 
-Then open <http://localhost:8000/>.
+Then open the address it prints, usually <http://localhost:3000>.
 
-Opening the files directly (`file://`) mostly works, but browsers block the self-hosted web fonts over `file://`, so the pages fall back to system fonts. Use a local server to see the real typography.
+## Deploy
 
-## Deploying
+The site is deployed on Vercel from this repository. Vercel reads `vercel.json`:
 
-The site is ready for any static host: upload the whole folder with `index.html` at the web root and keep `assets/` beside the HTML files. There is nothing to build.
+- `cleanUrls` serves `about.html` at `/about`.
+- `trailingSlash: false` sends `/services/` to `/services`.
+- `redirects` send the old WordPress addresses (`/who-we-are/`, `/our-partners/`, `/our-projects/` and so on) to the new pages.
 
-**Current status.** No hosting provider or deployment workflow is configured in this repository. There is no Netlify, Vercel or GitHub Pages configuration, and no CI. The work is pushed to GitHub, but it is not published anywhere. Decide the items below before this replaces anything live.
+There is no build command and the output directory is the repository root.
 
-### Before going live: decisions for the site owner
+### Before launch on remo.rw
 
-1. **The live domain runs WordPress.** Canonical URLs, Open Graph URLs and structured data point to `https://remo.rw/…` using WordPress-style paths (for example `/who-we-are/`, `/services/`). This package uses file names (`about.html`, `services.html`). If this static site replaces the WordPress site at remo.rw, do one of the following:
-   - configure the host to serve these files at the existing paths (rewrites or redirects from `/who-we-are/` to `about.html`, and so on), **or**
-   - update every `<link rel="canonical">`, `og:url` and JSON-LD `url` to the new addresses.
+1. **Images.** Run the image tool once, on a machine that can reach remo.rw, and commit the result:
 
-   Do not deploy over the WordPress installation until this is settled.
-2. **Images, logos and favicons are hotlinked from the WordPress media library** (`https://remo.rw/wp-content/uploads/…`). If WordPress is removed, they will disappear. Download them into `assets/img/` and update the `src` attributes first. The site degrades gracefully if they fail to load (see below), but it should not ship that way.
-3. **Two articles live only on WordPress.** On the home and news pages, "Building Stronger Institutions…" and "The Power of Evidence-Based Research…" link to remo.rw and are labelled "Read on remo.rw". Port them, or keep WordPress reachable for them.
-4. **The contact form has no backend** (see the next section).
-5. **Sitemap and robots.txt** are not included, because the final URL structure depends on decision 1. Add them once the URLs are final.
+   ```bash
+   python3 -m pip install Pillow
+   python3 tools/fetch-images.py
+   ```
 
-## Contact form
+   It downloads each image listed in `tools/image-sources.json` and writes resized JPEG, PNG and WebP files into `assets/img/`. It also writes `favicon.ico`. Then it corrects the `width` and `height` attributes in the HTML to match. Until it has run, pages show the organisation's name in place of each logo and a plain green panel in place of each photo.
+2. **Form.** Put the form service's URL in `data-endpoint` on the form in `contact.html` (see below).
+3. **Indexing.** Remove `<meta name="robots" content="noindex">` from every page. Also remove the `X-Robots-Tag` header from `vercel.json`. Both stop search engines indexing the preview.
+4. **Domain.** Point remo.rw at Vercel only once the WordPress site is no longer needed. Canonical URLs, Open Graph URLs, structured data and the sitemap already use `https://remo.rw`.
 
-There is no server, so the form does not send anything by itself. After validation it opens the visitor's own email app with a pre-filled message to `info@researchmogulsea.com`. The visitor still has to press Send. The page says this before and after submitting, and offers "Open email again", "Copy message" and "Start over". Without JavaScript, a note shows the email address and phone number instead.
+## Hidden slots
 
-To receive submissions directly, connect a form service or endpoint (for example Formspree, Netlify Forms or your own API). Then:
+Some sections are already in the HTML but carry the `hidden` attribute because REMO has not yet supplied the content. Examples are a project's client, funder and period, a person's expertise, and the About page's quality assurance, history and company details. To publish one, fill in the text and delete `hidden` from that element (and from its parent section if the parent is hidden too). CONTENT-NEEDED.md says what each slot needs.
 
-1. Add `action` and `method` to the `<form>` elements in `index.html` and `contact.html`.
-2. In `assets/js/main.js`, in the "Consultation forms" block, replace the `mailto:` hand-off with a `fetch()` POST.
-3. Change the success text to a real "Request sent" confirmation only after the endpoint has been tested.
+## Add a project
 
-## How the front end works
+1. Copy `projects/volcanoes-national-park-baseline.html` to `projects/<short-name>.html`.
+2. In the `<head>`, change the `<title>` (under 60 characters, key term first), the description (150 to 160 characters), `canonical`, `og:url`, `og:title`, `og:description` and the breadcrumb in the JSON-LD.
+3. In the page hero, change the type of work (the line above the heading), the heading and the breadcrumb. In the facts list (Client, Funder, Location, Period, REMO's role, Practice lead), fill in each confirmed `<dd>` and delete `hidden` from its `<div>`.
+4. Fill in the sections you have (The question, Methods and sample, Deliverables, How the findings were used) and delete `hidden` from each one and from `<div class="section case-body">`.
+5. Add a row to the table in `projects.html`, and add the project to "Other assignments" on the other case pages.
+6. Add the address to `sitemap.xml`.
 
-- **Design tokens** (colour, type, spacing, radii, motion) are the CSS custom properties at the top of `styles.css`.
-- **Typography:** Source Serif 4 for headings and long-form reading, and Schibsted Grotesk for interface and body text. Both are self-hosted and preloaded, with metric-adjusted fallbacks to limit layout shift.
-- **Motion:**
-  - Elements marked `data-reveal` fade and rise into view once, triggered by an `IntersectionObserver`. `data-reveal="media"` lifts a curtain off an image.
-  - `data-reveal-group` staggers the children of an element.
-  - Content is only hidden once JavaScript has loaded (`html.js`). An inline guard un-hides everything if `main.js` fails.
-  - With `prefers-reduced-motion: reduce`, nothing is hidden, animated or auto-advanced.
-- **Home slideshow:** advances every 7 seconds with a single timer. It pauses when the tab is hidden or the hero is off-screen, and has a visible pause/play button.
-- **In-page navigation:** `data-spy` on a `.jump` nav (services, partners) highlights the section in view. The article table of contents works the same way.
-- **Image fallbacks:** a remote image that fails is hidden. Its frame shows the brand dot-map surface, and partner logos show the organisation name.
+Publish only what the client has agreed can be public.
 
-## Content notes
+## Add a team member
 
-- Team photos are not available, so monograms stand in. Replace them with portraits when they exist.
-- Several partner logo entries carry `<!-- VERIFY -->` comments inherited from the source. Confirm the logo files and organisation names.
-- Testimonials on the old site were placeholder text and are intentionally not reproduced.
+In `about.html`, copy an `<li class="profile">` inside the Leadership or Associate consultants list and change the initials, name and role. With a portrait, replace `<span class="monogram" ...>AB</span>` with `<img class="portrait" src="/assets/img/team/<name>.jpg" width="128" height="128" alt="">`. Use a square image at least 128 px across. Leave the `alt` empty, because the name is already next to it. Fill in the Expertise, Qualifications and Languages slots as described above. Publish a person's details only with their consent.
+
+## Replace the logo with the SVG wordmark
+
+The header and footer currently use the square REMO mark as a PNG. When REMO supplies the original wordmark as an SVG (do not redraw it):
+
+1. Save it as `assets/img/brand/remo-wordmark.svg`.
+2. In the header of every page, replace everything inside `<a class="brand" href="/">` (the `<picture>` and the `<span class="brand-text">`) with:
+
+   ```html
+   <img class="brand-wordmark" src="/assets/img/brand/remo-wordmark.svg" width="W" height="H" alt="Research Moguls (REMO)">
+   ```
+
+   W and H are the width and height from the SVG's `viewBox`. The stylesheet sets the height to 36 px and keeps the proportions.
+3. In the footer of every page, add `logo-tile--wordmark` to the class of `<a class="logo-tile">` and replace its `<picture>` with the same `<img>`, but with `alt=""`, because the link already has a label.
+
+The header and footer are identical on every page, so a find and replace across the HTML files does both.
+
+## Consultation form
+
+The form in `contact.html` posts to the URL in its `data-endpoint` attribute, as `multipart/form-data` (so the terms of reference file is included). Any service that accepts a multipart POST and returns a 2xx status works, for example Formspree or Basin.
+
+- The thank-you message ("Thank you. Your request has reached our team.") appears only after the endpoint returns a 2xx status.
+- If the endpoint is empty, the request fails or the network is down, the visitor sees REMO's email address and phone number, and can copy their answers.
+- Without JavaScript, the form falls back to its `mailto:` action.
+- `?service=market-research` (or any option value) in the link preselects the service.
+
+## Checks
+
+```bash
+npx html-validate "*.html" "projects/*.html"
+npx -p stylelint -p stylelint-config-standard stylelint "assets/css/*.css"
+```
+
+Both read their settings from `.htmlvalidate.json` and `.stylelintrc.json` in the repository.
+
+## Writing for the site
+
+- British English. Facts over adjectives.
+- No em or en dashes in copy, titles or alt text. Write ranges as "2025 to 2030".
+- Do not publish a client, project, date, figure or qualification that REMO has not confirmed. Add it to CONTENT-NEEDED.md instead.

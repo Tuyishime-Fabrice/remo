@@ -1,0 +1,333 @@
+[
+ {
+  "url": "https://remo.rw/wp-content/uploads/2026/06/PXL_20260205_091442690.NIGHT_.RAW-01.COVER2_.jpg-1-scaled.jpeg",
+  "out": "photos/office-01",
+  "kind": "photo"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2026/06/PXL_20260205_122322079.NIGHT_.RAW-01.COVER2_.jpg-1-scaled.jpeg",
+  "out": "photos/office-02",
+  "kind": "photo"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2026/06/PXL_20260205_091512281.NIGHT_.RAW-01.COVER2_.jpg-1-scaled.jpeg",
+  "out": "photos/office-03",
+  "kind": "photo"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/cropped-image-removebg-preview.png",
+  "out": "brand/remo-mark",
+  "kind": "mark"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/09/Untitled-500-x-500-px-300x300.png",
+  "out": "brand/icon",
+  "kind": "icon"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/06113013_unlogo-300x169.jpg",
+  "out": "logos/united-nations",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/download.png",
+  "out": "logos/undp",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/ILO-2022-1000x392-1-300x118.png",
+  "out": "logos/ilo",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/World-Health-Organization-WHO-Logo-300x169.png",
+  "out": "logos/who",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/unwomen_logo-300x91.png",
+  "out": "logos/un-women",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/united-nations-industrial-development-organization-unido-vector-logo-300x167.png",
+  "out": "logos/unido",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/UNFPA_logo.svg",
+  "out": "logos/unfpa",
+  "kind": "logo",
+  "fmt": "svg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/UNICEF_Logo-300x75.png",
+  "out": "logos/unicef",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/International_Organization_for_Migration_logo.svg",
+  "out": "logos/iom",
+  "kind": "logo",
+  "fmt": "svg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/ECA_logo_ENG_short-1.jpg",
+  "out": "logos/eca",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/USAID-Identity.svg-300x90.png",
+  "out": "logos/usaid",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/600-300x108.png",
+  "out": "logos/fcdo",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/DFAT.gif",
+  "out": "logos/dfat",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/gac-logo-300x92.jpg",
+  "out": "logos/global-affairs-canada",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/gizlogo-unternehmen-de-rgb-300-300x125.jpg",
+  "out": "logos/giz",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/images-5.png",
+  "out": "logos/sida",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/images-6.png",
+  "out": "logos/sdc",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/images-7.png",
+  "out": "logos/norwegian-peoples-aid",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/World-Bank-Logo-300x169.jpg",
+  "out": "logos/world-bank",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/tmea2_0-300x192.png",
+  "out": "logos/trademark-africa",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/AUHF-blog_featured-image_Access-to-Finance-Rwanda-1024x341-1-300x100.jpg",
+  "out": "logos/afr",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/African_Wildlife_Foundation_logo.svg",
+  "out": "logos/african-wildlife-foundation",
+  "kind": "logo",
+  "fmt": "svg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/Alt_KTK_Foundation_Black-36ib27m6h2167b6kxjw074-300x150.jpg",
+  "out": "logos/kvinna-till-kvinna-foundation",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/Westminster_Foundation_for_Democracy.svg-300x115.png",
+  "out": "logos/westminster-foundation-for-democracy",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/clogo4-300x85.webp",
+  "out": "logos/fsd-uganda",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/images.jpeg",
+  "out": "logos/fsd-kenya",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/logo-h-300x65.png",
+  "out": "logos/paris21",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/images-8.png",
+  "out": "logos/pact",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/logo-rwanda-nisr-transparent_0-300x127.png",
+  "out": "logos/nisr",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/rgb_logo.jpg",
+  "out": "logos/rgb",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/images-1.jpeg",
+  "out": "logos/naeb",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/RDB_logo-300x62.png",
+  "out": "logos/rdb",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/minecofin_bg-300x159.png",
+  "out": "logos/minecofin",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/Ministry-Of-Ict-And-Innovation-768x456-1-300x178.png",
+  "out": "logos/minict",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/Logo-NEC-300x76.png",
+  "out": "logos/nec",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/trainingintro-300x132.png",
+  "out": "logos/bdf",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/Unilever-Symbol-300x169.png",
+  "out": "logos/unilever",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/images-9-1.png",
+  "out": "logos/jali",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/Ex0Mm-_W8AkKUZ9.png",
+  "out": "logos/psf",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/FfRGhIfWAAAtfzH-300x100.jpg",
+  "out": "logos/ejo-heza",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/images-2.png",
+  "out": "logos/adam-smith-international",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/images-4-300x86.jpeg",
+  "out": "logos/university-of-melbourne",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/OPM-Logo-300x94.png",
+  "out": "logos/opm",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/itad-limited-logo-vector-300x167.png",
+  "out": "logos/itad",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/social-image-2-300x157.jpg",
+  "out": "logos/dai",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/images-11.png",
+  "out": "logos/fcg",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/cidt-logo-full-300x88.jpg",
+  "out": "logos/cidt",
+  "kind": "logo",
+  "fmt": "jpg"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/images-1.png",
+  "out": "logos/world-vision",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/IMBUTO-FOUNDATION-LOGO-PNG-June-2017-1-e1670829251457-1-300x212.png",
+  "out": "logos/imbuto-foundation",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/images-12.png",
+  "out": "logos/vso",
+  "kind": "logo",
+  "fmt": "png"
+ },
+ {
+  "url": "https://remo.rw/wp-content/uploads/2025/12/new_logo_b-300x112.png",
+  "out": "logos/trocaire",
+  "kind": "logo",
+  "fmt": "png"
+ }
+]
