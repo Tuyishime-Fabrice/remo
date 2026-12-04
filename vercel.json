@@ -1,0 +1,30 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/who-we-are", "destination": "/about", "permanent": true },
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/our-partners", "destination": "/partners", "permanent": true },
+    { "source": "/our-projects", "destination": "/projects", "permanent": true },
+    { "source": "/contact-2", "destination": "/contact", "permanent": true },
+    { "source": "/elementor-121", "destination": "/", "permanent": true },
+    { "source": "/why-monitoring-and-evaluation-me-is-key-to-sustainable-development-in-east-africa", "destination": "/news-why-me-matters", "permanent": true },
+    { "source": "/building-stronger-institutions-through-monitoring-evaluation-me", "destination": "/news", "permanent": true },
+    { "source": "/the-power-of-evidence-based-research-in-driving-sustainable-development-in-east-africa", "destination": "/news", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

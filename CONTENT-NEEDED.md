@@ -8,6 +8,8 @@ Status values: Needed, Supplied, Published.
 
 | Item | Page and section | What is needed | Why it matters | Status |
 |---|---|---|---|---|
+| Image files | All pages | Run `python3 tools/fetch-images.py` on a machine that can reach remo.rw (this environment could not), then commit `assets/img/` and `favicon.ico`. Alternatively, send the original files: the three office photos (PXL_20260205_091442690, _122322079, _091512281), the REMO mark, the square icon and the 51 partner logos. | Until then every photo and logo is missing and the favicon returns 404. | Needed |
+| Photo descriptions | Home hero and About photo | Confirm what each office photo shows, so the alt text can describe it accurately. Current text: "REMO consultants working together" and "REMO team members during a working session", carried over from the supplied site. | Screen-reader users rely on the description. | Needed |
 | Testimonials | Home | Two or three short quotes from named clients, with written permission to publish the name, title and organisation. The old site's testimonials were placeholder text and have been removed. | Third-party statements carry more weight than our own claims. | Needed |
 
 ## Contact

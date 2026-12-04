@@ -770,7 +770,7 @@ a.quick:hover strong{color:var(--green)}
 
 /* 18. CTA BAND -------------------------------------------- */
 .cta-band{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:32px 64px;align-items:end;padding:clamp(36px,5vw,72px);border-radius:var(--r-md);background:var(--lime);color:var(--forest-deep);position:relative;overflow:hidden;isolation:isolate}
-.cta-band::after{content:"";position:absolute;right:-60px;top:-40px;width:340px;height:300px;z-index:-1;opacity:.16;background:url("../img/east-africa-dots.svg") center/contain no-repeat;filter:brightness(0)}
+.cta-band::after{content:"";position:absolute;right:-60px;top:-40px;width:340px;height:300px;z-index:-1;opacity:.16;background:url("../img/maps/east-africa-dots.svg") center/contain no-repeat;filter:brightness(0)}
 .cta-band h2{font-family:var(--font-serif);font-size:var(--fs-2xl);font-weight:500;letter-spacing:-.018em;line-height:1.08;max-width:18ch}
 .cta-band p{margin-top:18px;max-width:54ch;color:#26402F}
 .cta-band .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -822,7 +822,7 @@ a.quick:hover strong{color:var(--green)}
    Remote images that fail to load are hidden; their frames keep a
    quiet brand surface instead of a broken-image icon. */
 img.img-failed{visibility:hidden}
-.media-failed{background-color:var(--forest)!important;background-image:url("../img/east-africa-dots.svg")!important;background-repeat:no-repeat!important;background-position:110% 120%!important;background-size:70% auto!important}
+.media-failed{background-color:var(--forest)!important;background-image:url("../img/maps/east-africa-dots.svg")!important;background-repeat:no-repeat!important;background-position:110% 120%!important;background-size:70% auto!important}
 .brand img.img-failed,.logo-tile img.img-failed,.vision figcaption img.img-failed{display:none}
 .logo-tile.media-failed{background:#fff!important}
 .logo-tile.media-failed::after{content:"REMO";font-weight:700;letter-spacing:.08em;color:var(--forest);font-size:.875rem}
