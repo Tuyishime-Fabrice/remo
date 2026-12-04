@@ -2,6 +2,16 @@
 
 ## Consultancy findings (branch improvements/consultancy-findings)
 
+### Structure
+- Each project has a case page under `/projects/`, with slots for client, funder, location, period, role, question, methods, deliverables, use of findings and practice lead. Only confirmed fields are shown.
+- Projects is now an assignment table that links to the case pages.
+- Clients are separated from consortium and subcontracting partners and regrouped. World Vision, VSO and Norwegian People's Aid sit with international NGOs, Unilever with the private sector, and AFR with Rwandan organisations.
+- Services list, for each practice, the questions clients bring, the methods and example assignments. Baselines, midlines and endlines have their own section. Project planning has become programme design and management (theory of change, results frameworks, workplans).
+- About carries the rewritten vision and mission and the one copy of "How an assignment runs". The copies on Home, Services and Projects are gone. History, quality assurance and company details are in place but hidden until REMO supplies them.
+- Team members use a profile layout with monograms and hidden slots for expertise, qualifications and languages.
+- The footer drops the slogan and the second call to action, and links to the privacy notice.
+- `.vercelignore` keeps the tools and the Markdown notes off the public site.
+
 ### Launch foundations
 - Pages are served at clean addresses (`/about`, `/services`) and `vercel.json` redirects the old WordPress addresses to them.
 - Canonical URLs, Open Graph URLs, structured data and share links use `https://remo.rw`. Every page carries `noindex` until launch.

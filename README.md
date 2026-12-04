@@ -53,6 +53,25 @@ There is no build command and the output directory is the repository root.
 3. **Indexing.** Remove `<meta name="robots" content="noindex">` from every page. Also remove the `X-Robots-Tag` header from `vercel.json`. Both stop search engines indexing the preview.
 4. **Domain.** Point remo.rw at Vercel only once the WordPress site is no longer needed. Canonical URLs, Open Graph URLs, structured data and the sitemap already use `https://remo.rw`.
 
+## Hidden slots
+
+Some sections are already in the HTML but carry the `hidden` attribute because REMO has not yet supplied the content. Examples are a project's client, funder and period, a person's expertise, and the About page's quality assurance, history and company details. To publish one, fill in the text and delete `hidden` from that element (and from its parent section if the parent is hidden too). CONTENT-NEEDED.md says what each slot needs.
+
+## Add a project
+
+1. Copy `projects/volcanoes-national-park-baseline.html` to `projects/<short-name>.html`.
+2. In the `<head>`, change the `<title>` (under 60 characters, key term first), the description (150 to 160 characters), `canonical`, `og:url`, `og:title`, `og:description` and the breadcrumb in the JSON-LD.
+3. In the page hero, change the type of work (the line above the heading), the heading and the breadcrumb. In the facts list (Client, Funder, Location, Period, REMO's role, Practice lead), fill in each confirmed `<dd>` and delete `hidden` from its `<div>`.
+4. Fill in the sections you have (The question, Methods and sample, Deliverables, How the findings were used) and delete `hidden` from each one and from `<div class="section case-body">`.
+5. Add a row to the table in `projects.html`, and add the project to "Other assignments" on the other case pages.
+6. Add the address to `sitemap.xml`.
+
+Publish only what the client has agreed can be public.
+
+## Add a team member
+
+In `about.html`, copy an `<li class="profile">` inside the Leadership or Associate consultants list and change the initials, name and role. With a portrait, replace `<span class="monogram" ...>AB</span>` with `<img class="portrait" src="/assets/img/team/<name>.jpg" width="128" height="128" alt="">`. Use a square image at least 128 px across. Leave the `alt` empty, because the name is already next to it. Fill in the Expertise, Qualifications and Languages slots as described above. Publish a person's details only with their consent.
+
 ## Consultation form
 
 The form in `contact.html` posts to the URL in its `data-endpoint` attribute, as `multipart/form-data` (so the terms of reference file is included). Any service that accepts a multipart POST and returns a 2xx status works, for example Formspree or Basin.
