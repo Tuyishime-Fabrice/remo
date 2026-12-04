@@ -20,8 +20,9 @@ Status values: **Needed** (not yet supplied), **Supplied** (received, not yet on
 
 | Item | Page and section | What is needed | Why it matters | Status |
 |---|---|---|---|---|
+| "Why REMO" statements | Home, Why REMO | Each statement rests on a fact listed elsewhere in this file: the founding year (Site-wide), the client and partner relationships (Clients and partners) and the team consent (About). If any of these changes, change the statement too. | A claim on Home must hold up when a reader checks it. | Needed |
 | Vision statement | Home, former "Our vision" quote | Removed from Home. The vision now appears on About only. | The same statement was repeated on two pages. | Published |
-| Photography for cards | Home, News and insights | REMO's own photographs of fieldwork, workshops or the team, if image-led cards are wanted. Stock photos have been removed and the cards are text-only. | Stock images of strangers undermine a firm whose product is first-hand evidence. | Needed |
+| Photography for assignments | Home, Recent assignments; Projects | REMO's own photographs of fieldwork, workshops or the team, if image-led listings are wanted. Stock photos have been removed and the listings are text-only. | Stock images of strangers undermine a firm whose product is first-hand evidence. | Needed |
 
 ## About
 
@@ -66,12 +67,15 @@ Status values: **Needed** (not yet supplied), **Supplied** (received, not yet on
 | Swiss Agency for Development and Cooperation | Clients and partners, Donors and development agencies | Confirm that `images-6.png` is the SDC logo. | The name was not labelled on the old site. | Needed |
 | Logo files inferred from the saved page | Clients and partners | Confirm these files exist in the WordPress media library: `UNFPA_logo.svg`, `International_Organization_for_Migration_logo.svg`, `DFAT.gif`, `African_Wildlife_Foundation_logo.svg`, `rgb_logo.jpg`, `images-9-1.png`. | If a file does not exist, the page shows the organisation's name instead of the logo. | Needed |
 
-## News and insights
+## Articles
+
+The News page and its one article have been taken down. Their addresses redirect to Home and to the monitoring and evaluation section of Services. The article text is in the git history (`news-why-me-matters.html` before the commit "Rewrite site copy and unpublish the unsigned article").
 
 | Item | Page and section | What is needed | Why it matters | Status |
 |---|---|---|---|---|
-| "Real impact stories" claims | Article: Why monitoring and evaluation matters | Removed. To restore them, confirm each assignment, its year and REMO's role, and get the client's permission: Rwanda Governance Board (evaluation of decentralisation frameworks); UNICEF and WHO (child protection and community health programmes); MINAGRI (agricultural extension and value chain research). Confirmed items can become case pages instead. | Unsourced client claims are the first thing a procurement reviewer checks. | Needed |
-| Two WordPress-only articles | Home, News and the article page | The full text of "Building Stronger Institutions Through Monitoring & Evaluation (M&E)" and "The Power of Evidence-Based Research in Driving Sustainable Development in East Africa", if they should be kept. The links to remo.rw have been removed because those pages will disappear when WordPress is retired. Their old addresses now redirect to the News page. | Links to pages that will stop existing. | Needed |
+| Author for "Why monitoring and evaluation matters" | Article, unpublished | A named REMO practitioner willing to sign it, who rewrites it from their own work: one assignment (with the client's permission), what was measured, what was found and what changed. Without an author it stays unpublished. | An unsigned general article adds nothing a procurement reviewer can check. A signed practitioner piece shows who REMO's experts are. | Needed |
+| "Real impact stories" claims | Article, removed section | To restore them, confirm each assignment, its year and REMO's role, and get the client's permission: Rwanda Governance Board (evaluation of decentralisation frameworks); UNICEF and WHO (child protection and community health programmes); MINAGRI (agricultural extension and value chain research). Confirmed items can become case pages instead. | Unsourced client claims are the first thing a procurement reviewer checks. | Needed |
+| Two WordPress-only articles | Former News page | The full text of "Building Stronger Institutions Through Monitoring & Evaluation (M&E)" and "The Power of Evidence-Based Research in Driving Sustainable Development in East Africa", with an author, if they should be kept. Their old addresses now redirect to the monitoring and evaluation section of Services. | Links to pages that will stop existing when WordPress is retired. | Needed |
 
 ## Contact
 

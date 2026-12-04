@@ -2,6 +2,15 @@
 
 ## Consultancy findings (branch improvements/consultancy-findings)
 
+### Copy
+- Rewrote the copy on every page in British English, without the phrases the copy standard rules out and without dashes.
+- Home opens with what REMO does, for whom, where and since when. Its two buttons are "Discuss an assignment" and "See our work".
+- "Why REMO" on Home is three statements, each tied to a fact on the site: the founding year, the 51 organisations on the clients and partners page, and the named team on About.
+- Each page ends with its own call to action. Projects and the case pages ask for terms of reference.
+- "Request a consultation" appears only in the header. Each page has one other contact link at most.
+- Unpublished the article "Why monitoring and evaluation matters". It had no author. Removed the News page and the News link from the menu and footer. Their addresses redirect to Home and to the monitoring and evaluation section of Services.
+- The page heroes on Contact and the privacy notice use the same layout as the other inner pages.
+
 ### Structure
 - Each project has a case page under `/projects/`, with slots for client, funder, location, period, role, question, methods, deliverables, use of findings and practice lead. Only confirmed fields are shown.
 - Projects is now an assignment table that links to the case pages.
