@@ -507,10 +507,7 @@ address{font-style:normal}
 
 /* 12. PROJECTS -------------------------------------------- */
 .project-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:stretch}
-.project-feature{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--forest);color:#fff;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
-.project-feature > img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
-.project-feature::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,44,33,.95) 0%,rgba(10,44,33,.45) 55%,rgba(10,44,33,.05) 85%)}
-.project-feature:hover > img{transform:scale(1.035)}
+.project-feature{position:relative;border-radius:var(--r-md);background:var(--forest);color:#fff;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
 .pf-body{position:relative;padding:clamp(24px,3vw,40px)}
 .project-feature h3{font-family:var(--font-serif);font-size:clamp(1.5rem,1.2rem + 1vw,2.125rem);font-weight:500;line-height:1.15;max-width:22ch;margin-top:18px}
 .project-feature h3 a::after{content:"";position:absolute;inset:0}
@@ -526,10 +523,10 @@ address{font-style:normal}
 .project-row:focus-within{outline:2px solid var(--green);outline-offset:4px}
 .project-row a:focus-visible{outline:none}
 .project-list-foot{margin-top:32px}
-@media (max-width:900px){.project-layout{grid-template-columns:1fr}.project-feature{min-height:420px}}
+@media (max-width:900px){.project-layout{grid-template-columns:1fr}.project-feature{min-height:320px}}
 
 /* Projects page */
-.project-feature--page{min-height:clamp(440px,48vw,600px)}
+.project-feature--page{min-height:clamp(320px,34vw,440px)}
 .project-feature--page .pf-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end;width:100%}
 .project-feature--page h2{font-family:var(--font-serif);font-size:var(--fs-2xl);font-weight:500;line-height:1.08;max-width:22ch;margin-top:18px}
 .proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--ink)}
@@ -654,7 +651,7 @@ address{font-style:normal}
 .article-card:hover .read svg{transform:translateX(4px)}
 .read--ext{color:var(--muted)}
 .article-card--lead h2,.article-card--lead h3{font-size:clamp(1.625rem,1.3rem + 1vw,2.25rem);line-height:1.15;max-width:30ch}
-.article-card--lead .article-body{padding-top:28px}
+.article-card--lead .article-body{padding-top:28px;border-top:1px solid var(--ink)}
 .news-side{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
 .article-card--row{flex-direction:row;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
 .article-card--row figure{flex:0 0 38%;aspect-ratio:4/3}
@@ -663,9 +660,6 @@ address{font-style:normal}
 @media (max-width:900px){.news-grid,.news-grid--two{grid-template-columns:1fr}}
 @media (max-width:560px){.article-card--row{flex-direction:column;gap:18px}.article-card--row figure{flex:none;aspect-ratio:16/10}}
 
-.post-hero-img{margin:0;border-radius:var(--r-md);overflow:hidden;aspect-ratio:21/9;background:var(--stone);margin-top:calc(var(--section) * -.4);position:relative;z-index:2;box-shadow:0 30px 60px -40px rgba(10,44,33,.5)}
-.post-hero-img img{width:100%;height:100%;object-fit:cover}
-.post-hero--pad{padding-bottom:calc(var(--section) * .6)}
 .post-layout{display:grid;grid-template-columns:200px minmax(0,1fr) 280px;gap:clamp(28px,4vw,72px);align-items:start}
 .toc{position:sticky;top:calc(var(--header-h) + 40px)}
 .toc h2{font-size:var(--fs-2xs);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -699,7 +693,6 @@ address{font-style:normal}
   .post-layout{grid-template-columns:1fr}
   .toc{position:static;padding:20px 22px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md)}
   .post-aside{grid-column:auto;grid-template-columns:1fr}
-  .post-hero-img{aspect-ratio:16/10}
 }
 
 /* 17. CONTACT + FORM -------------------------------------- */
