@@ -22,10 +22,10 @@
 <link rel="icon" href="https://remo.rw/wp-content/uploads/2025/09/Untitled-500-x-500-px-128x128.png" sizes="32x32">
 <link rel="icon" href="https://remo.rw/wp-content/uploads/2025/09/Untitled-500-x-500-px-300x300.png" sizes="192x192">
 <link rel="apple-touch-icon" href="https://remo.rw/wp-content/uploads/2025/09/Untitled-500-x-500-px-300x300.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://remo.rw">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__remoReady)document.documentElement.classList.remove("js")},2500);</script>
 <link rel="stylesheet" href="assets/css/styles.css">
 <script type="application/ld+json">
 {
@@ -94,6 +94,9 @@
     <symbol id="i-mr" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 13.92A5.8 5.8 0 0 1 10 12.75v7.75c0 .28.22.5.5.5H13a.5.5 0 0 0 .5-.5v-6.58ZM13 9h-2.3a3 3 0 0 0 2.8 2.01V9.5A.5.5 0 0 0 13 9Z"/><path fill="currentColor" fill-rule="evenodd" d="M10.56 12.01a4.97 4.97 0 1 1 7.03-1.12l2.84 2.9-.75.75-2.83-2.83A4.97 4.97 0 0 1 13.5 13a4.9 4.9 0 0 1-2.94-.99Zm6.88-3.99a3.91 3.91 0 1 1-7.83 0 3.91 3.91 0 0 1 7.83 0Z" clip-rule="evenodd"/><path fill="currentColor" d="M4.5 3a.5.5 0 0 0-.5.5v17c0 .28.22.5.5.5H7a.5.5 0 0 0 .5-.5v-17A.5.5 0 0 0 7 3H4.5ZM16 16.5c0-.28.22-.5.5-.5H19c.28 0 .5.22.5.5v4a.5.5 0 0 1-.5.5h-2.5a.5.5 0 0 1-.5-.5v-4Z"/></symbol>
     <symbol id="i-pm" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M14 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm2 0a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5.5 9a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm8.18 1H11a2 2 0 0 0-2 2v3h2a6 6 0 0 0 .34 2H2v-4a3 3 0 0 1 3-3h1c.49 0 .96.12 1.37.33A4 4 0 0 1 11 10h3c1.02 0 1.95.38 2.66 1.01-1.06.06-2.09.4-2.98.99ZM7 14.99A1 1 0 0 0 6 14H5a1 1 0 0 0-1 1v2h3v-2.01Zm11.38-2.99h-2.78v1.07c-.48.17-.93.43-1.32.76l-.93-.54-1.39 2.41.93.54a4.3 4.3 0 0 0 0 1.52l-.93.54 1.39 2.4.93-.53c.39.33.84.59 1.32.76V22h2.78v-1.07c.48-.17.93-.43 1.32-.76l.93.54 1.39-2.41-.93-.54a4.3 4.3 0 0 0 0-1.52l.93-.54-1.39-2.4-.93.53a4.3 4.3 0 0 0-1.32-.76V12ZM17 18.67a1.67 1.67 0 1 0 0-3.34 1.67 1.67 0 0 0 0 3.34Z" clip-rule="evenodd"/></symbol>
     <symbol id="i-ca" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a5.25 5.25 0 0 0-2.98 9.56A8.26 8.26 0 0 0 3.75 20.25h1.5a6.76 6.76 0 0 1 5.53-6.63L11.25 15h1.5l.47-1.38a6.76 6.76 0 0 1 5.53 6.63h1.5a8.26 8.26 0 0 0-5.27-7.69A5.25 5.25 0 0 0 12 3Zm0 1.5a3.75 3.75 0 1 1 0 7.5 3.75 3.75 0 0 1 0-7.5Zm-.75 11.25-.75 4.5h3l-.75-4.5h-1.5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
@@ -144,14 +147,14 @@
         <h1 id="page-title" class="reveal d1">Our projects</h1>
         <p class="lead reveal d2">Research and evaluation work that informs strategy, strengthens institutions and drives measurable change across sectors.</p>
       </div>
-      <dl class="page-hero-meta"><div><dt>Latest assignments</dt><dd>December 2025</dd></div><div><dt>Focus</dt><dd>Strategy, baselines, planning, economic analysis</dd></div></dl>
+      <dl class="page-hero-meta reveal d3"><div><dt>Latest assignments</dt><dd>December 2025</dd></div><div><dt>Focus</dt><dd>Strategy, baselines, planning, economic analysis</dd></div></dl>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="featured-title">
+<section class="section" aria-label="Project list">
   <div class="container">
-    <article class="project-feature project-feature--page is-dark" id="vnp-baseline">
+    <article class="project-feature project-feature--page is-dark" id="vnp-baseline" data-reveal>
       <!-- IMAGE: from the current project listing on remo.rw -->
       <img src="https://remo.rw/wp-content/uploads/2025/12/GettyImages-1208006259-1088x612-1.jpg" width="1088" height="612" alt="Volcanoes National Park landscape in northern Rwanda" loading="lazy" decoding="async">
       <div class="pf-body">
@@ -163,23 +166,23 @@
         <a class="btn btn--lime" href="contact.html#consultation">Discuss a similar study <span class="btn-icon"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
       </div>
     </article>
-    <div class="proj-grid">
-      <article class="proj-card proj-card--forest is-dark" id="fsds">
-        <img class="proj-map" src="assets/img/east-africa-dots.svg" width="643" height="543" alt="" loading="lazy">
-        <span class="chip chip--line" style="align-self:flex-start">Strategy development</span>
-        <h3>Financial Sector Development Strategy (FSDS 2025–2030)</h3>
+    <div class="proj-grid" data-reveal-group>
+      <article class="proj-card" id="fsds" data-reveal>
+        <span class="proj-num" aria-hidden="true">02</span>
+        <span class="chip chip--line">Strategy development</span>
+        <h2>Financial Sector Development Strategy (FSDS 2025–2030)</h2>
         <div class="meta"><span><svg aria-hidden="true"><use href="#i-cal"/></svg><time datetime="2025-12-22">22 December 2025</time></span></div>
       </article>
-      <article class="proj-card proj-card--lime" id="somalia-vision">
-        
-        <span class="chip chip--line" style="align-self:flex-start">Development planning</span>
-        <h3>Shaping Somalia’s Long-Term Development Vision</h3>
+      <article class="proj-card" id="somalia-vision" data-reveal>
+        <span class="proj-num" aria-hidden="true">03</span>
+        <span class="chip chip--line">Development planning</span>
+        <h2>Shaping Somalia’s Long-Term Development Vision</h2>
         <div class="meta"><span><svg aria-hidden="true"><use href="#i-pin"/></svg>Somalia</span><span><svg aria-hidden="true"><use href="#i-cal"/></svg><time datetime="2025-12-22">22 December 2025</time></span></div>
       </article>
-      <article class="proj-card proj-card--white" id="rwanda-ace">
-        
-        <span class="chip chip--line" style="align-self:flex-start">Financial &amp; economic analysis</span>
-        <h3>Financial and Economic Analysis: Rwanda Advancing Citizen Engagement (ACE) Project</h3>
+      <article class="proj-card" id="rwanda-ace" data-reveal>
+        <span class="proj-num" aria-hidden="true">04</span>
+        <span class="chip chip--line">Financial &amp; economic analysis</span>
+        <h2>Financial and Economic Analysis: Rwanda Advancing Citizen Engagement (ACE) Project</h2>
         <div class="meta"><span><svg aria-hidden="true"><use href="#i-pin"/></svg>Rwanda</span><span><svg aria-hidden="true"><use href="#i-cal"/></svg><time datetime="2025-12-21">21 December 2025</time></span></div>
       </article>
     </div>
@@ -189,19 +192,20 @@
 
 <section class="section panel--forest method-band is-dark" aria-labelledby="method-title">
   <div class="container">
-    <div class="section-head" style="margin-bottom:0">
+    <div data-reveal class="section-head section-head--flush">
       <div>
+        <p class="eyebrow">Methodology</p>
         <h2 class="h2" id="method-title">How we deliver every assignment</h2>
         <p class="lead">A structured, evidence-driven process that keeps each study accurate, relevant and focused on outcomes.</p>
       </div>
     </div>
-    <ol class="steps-row"><li><h3>Discovery and design</h3><p>We work with you to understand objectives and build a research framework tailored to the project’s goals and context.</p></li><li><h3>Data collection</h3><p>Rigorous primary and secondary research using reliable tools, fieldwork protocols and high-quality data systems.</p></li><li><h3>Analysis and insight generation</h3><p>Advanced analytical methods turn raw data into accurate, meaningful and actionable insight.</p></li><li><h3>Reporting and implementation support</h3><p>Clear, results-focused reporting, with guidance to help you put recommendations into practice.</p></li></ol>
+    <ol class="steps-row" data-reveal-group="0.1"><li data-reveal><h2>Discovery and design</h2><p>We work with you to understand objectives and build a research framework tailored to the project’s goals and context.</p></li><li data-reveal><h2>Data collection</h2><p>Rigorous primary and secondary research using reliable tools, fieldwork protocols and high-quality data systems.</p></li><li data-reveal><h3>Analysis and insight generation</h3><p>Advanced analytical methods turn raw data into accurate, meaningful and actionable insight.</p></li><li data-reveal><h3>Reporting and implementation support</h3><p>Clear, results-focused reporting, with guidance to help you put recommendations into practice.</p></li></ol>
   </div>
 </section>
 
 <section class="section" aria-labelledby="cta-title">
   <div class="container">
-    <div class="cta-band">
+    <div class="cta-band" data-reveal>
       <div>
         <h2 id="cta-title">Partner with us</h2>
         <p>Work with Research Moguls (REMO) for evidence-based research, monitoring and evaluation, and strategic advisory services that help your organisation turn data into impact.</p>
@@ -218,6 +222,10 @@
 
 <footer class="site-footer is-dark">
   <div class="container">
+    <div class="footer-statement">
+      <p>Turning evidence into <em>decisions</em> that drive growth.</p>
+      <a class="btn btn--lime" href="contact.html#consultation">Request a consultation <span class="btn-icon"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    </div>
     <div class="footer-top">
       <div class="footer-brand">
         <a class="logo-tile" href="index.html" aria-label="Research Moguls (REMO) home"><img src="https://remo.rw/wp-content/uploads/2025/12/cropped-image-removebg-preview-150x150.png" width="150" height="150" alt="" loading="lazy"></a>
@@ -246,7 +254,7 @@
         <h2>Get in touch</h2>
         <ul>
           <li><a href="mailto:info@researchmogulsea.com">info@researchmogulsea.com</a></li>
-          <li><a href="tel:+250781199611">+250 781 199 611</a></li>
+          <li><a href="tel:+250781199611">+250&nbsp;781&nbsp;199&nbsp;611</a></li>
           <li><span>KG 5, Kimihurura<br>Kigali, Rwanda</span></li>
         </ul>
         <!-- SOCIAL: add LinkedIn / X / Facebook links here once real profile URLs are confirmed (all are "#" on the current site). -->
@@ -254,7 +262,7 @@
     </div>
     <div class="footer-bottom">
       <p>© <span data-year>2026</span> Research Moguls (REMO). All rights reserved.</p>
-      <a href="#top">Back to top</a>
+      <a href="#top">Back to top <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
     </div>
   </div>
 </footer>

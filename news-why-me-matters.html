@@ -22,10 +22,10 @@
 <link rel="icon" href="https://remo.rw/wp-content/uploads/2025/09/Untitled-500-x-500-px-128x128.png" sizes="32x32">
 <link rel="icon" href="https://remo.rw/wp-content/uploads/2025/09/Untitled-500-x-500-px-300x300.png" sizes="192x192">
 <link rel="apple-touch-icon" href="https://remo.rw/wp-content/uploads/2025/09/Untitled-500-x-500-px-300x300.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://remo.rw">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__remoReady)document.documentElement.classList.remove("js")},2500);</script>
 <link rel="stylesheet" href="assets/css/styles.css">
 <script type="application/ld+json">
 {
@@ -95,6 +95,9 @@
     <symbol id="i-mr" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 13.92A5.8 5.8 0 0 1 10 12.75v7.75c0 .28.22.5.5.5H13a.5.5 0 0 0 .5-.5v-6.58ZM13 9h-2.3a3 3 0 0 0 2.8 2.01V9.5A.5.5 0 0 0 13 9Z"/><path fill="currentColor" fill-rule="evenodd" d="M10.56 12.01a4.97 4.97 0 1 1 7.03-1.12l2.84 2.9-.75.75-2.83-2.83A4.97 4.97 0 0 1 13.5 13a4.9 4.9 0 0 1-2.94-.99Zm6.88-3.99a3.91 3.91 0 1 1-7.83 0 3.91 3.91 0 0 1 7.83 0Z" clip-rule="evenodd"/><path fill="currentColor" d="M4.5 3a.5.5 0 0 0-.5.5v17c0 .28.22.5.5.5H7a.5.5 0 0 0 .5-.5v-17A.5.5 0 0 0 7 3H4.5ZM16 16.5c0-.28.22-.5.5-.5H19c.28 0 .5.22.5.5v4a.5.5 0 0 1-.5.5h-2.5a.5.5 0 0 1-.5-.5v-4Z"/></symbol>
     <symbol id="i-pm" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M14 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm2 0a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5.5 9a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm8.18 1H11a2 2 0 0 0-2 2v3h2a6 6 0 0 0 .34 2H2v-4a3 3 0 0 1 3-3h1c.49 0 .96.12 1.37.33A4 4 0 0 1 11 10h3c1.02 0 1.95.38 2.66 1.01-1.06.06-2.09.4-2.98.99ZM7 14.99A1 1 0 0 0 6 14H5a1 1 0 0 0-1 1v2h3v-2.01Zm11.38-2.99h-2.78v1.07c-.48.17-.93.43-1.32.76l-.93-.54-1.39 2.41.93.54a4.3 4.3 0 0 0 0 1.52l-.93.54 1.39 2.4.93-.53c.39.33.84.59 1.32.76V22h2.78v-1.07c.48-.17.93-.43 1.32-.76l.93.54 1.39-2.41-.93-.54a4.3 4.3 0 0 0 0-1.52l.93-.54-1.39-2.4-.93.53a4.3 4.3 0 0 0-1.32-.76V12ZM17 18.67a1.67 1.67 0 1 0 0-3.34 1.67 1.67 0 0 0 0 3.34Z" clip-rule="evenodd"/></symbol>
     <symbol id="i-ca" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a5.25 5.25 0 0 0-2.98 9.56A8.26 8.26 0 0 0 3.75 20.25h1.5a6.76 6.76 0 0 1 5.53-6.63L11.25 15h1.5l.47-1.38a6.76 6.76 0 0 1 5.53 6.63h1.5a8.26 8.26 0 0 0-5.27-7.69A5.25 5.25 0 0 0 12 3Zm0 1.5a3.75 3.75 0 1 1 0 7.5 3.75 3.75 0 0 1 0-7.5Zm-.75 11.25-.75 4.5h3l-.75-4.5h-1.5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
@@ -138,11 +141,11 @@
 <section class="page-hero is-dark" aria-labelledby="page-title">
   <div class="page-hero-frame">
     <img class="page-hero-map" src="assets/img/east-africa-dots.svg" width="643" height="543" alt="" decoding="async">
-    <div class="container page-hero-inner" style="padding-bottom:calc(var(--section) * .55)">
+    <div class="container page-hero-inner post-hero--pad">
       <div>
         <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="news.html">News &amp; insights</a></li><li><span aria-current="page">Article</span></li></ol></nav>
-        <h1 id="page-title" class="reveal d1" style="max-width:22ch;font-size:clamp(2rem,1.4rem + 2.6vw,3.4rem)">Why Monitoring and Evaluation (M&amp;E) is Key to Sustainable Development in East Africa</h1>
-        <div class="meta reveal d2" style="margin-top:24px;font-size:var(--fs-sm)">
+        <h1 id="page-title" class="h1--article reveal d1">Why Monitoring and Evaluation (M&amp;E) is Key to Sustainable Development in East Africa</h1>
+        <div class="meta reveal d2">
           <span class="chip">Article</span>
           <span><svg aria-hidden="true"><use href="#i-cal"/></svg><time datetime="2025-12-01">1 December 2025</time></span>
           <span><svg aria-hidden="true"><use href="#i-clock"/></svg>3 min read</span>
@@ -209,10 +212,11 @@
       <div class="share-card">
         <h2>Share this article</h2>
         <div class="share-links">
-          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://remo.rw/why-monitoring-and-evaluation-me-is-key-to-sustainable-development-in-east-africa/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://x.com/intent/post?url=https://remo.rw/why-monitoring-and-evaluation-me-is-key-to-sustainable-development-in-east-africa/" target="_blank" rel="noopener">X</a>
-          <button type="button" data-copy-link="https://remo.rw/why-monitoring-and-evaluation-me-is-key-to-sustainable-development-in-east-africa/">Copy link</button>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://remo.rw/why-monitoring-and-evaluation-me-is-key-to-sustainable-development-in-east-africa/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a href="https://x.com/intent/post?url=https://remo.rw/why-monitoring-and-evaluation-me-is-key-to-sustainable-development-in-east-africa/" target="_blank" rel="noopener">X<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <button type="button" data-copy-link="https://remo.rw/why-monitoring-and-evaluation-me-is-key-to-sustainable-development-in-east-africa/" aria-describedby="share-status">Copy link</button>
         </div>
+        <span class="share-status" id="share-status" role="status" aria-live="polite"></span>
       </div>
     </aside>
   </div>
@@ -220,25 +224,26 @@
 
 <section class="section panel" aria-labelledby="more-title">
   <div class="container">
-    <div class="section-head">
-      <div><h2 class="h2" id="more-title">More insights</h2></div>
-      <a class="btn btn--outline" href="news.html">All news &amp; insights</a>
+    <div data-reveal class="section-head">
+      <div><p class="eyebrow">Keep reading</p>
+        <h2 class="h2" id="more-title">More insights</h2></div>
+      <a class="btn btn--outline" href="news.html">All news &amp; insights <span class="btn-icon"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
     </div>
-    <div class="news-grid" style="grid-template-columns:1fr 1fr">
-      <article class="article-card">
-        <figure style="aspect-ratio:16/9"><img src="https://remo.rw/wp-content/uploads/2025/11/teammates-working-late-office.jpg" width="800" height="450" alt="Team working together in an office" loading="lazy" decoding="async"></figure>
+    <div class="news-grid news-grid--two" data-reveal-group>
+      <article class="article-card" data-reveal>
+        <figure><img src="https://remo.rw/wp-content/uploads/2025/11/teammates-working-late-office.jpg" width="800" height="450" alt="Team working together in an office" loading="lazy" decoding="async"></figure>
         <div class="article-body">
           <div class="meta"><span class="chip chip--line">Article</span><span><time datetime="2025-12-01">1 December 2025</time></span></div>
           <h3><a href="https://remo.rw/building-stronger-institutions-through-monitoring-evaluation-me/">Building Stronger Institutions Through Monitoring &amp; Evaluation (M&amp;E)</a></h3>
-          <span class="read" aria-hidden="true">Read article <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="read read--ext" aria-hidden="true">Read on remo.rw <svg aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
         </div>
       </article>
-      <article class="article-card">
-        <figure style="aspect-ratio:16/9"><img src="https://remo.rw/wp-content/uploads/2025/11/teleworker-home-office-watching-business-presentation-pc-display.jpg" width="800" height="450" alt="Professional reviewing a data presentation on screen" loading="lazy" decoding="async"></figure>
+      <article class="article-card" data-reveal>
+        <figure><img src="https://remo.rw/wp-content/uploads/2025/11/teleworker-home-office-watching-business-presentation-pc-display.jpg" width="800" height="450" alt="Professional reviewing a data presentation on screen" loading="lazy" decoding="async"></figure>
         <div class="article-body">
           <div class="meta"><span class="chip chip--line">Article</span><span><time datetime="2025-12-01">1 December 2025</time></span></div>
           <h3><a href="https://remo.rw/the-power-of-evidence-based-research-in-driving-sustainable-development-in-east-africa/">The Power of Evidence-Based Research in Driving Sustainable Development in East Africa</a></h3>
-          <span class="read" aria-hidden="true">Read article <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="read read--ext" aria-hidden="true">Read on remo.rw <svg aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
         </div>
       </article>
     </div>
@@ -248,6 +253,10 @@
 
 <footer class="site-footer is-dark">
   <div class="container">
+    <div class="footer-statement">
+      <p>Turning evidence into <em>decisions</em> that drive growth.</p>
+      <a class="btn btn--lime" href="contact.html#consultation">Request a consultation <span class="btn-icon"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    </div>
     <div class="footer-top">
       <div class="footer-brand">
         <a class="logo-tile" href="index.html" aria-label="Research Moguls (REMO) home"><img src="https://remo.rw/wp-content/uploads/2025/12/cropped-image-removebg-preview-150x150.png" width="150" height="150" alt="" loading="lazy"></a>
@@ -276,7 +285,7 @@
         <h2>Get in touch</h2>
         <ul>
           <li><a href="mailto:info@researchmogulsea.com">info@researchmogulsea.com</a></li>
-          <li><a href="tel:+250781199611">+250 781 199 611</a></li>
+          <li><a href="tel:+250781199611">+250&nbsp;781&nbsp;199&nbsp;611</a></li>
           <li><span>KG 5, Kimihurura<br>Kigali, Rwanda</span></li>
         </ul>
         <!-- SOCIAL: add LinkedIn / X / Facebook links here once real profile URLs are confirmed (all are "#" on the current site). -->
@@ -284,7 +293,7 @@
     </div>
     <div class="footer-bottom">
       <p>© <span data-year>2026</span> Research Moguls (REMO). All rights reserved.</p>
-      <a href="#top">Back to top</a>
+      <a href="#top">Back to top <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
     </div>
   </div>
 </footer>
