@@ -2,6 +2,17 @@
 
 ## Consultancy findings (branch improvements/consultancy-findings)
 
+### Design
+- Home has one still photograph beside the headline instead of a three-image slideshow with a dark overlay. The headline, text and buttons sit on the page colour and appear at once, without animation. The map card and the row of practice links under the hero are gone; "What we do" lists the practices.
+- Inner page heroes are about half their previous height. The background lines and the corner map are gone, and the facts on About, Partners and the case pages sit in one row.
+- Primary buttons are forest green. Lime is kept for small accents on dark backgrounds (the eyebrow on case pages, links and focus rings in dark areas, the arrow in a forest button). The call to action at the foot of each page is a ruled band on the page colour instead of a lime panel with a map.
+- The dot map appears on About and on Contact only. On Contact it is hidden below 900 px wide.
+- Removed the staggered reveals on the contact details and the curtain reveal on the Home photograph. Sections still fade in once as they scroll into view, except when reduced motion is set.
+- Removed the shadows under the header and the dropdown menus; a hairline rule remains.
+- Images that fail to load leave a plain panel instead of the map pattern.
+- Added styles for an SVG wordmark in the header and footer. README.md explains how to swap it in.
+- Removed about 170 unused selectors from the stylesheet, and the slideshow script.
+
 ### Copy
 - Rewrote the copy on every page in British English, without the phrases the copy standard rules out and without dashes.
 - Home opens with what REMO does, for whom, where and since when. Its two buttons are "Discuss an assignment" and "See our work".

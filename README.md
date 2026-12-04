@@ -72,6 +72,22 @@ Publish only what the client has agreed can be public.
 
 In `about.html`, copy an `<li class="profile">` inside the Leadership or Associate consultants list and change the initials, name and role. With a portrait, replace `<span class="monogram" ...>AB</span>` with `<img class="portrait" src="/assets/img/team/<name>.jpg" width="128" height="128" alt="">`. Use a square image at least 128 px across. Leave the `alt` empty, because the name is already next to it. Fill in the Expertise, Qualifications and Languages slots as described above. Publish a person's details only with their consent.
 
+## Replace the logo with the SVG wordmark
+
+The header and footer currently use the square REMO mark as a PNG. When REMO supplies the original wordmark as an SVG (do not redraw it):
+
+1. Save it as `assets/img/brand/remo-wordmark.svg`.
+2. In the header of every page, replace everything inside `<a class="brand" href="/">` (the `<picture>` and the `<span class="brand-text">`) with:
+
+   ```html
+   <img class="brand-wordmark" src="/assets/img/brand/remo-wordmark.svg" width="W" height="H" alt="Research Moguls (REMO)">
+   ```
+
+   W and H are the width and height from the SVG's `viewBox`. The stylesheet sets the height to 36 px and keeps the proportions.
+3. In the footer of every page, add `logo-tile--wordmark` to the class of `<a class="logo-tile">` and replace its `<picture>` with the same `<img>`, but with `alt=""`, because the link already has a label.
+
+The header and footer are identical on every page, so a find and replace across the HTML files does both.
+
 ## Consultation form
 
 The form in `contact.html` posts to the URL in its `data-endpoint` attribute, as `multipart/form-data` (so the terms of reference file is included). Any service that accepts a multipart POST and returns a 2xx status works, for example Formspree or Basin.
@@ -93,5 +109,5 @@ Both read their settings from `.htmlvalidate.json` and `.stylelintrc.json` in th
 ## Writing for the site
 
 - British English. Facts over adjectives.
-- No dashes (— or –) in copy, titles or alt text. Write ranges as "2025 to 2030".
+- No em or en dashes in copy, titles or alt text. Write ranges as "2025 to 2030".
 - Do not publish a client, project, date, figure or qualification that REMO has not confirmed. Add it to CONTENT-NEEDED.md instead.

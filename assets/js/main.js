@@ -1,4 +1,4 @@
-/* REMO — shared site script (vanilla, no dependencies)
+/* Research Moguls (REMO) site script, with no dependencies.
    Everything here is progressive enhancement: the pages remain
    readable and navigable without it. */
 (function () {
@@ -33,8 +33,8 @@
   });
 
   /* ---------------------------------------------------------
-     Header: hairline + shadow once the page has scrolled.
-     A sentinel + IntersectionObserver avoids scroll listeners.
+     Header: hairline once the page has scrolled.
+     A sentinel and an IntersectionObserver avoids scroll listeners.
      --------------------------------------------------------- */
   var header = document.querySelector(".site-header");
   if (header) {
@@ -123,13 +123,6 @@
      Scroll reveals (IntersectionObserver, once per element)
      --------------------------------------------------------- */
   var revealEls = document.querySelectorAll("[data-reveal]");
-  /* Gentle stagger for siblings inside a [data-reveal-group] */
-  forEach(document.querySelectorAll("[data-reveal-group]"), function (group) {
-    var step = parseFloat(group.getAttribute("data-reveal-group")) || 0.08;
-    forEach(group.querySelectorAll("[data-reveal]"), function (el, i) {
-      el.style.setProperty("--reveal-delay", Math.min(i * step, 0.48) + "s");
-    });
-  });
   function showAll() { forEach(revealEls, function (el) { el.classList.add("is-in"); }); }
   if (reduceMotion || !hasIO) {
     showAll();
@@ -144,72 +137,6 @@
     window.addEventListener("load", function () {
       forEach(revealEls, function (el) { if (el.getBoundingClientRect().bottom < 0) el.classList.add("is-in"); });
     });
-  }
-
-  /* ---------------------------------------------------------
-     Hero slideshow (home)
-     - one timer at most, cleared before every restart
-     - pauses when the tab is hidden or the hero is off-screen
-     - visible pause/play control (WCAG 2.2.2)
-     - no auto-advance with reduced motion
-     --------------------------------------------------------- */
-  var slideWrap = document.querySelector("[data-hero-slides]");
-  var slides = slideWrap ? slideWrap.querySelectorAll("img") : [];
-  var control = document.querySelector("[data-slide-control]");
-  if (slides.length > 1 && control && !reduceMotion) {
-    var DURATION = 7000;
-    var index = 0, timer = null, userPaused = false, inView = true;
-    var bars = control.querySelectorAll(".slide-progress span");
-    var toggleBtn = control.querySelector("button");
-    control.hidden = false;
-    control.style.setProperty("--slide-ms", DURATION + "ms");
-
-    var paint = function () {
-      forEach(slides, function (s, i) { s.classList.toggle("is-active", i === index); });
-      forEach(bars, function (b, i) {
-        b.classList.remove("is-active");
-        b.classList.toggle("is-done", i < index);
-      });
-      var active = bars[index];
-      if (active) { void active.offsetWidth; active.classList.add("is-active"); }
-    };
-    var stop = function () { if (timer) { clearTimeout(timer); timer = null; } };
-    var schedule = function () {
-      stop();
-      if (userPaused || document.hidden || !inView) { control.classList.add("is-paused"); return; }
-      control.classList.remove("is-paused");
-      timer = setTimeout(function () {
-        index = (index + 1) % slides.length;
-        /* Load the next image before it is needed */
-        var upcoming = slides[(index + 1) % slides.length];
-        if (upcoming && upcoming.loading === "lazy") upcoming.loading = "eager";
-        paint();
-        schedule();
-      }, DURATION);
-    };
-    toggleBtn.addEventListener("click", function () {
-      userPaused = !userPaused;
-      toggleBtn.setAttribute("aria-pressed", String(userPaused));
-      toggleBtn.setAttribute("aria-label", userPaused ? "Play background slideshow" : "Pause background slideshow");
-      toggleBtn.querySelector("use").setAttribute("href", userPaused ? "#i-play" : "#i-pause");
-      if (userPaused) { stop(); control.classList.add("is-paused"); }
-      else { paint(); schedule(); }
-    });
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) { stop(); control.classList.add("is-paused"); }
-      else if (!userPaused && inView) { paint(); schedule(); }
-    });
-    if (hasIO) {
-      new IntersectionObserver(function (entries) {
-        var visible = entries[0].isIntersecting;
-        if (visible === inView) return;
-        inView = visible;
-        if (!inView) { stop(); control.classList.add("is-paused"); }
-        else if (!userPaused && !document.hidden) { paint(); schedule(); }
-      }, { threshold: 0.2 }).observe(slideWrap);
-    }
-    paint();
-    schedule();
   }
 
   /* ---------------------------------------------------------
