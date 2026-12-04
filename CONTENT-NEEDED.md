@@ -10,6 +10,19 @@ Status values: Needed, Supplied, Published.
 |---|---|---|---|---|
 | Testimonials | Home | Two or three short quotes from named clients, with written permission to publish the name, title and organisation. The old site's testimonials were placeholder text and have been removed. | Third-party statements carry more weight than our own claims. | Needed |
 
+## Contact
+
+| Item | Page and section | What is needed | Why it matters | Status |
+|---|---|---|---|---|
+| Form endpoint | Contact, consultation form | A decision on the form-handling service (for example Formspree, Basin or REMO's own server) and its endpoint URL, which goes in the form's `data-endpoint` attribute. It must accept multipart uploads up to 5 MB and return a 2xx status on success. Until it is set, the form tells visitors it could not send their request and gives the email address and phone number. | Without it the form cannot deliver anything. | Needed |
+| Office map pin | Contact, Office | The exact Google Maps pin (share link or coordinates) for the office. The map embed has been removed because it searched for the street rather than showing the office; the address and a directions link remain. | A map pointing at the wrong building costs visitors time. | Needed |
+
+## Privacy notice
+
+| Item | Page and section | What is needed | Why it matters | Status |
+|---|---|---|---|---|
+| Retention and handling | Privacy notice, all sections | Confirm that the notice describes REMO's practice: who reads enquiries, how long they are kept, and that no mailing list is used. Name the form-handling service once it is chosen. | The notice is a statement REMO must be able to stand behind. | Needed |
+
 ## About
 
 | Item | Page and section | What is needed | Why it matters | Status |

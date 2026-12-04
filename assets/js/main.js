@@ -304,90 +304,121 @@
   });
 
   /* ---------------------------------------------------------
-     Consultation forms
-     There is no form backend on this static site. A valid form
-     opens the visitor's email app with a pre-filled message to
-     REMO; nothing is sent until they press Send there. The
-     wording on the page says exactly this.
+     Consultation form
+     With JavaScript, the form posts to the URL in data-endpoint.
+     The thank-you message appears only after the endpoint confirms
+     receipt. If there is no endpoint, or sending fails, the visitor
+     is given the email address and phone number instead. Without
+     JavaScript, the form's mailto action is the fallback.
      --------------------------------------------------------- */
   forEach(document.querySelectorAll("[data-consult]"), function (wrap) {
     var form = wrap.querySelector("form");
-    var success = wrap.querySelector(".form-success");
-    var successText = wrap.querySelector("[data-success-text]");
+    var ok = wrap.querySelector(".form-result--ok");
+    var fail = wrap.querySelector(".form-result--fail");
     var status = wrap.querySelector(".form-status");
-    var mailLink = wrap.querySelector("[data-mail-again]");
-    var copyBtn = wrap.querySelector("[data-copy-message]");
+    var submit = form.querySelector("[type=submit]");
     var copyStatus = wrap.querySelector(".copy-status");
-    var recipient = wrap.getAttribute("data-recipient") || "info@researchmogulsea.com";
-    var composed = "";
+    var endpoint = (form.getAttribute("data-endpoint") || "").trim();
+    var MAX_BYTES = 5 * 1024 * 1024;
+    form.noValidate = true;
+
+    /* Preselect the service from ?service=... */
+    var wanted = new URLSearchParams(window.location.search).get("service");
+    var select = form.elements.service;
+    if (wanted && select && select.querySelector('option[value="' + wanted.replace(/[^a-z-]/g, "") + '"]')) select.value = wanted;
+
+    var today = function () { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
     var rules = {
-      name:    { test: function (v) { return v.trim().length >= 2; }, msg: "Enter your full name." },
-      email:   { test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }, msg: "Enter a valid email address, for example name@organisation.org." },
-      service: { test: function (v) { return v !== ""; }, msg: "Choose the service you are interested in." },
-      message: { test: function (v) { return v.trim().length >= 10; }, msg: "Describe your assignment in at least 10 characters." }
+      name: function (el) { return el.value.trim().length >= 2 ? "" : "Enter your full name."; },
+      email: function (el) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()) ? "" : "Enter a valid email address, for example name@organisation.org."; },
+      service: function (el) { return el.value ? "" : "Choose a service, or select Not sure yet."; },
+      message: function (el) { return el.value.trim().length >= 10 ? "" : "Describe the assignment in at least 10 characters."; },
+      deadline: function (el) { return !el.value || el.value >= today() ? "" : "The deadline is in the past. Check the date or leave it empty."; },
+      tor: function (el) {
+        var f = el.files && el.files[0];
+        if (!f) return "";
+        if (!/\.(pdf|docx)$/i.test(f.name)) return "Attach a PDF or Word (.docx) file.";
+        return f.size <= MAX_BYTES ? "" : "The file is larger than 5 MB. Email it to us instead.";
+      }
     };
     function check(name) {
-      var input = form.elements[name];
-      if (!input) return true;
-      var ok = rules[name].test(input.value);
-      input.setAttribute("aria-invalid", ok ? "false" : "true");
-      var err = document.getElementById(input.getAttribute("aria-describedby"));
-      if (err) err.textContent = ok ? "" : rules[name].msg;
-      return ok;
+      var el = form.elements[name];
+      if (!el) return true;
+      var msg = rules[name](el);
+      el.setAttribute("aria-invalid", msg ? "true" : "false");
+      var err = document.getElementById(el.id + "-error");
+      if (err) err.textContent = msg;
+      return !msg;
     }
     Object.keys(rules).forEach(function (name) {
-      var input = form.elements[name];
-      if (!input) return;
-      input.addEventListener("blur", function () { if (input.value) check(name); });
-      input.addEventListener("input", function () { if (input.getAttribute("aria-invalid") === "true") check(name); });
-      input.addEventListener("change", function () { if (input.getAttribute("aria-invalid") === "true") check(name); });
+      var el = form.elements[name];
+      if (!el) return;
+      el.addEventListener("blur", function () { if (el.value) check(name); });
+      el.addEventListener("change", function () { if (el.value || el.getAttribute("aria-invalid") === "true") check(name); });
+      el.addEventListener("input", function () { if (el.getAttribute("aria-invalid") === "true") check(name); });
     });
+
+    function answers() {
+      var v = function (n) { return form.elements[n] ? form.elements[n].value.trim() : ""; };
+      var f = form.elements.tor && form.elements.tor.files[0];
+      return [
+        "Name: " + v("name"),
+        "Email: " + v("email"),
+        "Organisation: " + (v("organisation") || "Not given"),
+        "Service: " + (select ? select.options[select.selectedIndex].text : ""),
+        "Deadline: " + (v("deadline") || "Not given"),
+        "Terms of reference: " + (f ? f.name + " (attach it to your email)" : "Not attached"),
+        "",
+        v("message")
+      ].join("\n");
+    }
+    function showFail() {
+      fail.hidden = false;
+      fail.focus();
+    }
+    function setBusy(busy) {
+      form.setAttribute("aria-busy", busy ? "true" : "false");
+      submit.disabled = busy;
+      submit.firstChild.nodeValue = busy ? "Sending\u2026 " : "Send request ";
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      fail.hidden = true;
       var bad = Object.keys(rules).filter(function (name) { return !check(name); });
       if (bad.length) {
-        if (status) status.textContent = bad.length === 1 ? "1 field needs your attention." : bad.length + " fields need your attention.";
+        status.textContent = bad.length === 1 ? "1 field needs your attention." : bad.length + " fields need your attention.";
         form.elements[bad[0]].focus();
         return;
       }
-      if (status) status.textContent = "";
-      var v = function (n) { return form.elements[n] ? form.elements[n].value.trim() : ""; };
-      var org = v("organisation");
-      var subject = "Consultation request: " + v("service") + (org ? " (" + org + ")" : "");
-      composed = [
-        "Name: " + v("name"),
-        "Email: " + v("email"),
-        "Organisation: " + (org || "Not provided"),
-        "Service of interest: " + v("service"),
-        "",
-        "About the assignment:",
-        v("message")
-      ].join("\n");
-      var href = "mailto:" + recipient + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(composed);
-      if (mailLink) mailLink.setAttribute("href", href);
-      var first = v("name").split(/\s+/)[0];
-      successText.textContent = "Thank you, " + first + ". We have opened a pre-filled email to " + recipient + " in your email app. Your request reaches REMO once you press Send there. If no email window appeared, use the buttons below or write to us directly.";
-      form.hidden = true;
-      success.classList.add("is-visible");
-      success.focus();
-      window.location.href = href;
+      status.textContent = "";
+      if (!endpoint || !window.fetch) { showFail(); return; }
+      setBusy(true);
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+      fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" }, signal: ctrl ? ctrl.signal : undefined })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          form.hidden = true;
+          ok.hidden = false;
+          ok.focus();
+        })
+        .catch(showFail)
+        .then(function () { clearTimeout(timer); setBusy(false); });
     });
-    if (copyBtn) {
-      copyBtn.addEventListener("click", function () {
-        copyText(composed).then(function (ok) {
-          if (copyStatus) copyStatus.textContent = ok ? "Message copied. Paste it into an email to " + recipient + "." : "Copying was blocked by your browser. Please email " + recipient + " directly.";
-        });
+
+    var copyBtn = wrap.querySelector("[data-copy-message]");
+    if (copyBtn) copyBtn.addEventListener("click", function () {
+      copyText(answers()).then(function (done) {
+        copyStatus.textContent = done ? "Copied. Paste your answers into an email to us." : "Copying was blocked by your browser. Please write to us directly.";
       });
-    }
-    wrap.querySelector("[data-reset]").addEventListener("click", function () {
+    });
+    var again = wrap.querySelector("[data-reset]");
+    if (again) again.addEventListener("click", function () {
       form.reset();
-      Object.keys(rules).forEach(function (name) {
-        if (form.elements[name]) form.elements[name].removeAttribute("aria-invalid");
-        var err = form.elements[name] && document.getElementById(form.elements[name].getAttribute("aria-describedby"));
-        if (err) err.textContent = "";
-      });
-      if (copyStatus) copyStatus.textContent = "";
-      success.classList.remove("is-visible");
+      forEach(form.querySelectorAll("[aria-invalid]"), function (el) { el.removeAttribute("aria-invalid"); });
+      forEach(form.querySelectorAll(".field-error"), function (el) { el.textContent = ""; });
+      ok.hidden = true;
       form.hidden = false;
       form.elements.name.focus();
     });
