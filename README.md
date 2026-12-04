@@ -11,7 +11,7 @@ index.html, about.html, ...  One file per page. Served without ".html" (/about, 
 privacy.html                 Privacy notice, linked from the form and the footer.
 assets/css/styles.css        All styles. Design tokens (colours, type, spacing) are at the top.
 assets/js/main.js            Menus, reveals, in-page navigation and the consultation form.
-assets/fonts/                Schibsted Grotesk and Source Serif 4 (SIL Open Font Licence).
+assets/fonts/                Open Sans and Inter, variable WOFF2 (SIL Open Font Licence).
 assets/img/                  photos/, logos/, brand/ and maps/.
 tools/fetch-images.py        One-off copy of images from the WordPress media library.
 vercel.json                  Clean URLs, redirects from the old WordPress addresses, headers.
@@ -52,6 +52,49 @@ There is no build command and the output directory is the repository root.
 2. **Form.** Put the form service's URL in `data-endpoint` on the form in `contact.html` (see below).
 3. **Indexing.** Remove `<meta name="robots" content="noindex">` from every page. Also remove the `X-Robots-Tag` header from `vercel.json`. Both stop search engines indexing the preview.
 4. **Domain.** Point remo.rw at Vercel only once the WordPress site is no longer needed. Canonical URLs, Open Graph URLs, structured data and the sitemap already use `https://remo.rw`.
+
+## Design
+
+The colours, fonts and section backgrounds follow remo.rw. All values are tokens at the top of `assets/css/styles.css`.
+
+### Colours
+
+| Token | Value | Use |
+|---|---|---|
+| `--green-deep` | #0B4E1A | Brand colour: headings in deep green, links, dark bands, footer, text on lime buttons, outline borders |
+| `--green-deep-hover` | #083A13 | Hover on deep green surfaces and links |
+| `--lime` | #88CD2C | Primary button background, small accents, active navigation underline, footer headings |
+| `--lime-hover` | #9AD648 | Primary button hover |
+| `--blue` | #2DA0F3 | Non-text accents only |
+| `--blue-text` | #1A6FB0 | Blue text, such as dates (class `date`) |
+| `--white` | #FFFFFF | Page and card background |
+| `--grey-band` | #F5F5F7 | Alternate section background |
+| `--green-tint` | #F1F7ED | One highlighted block per page at most |
+| `--text` | #111111 | Body text |
+| `--text-muted` | #4A5550 | Secondary text and captions |
+| `--line` | #E2E6E1 | Hairlines and dividers |
+| `--line-input` | #8A938C | Form field borders |
+| `--error` | #B42318 | Form errors |
+
+Contrast rules:
+
+- Text on lime is always deep green (5.1:1). White on lime is 1.9:1 and fails.
+- Lime text is allowed only on deep green (5.1:1), never on white or grey.
+- `--blue` is never used for text. Use `--blue-text` (5.3:1 on white).
+
+### Fonts
+
+Open Sans (weights 600 to 800) for headings and Inter (weights 400 to 600) for text, self-hosted from `assets/fonts/` as variable WOFF2 files with their SIL Open Font Licence. Every page preloads both files. Headings use weight 700; body text is 16 px with a line height of 1.6.
+
+### Section backgrounds
+
+Sections alternate between white and `band-grey`. A page has at most one `band-green` band (with `is-dark`) besides the hero and the footer, and at most one `band-tint` block. No two neighbouring sections share a background. When you show a hidden section (see below), give it the background that keeps this alternation; on About, the hidden quality section is already `band-tint`.
+
+### Components
+
+- Buttons are pill-shaped: `btn btn--primary` (lime, deep green text), `btn btn--outline` (on white) and `btn btn--outline-light` (on deep green). Links use `text-link`.
+- An eyebrow (`<p class="eyebrow">`) goes above a section's H2 only.
+- Logos keep their own colours. `main.js` sizes each logo by its proportions so that wide and square logos look similar in weight.
 
 ## Hidden slots
 

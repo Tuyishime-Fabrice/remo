@@ -33,6 +33,17 @@
   });
 
   /* ---------------------------------------------------------
+     Logo walls: size each logo by its proportions so that wide and
+     square logos carry a similar visual weight (see .logo-wall img).
+     --------------------------------------------------------- */
+  forEach(document.querySelectorAll(".logo-wall img"), function (img) {
+    var setRatio = function () {
+      if (img.naturalWidth && img.naturalHeight) img.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(3));
+    };
+    if (img.complete) setRatio(); else img.addEventListener("load", setRatio);
+  });
+
+  /* ---------------------------------------------------------
      Header: hairline once the page has scrolled.
      A sentinel and an IntersectionObserver avoids scroll listeners.
      --------------------------------------------------------- */
