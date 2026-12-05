@@ -140,6 +140,37 @@ The form in `contact.html` posts to the URL in its `data-endpoint` attribute, as
 - Without JavaScript, the form falls back to its `mailto:` action.
 - `?service=market-research` (or any option value) in the link preselects the service.
 
+## Maps
+
+The dot maps in `assets/img/maps/` are generated from Natural Earth 1:50m country boundaries (the `world-atlas` package) by `tools/make-maps.mjs`. Every map is drawn for a forest background: land in white dots, the highlighted country in lime.
+
+Install the three development packages once (they are used only by the tools, never by the site):
+
+```bash
+npm install
+```
+
+Make a location map for a new project's country in one command: give the ISO 3166 numeric code, a file name and the bounding box (west, south, east, north in degrees). For Uganda:
+
+```bash
+node tools/make-maps.mjs country 800 uganda 29.3 -1.7 35.2 4.4
+```
+
+This writes `assets/img/maps/map-uganda.svg`. Use `--size 300x340 --step 8` for a tall country, and `--pin <longitude>,<latitude>` to mark a place. To redraw the East Africa map used in the hero, the About page and the footer:
+
+```bash
+node tools/make-maps.mjs region
+```
+
+The maps in use were made with:
+
+| File | Command |
+|---|---|
+| `east-africa-dots-by-country.svg` | `node tools/make-maps.mjs region` |
+| `map-rwanda.svg` | `node tools/make-maps.mjs country 646 rwanda 27.5 -3.6 32.5 0.4` |
+| `map-rwanda-kigali.svg` | `node tools/make-maps.mjs country 646 rwanda-kigali 27.5 -3.6 32.5 0.4 --pin 30.06,-1.95` |
+| `map-somalia.svg` | `node tools/make-maps.mjs country 706 somalia 40.5 -2.2 51.8 12.2 --size 300x340 --step 8` |
+
 ## Checks
 
 ```bash
