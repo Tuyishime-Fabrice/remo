@@ -7,16 +7,25 @@ Content that REMO still has to supply (facts, photos, permissions) is tracked in
 ## Files
 
 ```
-index.html, about.html, ...  One file per page. Served without ".html" (/about, /services).
-privacy.html                 Privacy notice, linked from the form and the footer.
-assets/css/styles.css        All styles. Design tokens (colours, type, spacing) are at the top.
-assets/js/main.js            Menus, reveals, in-page navigation and the consultation form.
-assets/fonts/                Open Sans and Inter, variable WOFF2 (SIL Open Font Licence).
-assets/img/                  photos/, logos/, brand/ and maps/.
-tools/fetch-images.py        One-off copy of images from the WordPress media library.
-vercel.json                  Clean URLs, redirects from the old WordPress addresses, headers.
-robots.txt, sitemap.xml      For search engines. Update sitemap.xml when you add a page.
-CONTENT-NEEDED.md            What REMO still needs to supply.
+index.html, about.html, ...   One file per page. Served without ".html" (/about, /services).
+services/<practice>.html      One page per practice (/services/monitoring-evaluation and so on).
+projects/<project>.html       One case page per assignment.
+team/<id>.html                One profile page per person. Made by tools/build-team.mjs: do not edit by hand.
+404.html                      Page not found, with the map and three links.
+assets/css/tokens.css         Design tokens (colour, type, space, motion) and the two fonts. Loaded first.
+assets/css/styles.css         The component kit and page layouts.
+assets/js/main.js             Menu, filters, partner popup, profile drawer and the consultation form.
+assets/data/partners.json     The 51 organisations: name, category, logo and, once confirmed, the work done together.
+assets/data/team.json         The 13 people: name, role and, once they consent, their profile.
+assets/fonts/                 Manrope and Inter, variable WOFF2, with their SIL Open Font Licences.
+assets/img/                   photos/, logos/, brand/ (from tools/fetch-images.py) and maps/ (from tools/make-maps.mjs).
+tools/fetch-images.py         One-off copy of images from the WordPress media library.
+tools/make-maps.mjs           Makes the dot maps from Natural Earth boundaries.
+tools/build-team.mjs          Makes the team pages from team.json and lists them in sitemap.xml.
+package.json                  Development packages for the two Node tools. The site itself has no dependencies.
+vercel.json                   Clean URLs, redirects from the old WordPress addresses, headers.
+robots.txt, sitemap.xml       For search engines. Update sitemap.xml when you add a page.
+CONTENT-NEEDED.md             What REMO still needs to supply.
 ```
 
 ## Run it locally
@@ -48,88 +57,117 @@ There is no build command and the output directory is the repository root.
    python3 tools/fetch-images.py
    ```
 
-   It downloads each image listed in `tools/image-sources.json` and writes resized JPEG, PNG and WebP files into `assets/img/`. It also writes `favicon.ico`. Then it corrects the `width` and `height` attributes in the HTML to match. Until it has run, pages show the organisation's name in place of each logo and a plain green panel in place of each photo.
+   It downloads each image listed in `tools/image-sources.json` and writes resized JPEG, PNG and WebP files into `assets/img/`. It also writes `favicon.ico`. Then it corrects the `width` and `height` attributes in the HTML to match. It also fits the logo sizes in `assets/data/partners.json`. Until it has run, pages show the organisation's name in place of each logo and a plain forest panel in place of each photo.
 2. **Form.** Put the form service's URL in `data-endpoint` on the form in `contact.html` (see below).
 3. **Indexing.** Remove `<meta name="robots" content="noindex">` from every page. Also remove the `X-Robots-Tag` header from `vercel.json`. Both stop search engines indexing the preview.
 4. **Domain.** Point remo.rw at Vercel only once the WordPress site is no longer needed. Canonical URLs, Open Graph URLs, structured data and the sitemap already use `https://remo.rw`.
 
 ## Design
 
-The colours, fonts and section backgrounds follow remo.rw. All values are tokens at the top of `assets/css/styles.css`.
+The direction is "Counted in the field": REMO's own colours used with discipline, Manrope and Inter, real photographs only, and one signature device, the lit dot map of East Africa. Every value is a token in `assets/css/tokens.css`.
 
 ### Colours
 
 | Token | Value | Use |
 |---|---|---|
-| `--green-deep` | #0B4E1A | Brand colour: headings in deep green, links, dark bands, footer, text on lime buttons, outline borders |
-| `--green-deep-hover` | #083A13 | Hover on deep green surfaces and links |
-| `--lime` | #88CD2C | Primary button background, small accents, active navigation underline, footer headings |
+| `--forest-900` | #073716 | Home hero, inner page heroes, the "Selected work" band. At most two forest bands per page, plus the footer. |
+| `--forest-950` | #052812 | Footer, case tiles, map cards |
+| `--green` | #0B4E1A | REMO brand green: links, small headings, focus ring on white |
+| `--green-700` | #13652A | Type labels and categories on white |
+| `--lime` | #88CD2C | Primary button (dark text), lit countries on the maps, focus ring on forest. Never text on white. |
 | `--lime-hover` | #9AD648 | Primary button hover |
-| `--blue` | #2DA0F3 | Non-text accents only |
-| `--blue-text` | #1A6FB0 | Blue text, such as dates (class `date`) |
-| `--white` | #FFFFFF | Page and card background |
-| `--grey-band` | #F5F5F7 | Alternate section background |
-| `--green-tint` | #F1F7ED | One highlighted block per page at most |
-| `--text` | #111111 | Body text |
-| `--text-muted` | #4A5550 | Secondary text and captions |
-| `--line` | #E2E6E1 | Hairlines and dividers |
-| `--line-input` | #8A938C | Form field borders |
-| `--error` | #B42318 | Form errors |
+| `--lime-200` | #D6EEB5 | Selected filter, form confirmation |
+| `--sky` | #2DA0F3 | The logo's lens only. Never text. |
+| `--blue-text` | #1A6FB0 | If blue text is ever needed (5.3:1 on white) |
+| `--ink` | #0F1A14 | Text |
+| `--ink-2` | #2F3B34 | Secondary text, navigation |
+| `--muted` | #55615A | Captions and labels (6.5:1 on white) |
+| `--mist` | #F4F6F2 | Alternate section background |
+| `--line` | #DCE3D8 | Hairlines |
+| `--on-dark-2` | #C9D6CC | Body text on forest |
+| `--on-dark-3` | #A9BBAE | Labels on forest |
 
-Contrast rules:
+Contrast rules: text on lime is always forest (9.2:1); white is never set on lime or sky; lime text appears only on forest (6.9:1).
 
-- Text on lime is always deep green (5.1:1). White on lime is 1.9:1 and fails.
-- Lime text is allowed only on deep green (5.1:1), never on white or grey.
-- `--blue` is never used for text. Use `--blue-text` (5.3:1 on white).
+### Type
 
-### Fonts
+Manrope (headings, buttons) and Inter (text), self-hosted from `assets/fonts/` (Fontsource 5.3.0, Latin subset) and preloaded on every page. Sentence case everywhere, no capitals or tracked labels above headings. Body text is 17 px with a line height of 1.6.
 
-Open Sans (weights 600 to 800) for headings and Inter (weights 400 to 600) for text, self-hosted from `assets/fonts/` as variable WOFF2 files with their SIL Open Font Licence. Every page preloads both files. Headings use weight 700; body text is 16 px with a line height of 1.6.
+### Layout and backgrounds
 
-### Section backgrounds
-
-Sections alternate between white and `band-grey`. A page has at most one `band-green` band (with `is-dark`) besides the hero and the footer, and at most one `band-tint` block. No two neighbouring sections share a background. When you show a hidden section (see below), give it the background that keeps this alternation; on About, the hidden quality section is already `band-tint`.
+A 1240 px container. The recurring composition is the 4 / 8 split (`.split`): the heading and one-sentence lead on the left, the evidence on the right. White and mist sections alternate and no two neighbouring sections share a background; forest is used at most twice per page. Radius 12 px for tiles and images, 20 px for dialogs, a full pill for buttons only. No shadows.
 
 ### Components
 
-- Buttons are pill-shaped: `btn btn--primary` (lime, deep green text), `btn btn--outline` (on white) and `btn btn--outline-light` (on deep green). Links use `text-link`.
-- An eyebrow (`<p class="eyebrow">`) goes above a section's H2 only.
-- Logos keep their own colours. `main.js` sizes each logo by its proportions so that wide and square logos look similar in weight.
+Only these exist. If a page seems to need something else, reuse one of them.
 
-## Hidden slots
+1. Header (mark, five links, one button) and the full-screen mobile menu (`#site-menu`).
+2. Hero: home (`.hero`, forest field, photo and the map card) and inner pages (`.page-hero`, breadcrumb, H1, one-line lead).
+3. Split section (`.split`).
+4. Register row (`.register`, `.reg-row`): practices, assignments.
+5. Case tile (`.case`, in `.mosaic` or `.case-row`) with its location map.
+6. Logo tile (`.logo-grid`, `.logo-tile`) and the partner popup (`#partner-dialog`).
+7. Person tile (`.people`, `.person`) and the profile drawer (`#profile-dialog`).
+8. Steps (`.steps`), for a real sequence only.
+9. Fact column (`.fact-col`): label and value pairs.
+10. Contact band (`.contact-band`) and footer.
 
-Some sections are already in the HTML but carry the `hidden` attribute because REMO has not yet supplied the content. Examples are a project's client, funder and period, a person's expertise, and the About page's quality assurance, history and company details. To publish one, fill in the text and delete `hidden` from that element (and from its parent section if the parent is hidden too). CONTENT-NEEDED.md says what each slot needs.
+### Motion
+
+One orchestrated moment on arrival (the home hero: heading, text, photo, then the four countries lighting up), and otherwise motion only in answer to a visitor: hover states, the two dialogs, filter changes and page-to-page transitions (cross-document View Transitions, with the header kept still). Only `transform`, `opacity` and `clip-path` are animated. With "reduce motion" switched on, everything changes instantly. Browsers without View Transitions (Firefox at present) get CSS keyframe fallbacks.
+
+## Showing only confirmed content
+
+Nothing unconfirmed is on the site, and no empty field is shown: the case pages, the partner popup and the profiles leave out every field that has no value. CONTENT-NEEDED.md lists what REMO still has to supply and where each item would appear.
+
+## Add a partner, or publish the work done with one
+
+Each organisation is a record in `assets/data/partners.json`. Fill in what REMO has confirmed:
+
+```json
+{
+  "id": "unicef",
+  "relationship": "Client",
+  "years": "2016 to 2024",
+  "assignments": [
+    { "title": "...", "year": "2024", "country": "Rwanda", "service": "Monitoring and evaluation", "role": "Lead firm", "caseUrl": "/projects/..." }
+  ],
+  "quote": { "text": "...", "name": "...", "title": "..." },
+  "confirmed": true
+}
+```
+
+That is all: when a record has `confirmed: true` and at least one assignment, `main.js` turns its logo tile on Home and on Clients and partners into a link that opens the popup, marked with a green dot. Set `confirmed` only after REMO has confirmed the relationship and the permission to show the logo, and add a quote only with written permission.
+
+For a new organisation, add a record (with `logo`, `logoWidth` and `logoHeight`), put the logo file in `assets/img/logos/`, and copy one `<li>` in the right category on `partners.html`, changing `data-partner-id`, the image and the name.
+
+## Add or update a person
+
+Each person is a record in `assets/data/team.json`. Until `consentToPublish` is `true`, only their name and role appear anywhere. With consent, the profile drawer and their page show whatever is filled in: `portrait` (4:5, for example `/assets/img/team/<id>.jpg`), `location`, `bio` (80 to 120 words, third person, approved by the person), `expertise`, `methods` and `sectors` (up to eight tags in all), `selectedAssignments` (up to five), `education`, `languages`, `linkedin` and `cv`.
+
+After any change to `team.json`, rebuild the team pages:
+
+```bash
+node tools/build-team.mjs
+```
+
+It writes `team/<id>.html` for everyone, removes pages for people no longer in the file and updates the team entries in `sitemap.xml`. It takes the page shell from `about.html`, so run it again after you change the header or footer. For a new person, also copy a person tile on `about.html` (and on Home for leadership), changing the `href`, `data-person`, initials, name and role.
 
 ## Add a project
 
 1. Copy `projects/volcanoes-national-park-baseline.html` to `projects/<short-name>.html`.
-2. In the `<head>`, change the `<title>` (under 60 characters, key term first), the description (150 to 160 characters), `canonical`, `og:url`, `og:title`, `og:description` and the breadcrumb in the JSON-LD.
-3. In the page hero, change the type of work (the line above the heading), the heading and the breadcrumb. In the facts list (Client, Funder, Location, Period, REMO's role, Practice lead), fill in each confirmed `<dd>` and delete `hidden` from its `<div>`.
-4. Fill in the sections you have (The question, Methods and sample, Deliverables, How the findings were used) and delete `hidden` from each one and from `<div class="section case-body">`.
-5. Add a row to the table in `projects.html`, and add the project to "Other assignments" on the other case pages.
-6. Add the address to `sitemap.xml`.
+2. In the `<head>`, change the `<title>` (under 60 characters, key term first), the description (120 to 160 characters), `canonical`, `og:url`, `og:title`, `og:description` and the breadcrumb in the JSON-LD.
+3. In the page hero, change the breadcrumb, the heading and the lead (type of work and country).
+4. In the fact column, keep only confirmed facts (Client, Funder, Country, Period, REMO's role, Method). Make a location map for the country (see Maps) and change the map card.
+5. Write the sections you have, in this order: Context, Our approach (with sample sizes), What we found, How it was used. Each is a `<section class="case-section">` with an `<h2>`, placed before "Other assignments".
+6. Add a row to the register on `projects.html` with its `data-service`, `data-country` and `data-year` values, and add or update the matching filter buttons. Add the project to "Other assignments" on the other case pages, and as a case tile on its practice page if it is one of the two shown there.
+7. Add the address to `sitemap.xml`.
 
 Publish only what the client has agreed can be public.
 
-## Add a team member
+## The logo mark
 
-In `about.html`, copy an `<li class="profile">` inside the Leadership or Associate consultants list and change the initials, name and role. With a portrait, replace `<span class="monogram" ...>AB</span>` with `<img class="portrait" src="/assets/img/team/<name>.jpg" width="128" height="128" alt="">`. Use a square image at least 128 px across. Leave the `alt` empty, because the name is already next to it. Fill in the Expertise, Qualifications and Languages slots as described above. Publish a person's details only with their consent.
-
-## Replace the logo with the SVG wordmark
-
-The header and footer currently use the square REMO mark as a PNG. When REMO supplies the original wordmark as an SVG (do not redraw it):
-
-1. Save it as `assets/img/brand/remo-wordmark.svg`.
-2. In the header of every page, replace everything inside `<a class="brand" href="/">` (the `<picture>` and the `<span class="brand-text">`) with:
-
-   ```html
-   <img class="brand-wordmark" src="/assets/img/brand/remo-wordmark.svg" width="W" height="H" alt="Research Moguls (REMO)">
-   ```
-
-   W and H are the width and height from the SVG's `viewBox`. The stylesheet sets the height to 36 px and keeps the proportions.
-3. In the footer of every page, add `logo-tile--wordmark` to the class of `<a class="logo-tile">` and replace its `<picture>` with the same `<img>`, but with `alt=""`, because the link already has a label.
-
-The header and footer are identical on every page, so a find and replace across the HTML files does both.
+The header, menu and footer use the restored PNG mark from remo.rw, served at its display size of 40 by 40 px. The design brief includes a vector redraw of the mark; it replaces the PNG only once REMO approves it (see CONTENT-NEEDED.md). To switch, replace the `<picture>` inside each `.brand` link with an inline `<svg>` of the approved mark, sized 40 by 40.
 
 ## Consultation form
 
@@ -174,7 +212,7 @@ The maps in use were made with:
 ## Checks
 
 ```bash
-npx html-validate "*.html" "projects/*.html"
+npx html-validate "*.html" "projects/*.html" "services/*.html" "team/*.html"
 npx -p stylelint -p stylelint-config-standard stylelint "assets/css/*.css"
 ```
 
