@@ -2,13 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://remo.rw/</loc></url>
   <url><loc>https://remo.rw/about</loc></url>
-  <url><loc>https://remo.rw/contact</loc></url>
-  <url><loc>https://remo.rw/partners</loc></url>
-  <url><loc>https://remo.rw/privacy</loc></url>
-  <url><loc>https://remo.rw/projects</loc></url>
   <url><loc>https://remo.rw/services</loc></url>
+  <url><loc>https://remo.rw/services/monitoring-evaluation</loc></url>
+  <url><loc>https://remo.rw/services/market-research</loc></url>
+  <url><loc>https://remo.rw/services/project-planning-management</loc></url>
+  <url><loc>https://remo.rw/services/consultancy-advisory</loc></url>
+  <url><loc>https://remo.rw/projects</loc></url>
   <url><loc>https://remo.rw/projects/financial-sector-development-strategy</loc></url>
   <url><loc>https://remo.rw/projects/rwanda-ace-economic-analysis</loc></url>
   <url><loc>https://remo.rw/projects/somalia-long-term-development-vision</loc></url>
   <url><loc>https://remo.rw/projects/volcanoes-national-park-baseline</loc></url>
+  <url><loc>https://remo.rw/partners</loc></url>
+  <url><loc>https://remo.rw/contact</loc></url>
+  <url><loc>https://remo.rw/privacy</loc></url>
+  <url><loc>https://remo.rw/team/arthur-byabagamba</loc></url>
+  <url><loc>https://remo.rw/team/solomon-nsereko</loc></url>
+  <url><loc>https://remo.rw/team/david-muganwa</loc></url>
+  <url><loc>https://remo.rw/team/zainab-musoni</loc></url>
+  <url><loc>https://remo.rw/team/fiona-gatere</loc></url>
+  <url><loc>https://remo.rw/team/meghan-charkowitz</loc></url>
+  <url><loc>https://remo.rw/team/nthati-rose-lesaoana</loc></url>
+  <url><loc>https://remo.rw/team/benon-karara</loc></url>
+  <url><loc>https://remo.rw/team/kennethe-githuma</loc></url>
+  <url><loc>https://remo.rw/team/james-muturi</loc></url>
+  <url><loc>https://remo.rw/team/chris-ashiona-moha</loc></url>
+  <url><loc>https://remo.rw/team/emmanuel-niyonsaba</loc></url>
+  <url><loc>https://remo.rw/team/rachel-muzirankoni</loc></url>
 </urlset>
