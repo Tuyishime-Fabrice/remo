@@ -17,7 +17,6 @@ const about = read('about.html');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const initials = (n) => { const w = n.trim().split(/\s+/); return (w[0][0] + w[w.length - 1][0]).toUpperCase(); };
 const has = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v));
-const arrow = '<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg>';
 
 // Split about.html into the parts every page shares.
 const mainStart = about.indexOf('<main id="main">');
@@ -25,8 +24,10 @@ const mainEnd = about.indexOf('</main>') + '</main>'.length;
 if (mainStart < 0 || mainEnd < 7) throw new Error('about.html has no <main id="main">');
 const before = about.slice(0, mainStart);
 const after = about.slice(mainEnd);
-const contactBand = (about.match(/<section class="section contact-band[\s\S]*?<\/section>/) || [])[0];
-if (!contactBand) throw new Error('about.html has no contact band');
+const ctaBand = (about.match(/<section class="section section--cta[\s\S]*?<\/section>/) || [])[0];
+if (!ctaBand) throw new Error('about.html has no call to action band');
+const heroMap = (about.match(/<img class="page-hero-map"[^>]*>/) || [''])[0];
+const arrowNe = '<svg aria-hidden="true"><use href="#i-arrow-ne"/></svg>';
 
 function portrait(p, cls) {
   if (p.consentToPublish && p.portrait) return `<span class="${cls}"><img src="${esc(p.portrait)}" width="400" height="500" alt="" loading="lazy" decoding="async"></span>`;
@@ -34,7 +35,7 @@ function portrait(p, cls) {
 }
 
 function tile(p) {
-  return `<li><a class="person" href="/team/${p.id}" data-person="${p.id}" aria-haspopup="dialog">${portrait(p, 'portrait')}<h3>${esc(p.name)}</h3><p>${esc(p.role)}</p></a></li>`;
+  return `<li><a class="person" href="/team/${p.id}" data-person="${p.id}" aria-haspopup="dialog">${portrait(p, 'portrait')}<div class="person-text"><h3>${esc(p.name)}</h3><p>${esc(p.role)}</p></div><span class="person-go">${arrowNe}</span></a></li>`;
 }
 
 function profileSections(p) {
@@ -69,28 +70,33 @@ function page(p) {
   const sections = profileSections(p);
   const lead = esc(p.role) + (p.consentToPublish && p.location ? `, ${esc(p.location)}` : '');
   const main = `
-<section class="page-hero on-dark" aria-labelledby="page-title">
-  <div class="wrap">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/about#team">Team</a></li><li><span aria-current="page">${esc(p.name)}</span></li></ol></nav>
-    <h1 id="page-title">${esc(p.name)}</h1>
-    <p class="page-lead">${lead}</p>
-  </div>
-</section>
-
-<section class="section section--white" aria-label="Profile">
-  <div class="wrap split">
-    <aside class="split-head profile-aside" aria-label="Facts">
-      ${portrait(p, 'pf-portrait')}
-      <dl class="fact-col">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    </aside>
-    <div class="split-body">
-      ${sections}
-      ${colleagues.length ? `<section class="pf-section" aria-labelledby="s-team"><h2 class="h3" id="s-team">Also in ${p.group === 'Leadership' ? 'the leadership team' : esc(p.group.toLowerCase())}</h2><ul class="people people--small">${colleagues.map(tile).join('')}</ul></section>` : ''}
+<section class="page-hero is-dark" aria-labelledby="page-title">
+  <div class="page-hero-frame">
+    ${heroMap}
+    <div class="container page-hero-inner">
+      <div>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/about">About us</a></li><li><a href="/about#team">Our team</a></li><li><span aria-current="page">${esc(p.name)}</span></li></ol></nav>
+        <h1 id="page-title">${esc(p.name)}</h1>
+        <p class="lead">${lead}</p>
+      </div>
     </div>
   </div>
 </section>
 
-${contactBand.replace('section--white', 'section--mist').replace('section--forest on-dark', 'section--mist').replace(/<h2 id="cta-title">[\s\S]*?<\/h2>/, `<h2 id="cta-title">Discuss an assignment with ${esc(p.name.split(' ')[0])} and the REMO team.</h2>`)}
+<section class="section" aria-label="Profile">
+  <div class="container profile-grid">
+    <aside class="profile-aside" aria-label="Facts">
+      ${portrait(p, 'pf-portrait')}
+      <dl class="fact-col">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    </aside>
+    <div class="profile-body">
+      ${sections}
+      ${colleagues.length ? `<section class="pf-section" aria-labelledby="s-team"><h2 class="h3" id="s-team">Also in ${p.group === 'Leadership' ? 'the leadership team' : esc(p.group.toLowerCase())}</h2><ul class="associates associates--small">${colleagues.map(tile).join('')}</ul></section>` : ''}
+    </div>
+  </div>
+</section>
+
+${ctaBand.replace(/<h2 id="cta-title">[\s\S]*?<\/h2>/, `<h2 id="cta-title">Discuss an assignment with ${esc(p.name.split(' ')[0])} and the REMO team.</h2>`).replace(/(<\/h2>)<p>[\s\S]*?<\/p>/, `$1<p>Send the terms of reference or a short brief, and say in your message that you would like to work with ${esc(p.name)}.</p>`)}
 `;
   const title = `${p.name}, ${p.role} | REMO`;
   const desc = `${p.name} is ${/^[AEIOU]/.test(p.role) ? 'an' : 'a'} ${p.role.toLowerCase()} at Research Moguls (REMO), a research and evaluation firm based in Kigali, Rwanda.`;
@@ -110,7 +116,7 @@ ${contactBand.replace('section--white', 'section--mist').replace('section--fores
     .replace(/<meta property="og:type" content="[^"]*">/, '<meta property="og:type" content="profile">')
     .replace(/(<script type="application\/ld\+json">[\s\S]*?<\/script>\n?)+/, ld + '\n')
     .replace(/<a href="\/about" aria-current="page">/g, '<a href="/about">')
-    .replace(/<a href="\/about#team">Team<\/a>/g, '<a href="/about#team" aria-current="true">Team</a>');
+    .replace(/<a href="\/about#team">Our team/g, '<a href="/about#team" aria-current="page">Our team');
   if (title.length >= 60) console.warn(`title is ${title.length} characters: ${title}`);
   if (desc.length > 160) console.warn(`description is ${desc.length} characters: ${desc}`);
   return head + '<main id="main">' + main + '</main>' + after;

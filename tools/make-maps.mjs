@@ -23,9 +23,9 @@ const OUT = new URL('../assets/img/maps/', import.meta.url);
 const lakes = json('./data/lakes-east-africa.geojson').features;
 
 const LAND = '#FFFFFF';
-const LIT = '#88CD2C';
-const WATER = '#052812'; // forest-950, the background of the map cards and tiles
-const EDGE = '#073716'; // forest-900, borders drawn across lit countries
+const LIT = '#C6E86B';
+const WATER = '#0A2C21'; // forest-deep, the background of the map cards and tiles
+const EDGE = '#0F3D2E'; // forest, borders drawn across lit countries
 
 // Countries as the United Nations recognises them: Natural Earth draws Somaliland
 // separately, so it is merged back into Somalia.

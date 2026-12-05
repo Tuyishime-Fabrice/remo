@@ -1,5 +1,16 @@
 # Changelog
 
+## The original design, with the new features (branch design/merge-original-look)
+
+REMO preferred the original redesign, so the site returns to its look and keeps the work done since.
+
+- Fonts: Schibsted Grotesk and Source Serif 4 italic again, self-hosted with their licences. Manrope and Inter are removed.
+- Colours and shape: forest, lime and paper tokens; framed panels with rounded corners; a floating white header with About us and Services dropdowns; lime call to action bands; a rounded forest footer.
+- Home: a hero with the three office photographs changing every 7 seconds, the East Africa map card and a rail of the four practices; who we are with key facts and a photo collage; the practices as a bento grid; selected work; how an assignment runs; the people who lead the work; clients and partners; what to expect from every assignment; the consultation form.
+- Inner pages: framed forest heroes with breadcrumb and fact cards; practice details with tick lists and tools; project cards and rows; partner categories with sticky headings beside a logo wall; contact cards and the form side by side.
+- Kept: honest copy, the partner popup and profile drawer driven by the data files, team and practice pages, project and partner filters, the outline maps (recoloured for the forest backgrounds), the form with its email fallback, versioned stylesheet and script links, and the accessibility checks.
+- Not brought back: the News pages and testimonials, which have no published content.
+
 ## Real maps and fresh files
 
 - The dot maps are replaced by vector outline maps with real country borders and lakes, from Natural Earth. Rwanda, Uganda, Kenya and Burundi are lit in lime, and the Kigali office is marked. The About map names the four countries and their neighbours.

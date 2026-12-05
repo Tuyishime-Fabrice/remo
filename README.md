@@ -17,7 +17,7 @@ assets/css/styles.css         The component kit and page layouts.
 assets/js/main.js             Menu, filters, partner popup, profile drawer and the consultation form.
 assets/data/partners.json     The 51 organisations: name, category, logo and, once confirmed, the work done together.
 assets/data/team.json         The 13 people: name, role and, once they consent, their profile.
-assets/fonts/                 Manrope and Inter, variable WOFF2, with their SIL Open Font Licences.
+assets/fonts/                 Schibsted Grotesk and Source Serif 4 italic, WOFF2, with their SIL Open Font Licences.
 assets/img/                   photos/, logos/, brand/ (from tools/fetch-images.py) and maps/ (from tools/make-maps.mjs).
 tools/fetch-images.py         One-off copy of images from the WordPress media library.
 tools/make-maps.mjs           Makes the outline maps from Natural Earth borders and lakes (tools/data/).
@@ -77,57 +77,53 @@ A new version makes every browser fetch the new file at once. As a second safegu
 
 ## Design
 
-The direction is "Counted in the field": REMO's own colours used with discipline, Manrope and Inter, real photographs only, and one signature device, the outline map of East Africa with REMO's four countries lit. Every value is a token in `assets/css/tokens.css`.
+The design is the original REMO redesign, which REMO chose: framed forest panels with rounded corners, lime accents, white cards on a pale paper background, Schibsted Grotesk for text and Source Serif 4 italic for statements. It is combined with the features built since: the data-driven partner popup and profile drawer, team and practice pages, filters, outline maps, the consultation form and the accessibility work. Every value is a token in `assets/css/tokens.css`.
 
 ### Colours
 
 | Token | Value | Use |
 |---|---|---|
-| `--forest-900` | #073716 | Home hero, inner page heroes, the "Selected work" band. At most two forest bands per page, plus the footer. |
-| `--forest-950` | #052812 | Footer, case tiles, map cards |
-| `--green` | #0B4E1A | REMO brand green: links, small headings, focus ring on white |
-| `--green-700` | #13652A | Type labels and categories on white |
-| `--lime` | #88CD2C | Primary button (dark text), lit countries on the maps, focus ring on forest. Never text on white. |
-| `--lime-hover` | #9AD648 | Primary button hover |
-| `--lime-200` | #D6EEB5 | Selected filter, form confirmation |
-| `--sky` | #2DA0F3 | The logo's lens only. Never text. |
-| `--blue-text` | #1A6FB0 | If blue text is ever needed (5.3:1 on white) |
-| `--ink` | #0F1A14 | Text |
-| `--ink-2` | #2F3B34 | Secondary text, navigation |
-| `--muted` | #55615A | Captions and labels (6.5:1 on white) |
-| `--mist` | #EAF2E3 | Sage: alternate section background, portrait and tag tints |
-| `--line` | #DCE3D8 | Hairlines |
-| `--on-dark-2` | #C9D6CC | Body text on forest |
-| `--on-dark-3` | #A9BBAE | Labels on forest |
+| `--forest` | #0F3D2E | Home hero, inner page heroes, dark panels and cards |
+| `--forest-deep` | #0A2C21 | Footer, map backgrounds, cards on forest |
+| `--forest-raised` | #164B3A | Raised cards inside forest panels (the method steps) |
+| `--green` | #006C48 | REMO brand green: links, small headings, focus ring on light backgrounds |
+| `--lime` | #C6E86B | Primary buttons, chips, call to action bands, lit countries, focus ring on forest |
+| `--lime-hover` | #D3F07F | Lime button hover |
+| `--lime-soft` | #E9F5C9 | Tags, tool chips, live logo tiles, form confirmation |
+| `--paper` | #F3F6F1 | Page background |
+| `--white` | #FFFFFF | Panels, cards, the header bar |
+| `--ink` | #12231C | Text |
+| `--ink-2` | #2C4A3B | Text on lime |
+| `--muted` | #55665D | Captions and labels (5.6:1 on paper) |
+| `--line` | #D9E1DA | Hairlines and card borders |
+| `--on-dark` / `--on-dark-muted` | #E8EFEA / #A9BDB2 | Text and labels on forest |
 
-Contrast rules: text on lime is always forest (9.2:1); white is never set on lime or sky; lime text appears only on forest (6.9:1).
+Contrast rules: text on lime is always forest; lime text appears only on forest.
 
 ### Type
 
-Manrope (headings, buttons) and Inter (text), self-hosted from `assets/fonts/` (Fontsource 5.3.0, Latin subset) and preloaded on every page. Sentence case everywhere, no capitals or tracked labels above headings. Body text is 17 px with a line height of 1.6.
+Schibsted Grotesk (all text, weights 400 to 700) and Source Serif 4 italic (the vision quote and the vision and mission statements), self-hosted from `assets/fonts/` with their SIL Open Font Licences. Sentence case everywhere. Body text is 17 px with a line height of 1.6.
 
 ### Layout and backgrounds
 
-A 1240 px container. The recurring composition is the 4 / 8 split (`.split`): the heading and one-sentence lead on the left, the evidence on the right. White and sage sections alternate and no two neighbouring sections share a background; forest is used at most twice per page. On sage sections the hairline colour is a shade darker so rules stay visible. Radius 12 px for tiles and images, 20 px for dialogs, a full pill for buttons only. No shadows.
+A 1240 px container on a paper background. Heroes, white panels, forest panels and the footer sit in a frame inset by 12 px (8 px on phones) with 28 px corners. Cards use 20 px corners, small cards and fields 14 px, buttons a full pill. The header is a white floating bar with About us and Services dropdowns; below 1080 px it becomes a menu button.
 
 ### Components
 
-Only these exist. If a page seems to need something else, reuse one of them.
-
-1. Header (mark, five links, one button) and the full-screen mobile menu (`#site-menu`).
-2. Hero: home (`.hero`, forest field, photo and the map card) and inner pages (`.page-hero`, breadcrumb, H1, one-line lead).
-3. Split section (`.split`).
-4. Register row (`.register`, `.reg-row`): practices, assignments.
-5. Case tile (`.case`, in `.mosaic` or `.case-row`) with its location map.
-6. Logo tile (`.logo-grid`, `.logo-tile`) and the partner popup (`#partner-dialog`).
-7. Person tile (`.people`, `.person`) and the profile drawer (`#profile-dialog`).
-8. Steps (`.steps`), for a real sequence only.
-9. Fact column (`.fact-col`): label and value pairs.
-10. Contact band (`.contact-band`) and footer.
+1. Header (`.site-header`, `.nav-bar`, dropdown `.submenu`, `.menu-toggle`) and footer (`.site-footer`).
+2. Heroes: home (`.hero-frame` with the photo slideshow, map card and practice rail) and inner pages (`.page-hero-frame` with breadcrumb, meta cards and the faint map).
+3. Section head (`.section-head`), white panel (`.panel`) and forest panel (`.panel--forest`).
+4. Service bento (`.service-grid`, `.svc`) and service detail (`.svc-detail`, `.covers`, `.tools`, `.q-list`).
+5. Project feature (`.project-feature`), project rows (`.project-list`, `.project-row`) and project cards (`.proj-grid`, `.proj-card`).
+6. Logo wall (`.logo-grid`, `.logo-tile`) and the partner popup (`#partner-dialog`).
+7. Person cards (`.leaders`, `.associates`, `.person`) and the profile drawer (`#profile-dialog`).
+8. Method steps (`.steps-row`), for a real sequence only.
+9. Facts (`.facts`, `.page-hero-meta`, `.case-facts`, `.fact-col`).
+10. Contact card with the form (`.contact-card`) and the lime call to action band (`.cta-band`).
 
 ### Motion
 
-One orchestrated moment on arrival (the home hero: heading, text, photo, then the four countries lighting up), and otherwise motion only in answer to a visitor: hover states, the two dialogs, filter changes and page-to-page transitions (cross-document View Transitions, with the header kept still). Only `transform`, `opacity` and `clip-path` are animated. With "reduce motion" switched on, everything changes instantly. Browsers without View Transitions (Firefox at present) get CSS keyframe fallbacks.
+The home hero rises in on arrival, the four countries on the map light up one after another, and the three office photographs change every 7 seconds (paused while the tab is hidden). Otherwise motion only answers the visitor: hover states, dropdowns, the two dialogs, filter changes and page-to-page transitions (cross-document View Transitions). With "reduce motion" switched on, the slideshow stops and everything changes instantly.
 
 ## Showing only confirmed content
 
@@ -216,7 +212,7 @@ This writes `assets/img/maps/map-uganda.svg`. Use `--size 300x340` for a tall co
 node tools/make-maps.mjs region
 ```
 
-It also prints where each label on the About page goes, as percentages of the map's width and height. The labels are HTML, so they use the site's fonts; their positions are set in `about.html`.
+It also prints where each label on the About page goes, as percentages of the map's width and height. The labels are HTML, so they use the site's fonts; their positions are set in `about.html` and `index.html` (the home map card).
 
 The maps in use were made with:
 
