@@ -125,6 +125,7 @@ p{text-wrap:pretty}
 /* 6. SECTIONS AND SPLIT ------------------------------------- */
 .section{padding:var(--section) 0}
 .section--white{background:var(--white)}
+.section--mist{--line:#D2DDCA;background:var(--mist)}
 .section--white + .section--white{border-top:1px solid var(--line)}
 .section--forest{background:var(--forest-900);color:#fff}
 .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -191,6 +192,7 @@ p{text-wrap:pretty}
 .steps li{position:relative;padding-top:32px;border-top:1.5px solid var(--ink);counter-increment:s}
 .steps li::before{content:counter(s);position:absolute;top:-17px;left:0;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:inherit;border:1.5px solid var(--ink);font-family:var(--font-display);font-weight:800;font-size:var(--fs-small)}
 .section--white .steps li::before{background:var(--white)}
+.section--mist .steps li::before{background:var(--mist)}
 .steps h3{font-size:1.25rem;margin-bottom:10px}
 .steps p{font-size:var(--fs-small);color:var(--ink-2)}
 
@@ -198,6 +200,7 @@ p{text-wrap:pretty}
 .people--small{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
 .person{display:block;color:var(--ink);text-decoration:none}
 .portrait{position:relative;display:grid;place-items:center;aspect-ratio:4/5;border-radius:var(--r-tile);background:#fff;border:1px solid var(--line);overflow:hidden}
+.section--white .portrait{background:var(--mist);border-color:transparent}
 .portrait img{width:100%;height:100%;object-fit:cover}
 .mono{font-family:var(--font-display);font-weight:800;font-size:clamp(2.5rem,1.5rem + 2vw,3.5rem);letter-spacing:-.02em;color:var(--green)}
 .people--small .mono{font-size:clamp(1.75rem,1.2rem + 1.2vw,2.5rem)}
@@ -263,7 +266,7 @@ p{text-wrap:pretty}
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:start}
 .form-card{padding:clamp(24px,4vw,40px);border:1px solid var(--line);border-radius:var(--r-dialog);background:#fff}
 .form-intro{margin:12px 0 28px;color:var(--muted);max-width:56ch}
-.no-js-note{margin-bottom:20px;padding:12px 16px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-tile);font-size:var(--fs-small)}
+.no-js-note{margin-bottom:20px;padding:12px 16px;background:var(--mist);border-radius:var(--r-tile);font-size:var(--fs-small)}
 .office{position:sticky;top:100px;display:grid;gap:20px}
 .office .link{justify-self:start}
 .prose{max-width:68ch}
@@ -338,7 +341,7 @@ dialog{padding:0;border:0;color:var(--ink);background:#fff;max-width:none;max-he
 .dlg-quote{margin:28px 0 0;padding-left:20px;border-left:3px solid var(--lime)}
 .dlg-quote p{font-family:var(--font-display);font-weight:600;font-size:1.125rem;line-height:1.4}
 .dlg-quote footer{margin-top:8px;font-size:var(--fs-small);color:var(--muted)}
-.dlg-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 28px;border-top:1px solid var(--line);background:var(--white)}
+.dlg-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 28px;border-top:1px solid var(--line);background:var(--mist)}
 .dlg-count{font-size:var(--fs-small);color:var(--muted)}
 .pager{display:flex;gap:8px}
 .pager button{min-height:44px;padding:0 16px;border-radius:var(--r-pill);border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:var(--fs-small);cursor:pointer}
@@ -347,7 +350,7 @@ dialog{padding:0;border:0;color:var(--ink);background:#fff;max-width:none;max-he
 .profile-dialog[open]{display:flex}
 .profile-dialog .top{display:flex;justify-content:flex-end;padding:20px 20px 0}
 .profile-dialog .inner{padding:0 40px 40px;overflow:auto}
-.pf-portrait{display:grid;place-items:center;width:200px;aspect-ratio:4/5;border-radius:var(--r-tile);background:var(--white);border:1px solid var(--line);overflow:hidden}
+.pf-portrait{display:grid;place-items:center;width:200px;aspect-ratio:4/5;border-radius:var(--r-tile);background:var(--mist);overflow:hidden}
 .pf-portrait img{width:100%;height:100%;object-fit:cover}
 .pf-portrait .mono{font-size:3.5rem}
 .pf-name{margin-top:28px;font-size:2.25rem}
@@ -355,7 +358,7 @@ dialog{padding:0;border:0;color:var(--ink);background:#fff;max-width:none;max-he
 .profile-dialog .pf-section{margin-top:32px}
 .profile-dialog .pf-section h3{font-size:1rem;margin-bottom:10px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.tags li{padding:5px 11px;border-radius:var(--r-pill);background:var(--white);border:1px solid var(--line);font-size:var(--fs-small)}
+.tags li{padding:6px 12px;border-radius:var(--r-pill);background:var(--mist);font-size:var(--fs-small)}
 .pf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 
 /* Dialog motion when View Transitions are not available */

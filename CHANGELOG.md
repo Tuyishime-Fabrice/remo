@@ -4,7 +4,8 @@
 
 - The dot maps are replaced by vector outline maps with real country borders and lakes, from Natural Earth. Rwanda, Uganda, Kenya and Burundi are lit in lime, and the Kigali office is marked. The About map names the four countries and their neighbours.
 - Stylesheet and script links carry a version, so browsers load new files after each change (`tools/stamp-assets.mjs`).
-- Every light section is plain white.
+- Light sections alternate between white and a fresh sage green (#EAF2E3), which replaces the old grey mist.
+- The three office photographs are in place, taken from the design brief pack (1456 px wide). The originals from remo.rw will be sharper.
 
 ## Counted in the field (branch design/counted-in-the-field)
 

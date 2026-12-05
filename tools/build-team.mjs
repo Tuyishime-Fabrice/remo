@@ -90,7 +90,7 @@ function page(p) {
   </div>
 </section>
 
-${contactBand.replace('section--forest on-dark', 'section--white').replace(/<h2 id="cta-title">[\s\S]*?<\/h2>/, `<h2 id="cta-title">Discuss an assignment with ${esc(p.name.split(' ')[0])} and the REMO team.</h2>`)}
+${contactBand.replace('section--white', 'section--mist').replace('section--forest on-dark', 'section--mist').replace(/<h2 id="cta-title">[\s\S]*?<\/h2>/, `<h2 id="cta-title">Discuss an assignment with ${esc(p.name.split(' ')[0])} and the REMO team.</h2>`)}
 `;
   const title = `${p.name}, ${p.role} | REMO`;
   const desc = `${p.name} is ${/^[AEIOU]/.test(p.role) ? 'an' : 'a'} ${p.role.toLowerCase()} at Research Moguls (REMO), a research and evaluation firm based in Kigali, Rwanda.`;

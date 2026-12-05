@@ -95,7 +95,7 @@ The direction is "Counted in the field": REMO's own colours used with discipline
 | `--ink` | #0F1A14 | Text |
 | `--ink-2` | #2F3B34 | Secondary text, navigation |
 | `--muted` | #55615A | Captions and labels (6.5:1 on white) |
-| `--mist` | #F4F6F2 | Hover tint on logo tiles only |
+| `--mist` | #EAF2E3 | Sage: alternate section background, portrait and tag tints |
 | `--line` | #DCE3D8 | Hairlines |
 | `--on-dark-2` | #C9D6CC | Body text on forest |
 | `--on-dark-3` | #A9BBAE | Labels on forest |
@@ -108,7 +108,7 @@ Manrope (headings, buttons) and Inter (text), self-hosted from `assets/fonts/` (
 
 ### Layout and backgrounds
 
-A 1240 px container. The recurring composition is the 4 / 8 split (`.split`): the heading and one-sentence lead on the left, the evidence on the right. Every light section is plain white, and a hairline separates two white sections that meet; forest is used at most twice per page. Radius 12 px for tiles and images, 20 px for dialogs, a full pill for buttons only. No shadows.
+A 1240 px container. The recurring composition is the 4 / 8 split (`.split`): the heading and one-sentence lead on the left, the evidence on the right. White and sage sections alternate and no two neighbouring sections share a background; forest is used at most twice per page. On sage sections the hairline colour is a shade darker so rules stay visible. Radius 12 px for tiles and images, 20 px for dialogs, a full pill for buttons only. No shadows.
 
 ### Components
 
