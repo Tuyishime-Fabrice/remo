@@ -134,6 +134,7 @@ p{text-wrap:pretty}
 .on-dark .sec-lead{color:var(--on-dark-2)}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
 .sec-head .sec-title{max-width:20ch}
+.sec-lead--gap{margin:0 0 28px}
 
 /* 7. LOGO TILES --------------------------------------------- */
 .logo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0 1px 1px 0}

@@ -133,6 +133,44 @@
   var has = function (v) { return Array.isArray(v) ? v.length > 0 : !!v; };
   var clearHash = function () { history.replaceState(null, "", location.pathname + location.search); };
 
+  /* Tiles follow the data, so publishing needs no change to the HTML:
+     a partner with confirmed: true and at least one assignment becomes a
+     link that opens the popup, and a person who has consented to publish
+     and has a portrait gets it in place of the monogram. */
+  var upgraded = Promise.resolve();
+  var plainTiles = document.querySelectorAll("[data-partner-id]");
+  if (plainTiles.length && document.getElementById("partner-dialog") && window.fetch) {
+    upgraded = load("partners").then(function (d) {
+      var live = {}, any = false;
+      d.partners.forEach(function (p) { if (p.confirmed && p.assignments && p.assignments.length) live[p.id] = p; });
+      forEach(plainTiles, function (span) {
+        var p = live[span.getAttribute("data-partner-id")];
+        if (!p) return;
+        var a = document.createElement("a");
+        a.className = "logo-tile is-live";
+        a.href = "/partners#partner=" + p.id;
+        a.setAttribute("data-partner", p.id);
+        a.setAttribute("aria-haspopup", "dialog");
+        a.setAttribute("aria-label", p.name + ": see work together");
+        a.innerHTML = span.innerHTML + '<span class="hint" aria-hidden="true">See work together</span>';
+        span.parentNode.replaceChild(a, span);
+        any = true;
+      });
+      if (any) forEach(document.querySelectorAll("[data-live-note]"), function (n) { n.hidden = false; });
+    }).catch(function () {});
+  }
+  var monos = document.querySelectorAll("[data-person] .portrait .mono");
+  if (monos.length && window.fetch) {
+    load("team").then(function (d) {
+      var by = {};
+      d.team.forEach(function (p) { if (p.consentToPublish && p.portrait) by[p.id] = p; });
+      forEach(monos, function (m) {
+        var p = by[m.closest("[data-person]").getAttribute("data-person")];
+        if (p) m.outerHTML = '<img src="' + esc(p.portrait) + '" width="400" height="500" alt="" loading="lazy" decoding="async">';
+      });
+    }).catch(function () {});
+  }
+
   /* A dialog closes the same way from Escape, the close button and the
      backdrop. A click that ends on the backdrop after selecting text
      inside the dialog does not count. */
@@ -313,13 +351,15 @@
   /* Deep links: /partners#partner=unicef and /about#team=<id> open the dialog */
   var deep = location.hash.match(/^#(partner|team)=([a-z0-9-]+)$/);
   if (deep) {
-    var sel = deep[1] === "partner" ? '[data-partner="' + deep[2] + '"]' : '[data-person="' + deep[2] + '"]';
-    var target = $(sel);
-    if (target) {
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-      target.scrollIntoView({ block: "center" });
-      target.click();
-    }
+    upgraded.then(function () {
+      var sel = deep[1] === "partner" ? '[data-partner="' + deep[2] + '"]' : '[data-person="' + deep[2] + '"]';
+      var target = $(sel);
+      if (target) {
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        target.scrollIntoView({ block: "center" });
+        target.click();
+      }
+    });
   }
 
 
