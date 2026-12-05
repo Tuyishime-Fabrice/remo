@@ -20,7 +20,7 @@ assets/data/team.json         The 13 people: name, role and, once they consent, 
 assets/fonts/                 Manrope and Inter, variable WOFF2, with their SIL Open Font Licences.
 assets/img/                   photos/, logos/, brand/ (from tools/fetch-images.py) and maps/ (from tools/make-maps.mjs).
 tools/fetch-images.py         One-off copy of images from the WordPress media library.
-tools/make-maps.mjs           Makes the dot maps from Natural Earth boundaries.
+tools/make-maps.mjs           Makes the outline maps from Natural Earth borders and lakes (tools/data/).
 tools/build-team.mjs          Makes the team pages from team.json and lists them in sitemap.xml.
 tools/stamp-assets.mjs        Gives the stylesheet and script links a version, so browsers load the new files.
 package.json                  Development packages for the two Node tools. The site itself has no dependencies.
@@ -77,7 +77,7 @@ A new version makes every browser fetch the new file at once. As a second safegu
 
 ## Design
 
-The direction is "Counted in the field": REMO's own colours used with discipline, Manrope and Inter, real photographs only, and one signature device, the lit dot map of East Africa. Every value is a token in `assets/css/tokens.css`.
+The direction is "Counted in the field": REMO's own colours used with discipline, Manrope and Inter, real photographs only, and one signature device, the outline map of East Africa with REMO's four countries lit. Every value is a token in `assets/css/tokens.css`.
 
 ### Colours
 
@@ -194,7 +194,9 @@ The form in `contact.html` posts to the URL in its `data-endpoint` attribute, as
 
 ## Maps
 
-The dot maps in `assets/img/maps/` are generated from Natural Earth 1:50m country boundaries (the `world-atlas` package) by `tools/make-maps.mjs`. Every map is drawn for a forest background: land in white dots, the highlighted country in lime.
+The maps in `assets/img/maps/` are vector outline maps made by `tools/make-maps.mjs` from Natural Earth data, which is in the public domain: country borders from the `world-atlas` package (1:50m for the region, 1:10m for single countries) and lakes from Natural Earth 1:10m, trimmed to East Africa in `tools/data/lakes-east-africa.geojson`. Somaliland, which Natural Earth draws separately, is shown as part of Somalia, as the United Nations recognises it.
+
+Every map is drawn for a forest background: other countries as faint shapes with thin white borders, the highlighted countries in lime, lakes in dark forest, and an optional white marker for a place.
 
 Install the three development packages once (they are used only by the tools, never by the site):
 
@@ -208,20 +210,22 @@ Make a location map for a new project's country in one command: give the ISO 316
 node tools/make-maps.mjs country 800 uganda 29.3 -1.7 35.2 4.4
 ```
 
-This writes `assets/img/maps/map-uganda.svg`. Use `--size 300x340 --step 8` for a tall country, and `--pin <longitude>,<latitude>` to mark a place. To redraw the East Africa map used in the hero, the About page and the footer:
+This writes `assets/img/maps/map-uganda.svg`. Use `--size 300x340` for a tall country, and `--pin <longitude>,<latitude>` to mark a place. To redraw the East Africa map used in the hero, the About page, the footer and the 404 page:
 
 ```bash
 node tools/make-maps.mjs region
 ```
 
+It also prints where each label on the About page goes, as percentages of the map's width and height. The labels are HTML, so they use the site's fonts; their positions are set in `about.html`.
+
 The maps in use were made with:
 
 | File | Command |
 |---|---|
-| `east-africa-dots-by-country.svg` | `node tools/make-maps.mjs region` |
+| `east-africa.svg` | `node tools/make-maps.mjs region` |
 | `map-rwanda.svg` | `node tools/make-maps.mjs country 646 rwanda 27.5 -3.6 32.5 0.4` |
 | `map-rwanda-kigali.svg` | `node tools/make-maps.mjs country 646 rwanda-kigali 27.5 -3.6 32.5 0.4 --pin 30.06,-1.95` |
-| `map-somalia.svg` | `node tools/make-maps.mjs country 706 somalia 40.5 -2.2 51.8 12.2 --size 300x340 --step 8` |
+| `map-somalia.svg` | `node tools/make-maps.mjs country 706 somalia 40.5 -2.2 51.8 12.2 --size 300x340` |
 
 ## Checks
 

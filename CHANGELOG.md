@@ -1,5 +1,11 @@
 # Changelog
 
+## Real maps and fresh files
+
+- The dot maps are replaced by vector outline maps with real country borders and lakes, from Natural Earth. Rwanda, Uganda, Kenya and Burundi are lit in lime, and the Kigali office is marked. The About map names the four countries and their neighbours.
+- Stylesheet and script links carry a version, so browsers load new files after each change (`tools/stamp-assets.mjs`).
+- Every light section is plain white.
+
 ## Counted in the field (branch design/counted-in-the-field)
 
 This replaces the "REMO brand restored" design, following the design brief of 5 December 2026.

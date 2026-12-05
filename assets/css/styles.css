@@ -100,11 +100,11 @@ p{text-wrap:pretty}
   .js .hero h1>span{transform:translateY(102%);animation:rise 900ms var(--ease) 80ms forwards}
   .js .hero-lead,.js .hero-actions{opacity:0;animation:fade 700ms var(--ease) 420ms forwards}
   .js .hero-photo img{transform:scale(1.06);animation:settle 1800ms var(--ease) forwards}
-  .js .hero-map .dots-lit{opacity:0;animation:light 600ms var(--ease) forwards}
-  .js .hero-map .dots-rw{animation-delay:700ms}
-  .js .hero-map .dots-bi{animation-delay:860ms}
-  .js .hero-map .dots-ug{animation-delay:1020ms}
-  .js .hero-map .dots-ke{animation-delay:1180ms}
+  .js .hero-map .map-lit{opacity:0;animation:light 600ms var(--ease) forwards}
+  .js .hero-map .map-rw{animation-delay:700ms}
+  .js .hero-map .map-bi{animation-delay:860ms}
+  .js .hero-map .map-ug{animation-delay:1020ms}
+  .js .hero-map .map-ke{animation-delay:1180ms}
 }
 @keyframes rise{to{transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -252,9 +252,14 @@ p{text-wrap:pretty}
 .pf-section+.pf-section{margin-top:40px}
 .pf-section h2,.pf-section h3{margin-bottom:12px}
 .where-map{position:relative;align-self:center}
-.where-map img{width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
-.map-label{position:absolute;transform:translate(14px,-50%);font-size:var(--fs-small);font-weight:600;color:#fff;white-space:nowrap;pointer-events:none}
-.map-label--left{transform:translate(calc(-100% - 18px),-50%)}
+.where-map img{width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
+.map-label{position:absolute;transform:translate(14px,-50%);font-size:var(--fs-small);font-weight:600;line-height:1.25;color:#fff;white-space:nowrap;pointer-events:none}
+.map-label small{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--on-dark-2)}
+.map-label--left{transform:translate(calc(-100% - 10px),-50%);text-align:right}
+.map-label--left.map-label--up{transform:translate(calc(-100% - 10px),-78%)}
+.map-label--left.map-label--down{transform:translate(calc(-100% - 10px),-10%)}
+.map-label--in{transform:translate(-50%,-50%);color:var(--forest-900);font-weight:700}
+.map-label--ctx{transform:translate(-50%,-50%);font-size:var(--fs-xs);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-3)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:start}
 .form-card{padding:clamp(24px,4vw,40px);border:1px solid var(--line);border-radius:var(--r-dialog);background:#fff}
 .form-intro{margin:12px 0 28px;color:var(--muted);max-width:56ch}
@@ -439,6 +444,7 @@ dialog{padding:0;border:0;color:var(--ink);background:#fff;max-width:none;max-he
   .profile-dialog .inner{padding:0 20px 32px}
   .pf-portrait{width:160px}
   .map-label{font-size:var(--fs-xs)}
+  .map-label--ctx,.map-label small{display:none}
 }
 @media (max-width:400px){
   .people--small{grid-template-columns:1fr 1fr}
