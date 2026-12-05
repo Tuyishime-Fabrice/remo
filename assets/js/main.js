@@ -1,30 +1,37 @@
 /* Research Moguls (REMO) site script, with no dependencies.
-   Everything here is progressive enhancement: the pages remain
-   readable and navigable without it. */
+   Everything here is progressive enhancement: without it every page is
+   readable, every tile is a working link and the form falls back to email. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
-  window.__remoReady = true; /* tells the inline <head> guard that reveals are handled */
-  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var reduceMotion = motionQuery.matches;
-  var hasIO = "IntersectionObserver" in window;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canMorph = !!document.startViewTransition;
   var forEach = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  if (!canMorph) root.classList.add("no-vt");
+
+  /* Run a DOM change inside a View Transition when the browser has them
+     and the visitor has not asked for reduced motion; otherwise at once. */
+  function transition(update) {
+    if (reduceMotion || !canMorph) { update(); return Promise.resolve(); }
+    return document.startViewTransition(update).finished.catch(function () {});
+  }
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  };
 
   /* ---------------------------------------------------------
-     Image fallbacks: hide broken remote images and give their
-     frame a quiet brand surface instead of a broken-image icon.
+     Image fallbacks: a logo that fails shows the organisation's
+     name; a photo that fails leaves a plain panel, no broken icon.
      --------------------------------------------------------- */
   function markFailed(img) {
     if (img.classList.contains("img-failed")) return;
     img.classList.add("img-failed");
-    var logoItem = img.closest(".logo-wall li");
-    if (logoItem) { logoItem.classList.add("logo-fail"); return; }
-    /* Small brand marks (header, footer tile, captions) are simply hidden */
-    if (img.closest(".brand, figcaption")) return;
-    var tile = img.closest(".logo-tile");
-    if (tile) { tile.classList.add("media-failed"); return; }
-    var frame = img.closest("figure, .hero-media, .project-feature");
+    var logo = img.closest(".logo-box, .dlg-logo");
+    if (logo) { logo.classList.add("logo-fail"); return; }
+    if (img.closest(".brand")) return;
+    var frame = img.closest("figure, .portrait, .pf-portrait");
     if (frame) frame.classList.add("media-failed");
   }
   forEach(document.images, function (img) {
@@ -33,178 +40,328 @@
   });
 
   /* ---------------------------------------------------------
-     Logo walls: size each logo by its proportions so that wide and
-     square logos carry a similar visual weight (see .logo-wall img).
+     Header: a hairline once the page has scrolled
      --------------------------------------------------------- */
-  forEach(document.querySelectorAll(".logo-wall img"), function (img) {
-    var setRatio = function () {
-      if (img.naturalWidth && img.naturalHeight) img.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(3));
-    };
-    if (img.complete) setRatio(); else img.addEventListener("load", setRatio);
-  });
+  var header = $(".site-header");
+  if (header) {
+    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 
   /* ---------------------------------------------------------
-     Header: hairline once the page has scrolled.
-     A sentinel and an IntersectionObserver avoids scroll listeners.
+     Mobile menu: a full-screen dialog that fades in and out
      --------------------------------------------------------- */
-  var header = document.querySelector(".site-header");
-  if (header) {
-    if (hasIO) {
-      var sentinel = document.createElement("div");
-      sentinel.setAttribute("aria-hidden", "true");
-      sentinel.style.cssText = "position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none";
-      document.body.prepend(sentinel);
-      new IntersectionObserver(function (entries) {
-        header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
-      }).observe(sentinel);
-    } else {
-      header.classList.add("is-scrolled");
+  var menu = document.getElementById("site-menu");
+  var menuBtn = $(".menu-btn");
+  if (menu && menuBtn && menu.showModal) {
+    var closeMenu = function () {
+      if (!menu.open) return;
+      if (reduceMotion) { menu.close(); return; }
+      menu.classList.add("is-closing");
+      setTimeout(function () { menu.classList.remove("is-closing"); menu.close(); }, 190);
+    };
+    menuBtn.addEventListener("click", function () { menu.showModal(); });
+    menu.addEventListener("cancel", function (e) { e.preventDefault(); closeMenu(); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("[data-close]")) closeMenu();
+      var a = e.target.closest("a[href]");
+      if (a && a.getAttribute("href").indexOf("#") > -1 && a.pathname === location.pathname) closeMenu();
+    });
+    menu.addEventListener("close", function () { menuBtn.focus(); });
+    window.matchMedia("(min-width: 1081px)").addEventListener("change", function (m) { if (m.matches && menu.open) menu.close(); });
+  }
+
+  /* ---------------------------------------------------------
+     Old service anchors (/services#market-research) now have
+     their own pages (/services/market-research)
+     --------------------------------------------------------- */
+  if (/^\/services(\.html)?$/.test(location.pathname)) {
+    var practice = location.hash.slice(1);
+    if (/^(monitoring-evaluation|market-research|project-planning-management|consultancy-advisory)$/.test(practice)) {
+      location.replace("/services/" + practice);
+    } else if (practice === "baselines") {
+      location.replace("/services/monitoring-evaluation#baselines");
     }
   }
 
   /* ---------------------------------------------------------
-     Mobile menu
+     Filters (Projects, Clients and partners): buttons that
+     filter the list in place, inside a View Transition
      --------------------------------------------------------- */
-  var toggle = document.querySelector(".menu-toggle");
-  var nav = document.getElementById("primary-nav");
-  var mobileQuery = window.matchMedia("(max-width: 1100px)");
-  function setMenu(open) {
-    if (!toggle || !nav) return;
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    nav.classList.toggle("is-open", open);
-    root.classList.toggle("menu-open", open && mobileQuery.matches);
-  }
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      setMenu(toggle.getAttribute("aria-expanded") !== "true");
-    });
-    var onBreakpoint = function () { if (!mobileQuery.matches) setMenu(false); };
-    if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", onBreakpoint);
-    else if (mobileQuery.addListener) mobileQuery.addListener(onBreakpoint);
-  }
-
-  /* ---------------------------------------------------------
-     Dropdown menus (click / keyboard; hover handled in CSS)
-     --------------------------------------------------------- */
-  var menus = Array.prototype.slice.call(document.querySelectorAll(".nav-item.has-menu"));
-  function closeMenus(except) {
-    menus.forEach(function (m) {
-      if (m !== except) {
-        m.classList.remove("is-open");
-        m.querySelector("button").setAttribute("aria-expanded", "false");
-      }
-    });
-  }
-  menus.forEach(function (m) {
-    var btn = m.querySelector("button");
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var open = !m.classList.contains("is-open");
-      closeMenus(m);
-      m.classList.toggle("is-open", open);
-      btn.setAttribute("aria-expanded", String(open));
-    });
-    /* Close a desktop dropdown when keyboard focus leaves it */
-    m.addEventListener("focusout", function (e) {
-      if (!mobileQuery.matches && e.relatedTarget && !m.contains(e.relatedTarget)) {
-        m.classList.remove("is-open");
-        btn.setAttribute("aria-expanded", "false");
-      }
-    });
-  });
-  document.addEventListener("click", function (e) {
-    if (!e.target.closest(".has-menu")) closeMenus();
-    if (nav && nav.classList.contains("is-open") && !e.target.closest("#primary-nav") && !e.target.closest(".menu-toggle")) setMenu(false);
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
-    var openItem = document.querySelector(".nav-item.is-open");
-    if (openItem) { closeMenus(); openItem.querySelector("button").focus(); }
-    else if (nav && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
-  });
-  if (nav) {
-    nav.addEventListener("click", function (e) {
-      var a = e.target.closest("a");
-      if (a && (a.getAttribute("href") || "").indexOf("#") !== -1) { setMenu(false); closeMenus(); }
-    });
-  }
-
-  /* ---------------------------------------------------------
-     Scroll reveals (IntersectionObserver, once per element)
-     --------------------------------------------------------- */
-  var revealEls = document.querySelectorAll("[data-reveal]");
-  function showAll() { forEach(revealEls, function (el) { el.classList.add("is-in"); }); }
-  if (reduceMotion || !hasIO) {
-    showAll();
-  } else if (revealEls.length) {
-    var revealIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("is-in"); revealIO.unobserve(en.target); }
+  forEach(document.querySelectorAll("[data-filters]"), function (box) {
+    var list = $(box.getAttribute("data-filters"));
+    if (!list) return;
+    var items = list.querySelectorAll(".reg-row, .partner-cat");
+    var status = $(".filter-status", box);
+    var state = {};
+    var apply = function () {
+      var shown = 0, total = 0;
+      forEach(items, function (it) {
+        var ok = Object.keys(state).every(function (k) { return !state[k] || it.getAttribute("data-" + k) === state[k]; });
+        it.classList.toggle("is-filtered", !ok);
+        var n = it.classList.contains("partner-cat") ? it.querySelectorAll(".logo-grid > li").length : 1;
+        total += n;
+        if (ok) shown += n;
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    forEach(revealEls, function (el) { revealIO.observe(el); });
-    /* Anything already above the fold when arriving via an anchor */
-    window.addEventListener("load", function () {
-      forEach(revealEls, function (el) { if (el.getBoundingClientRect().bottom < 0) el.classList.add("is-in"); });
+      var noun = list.querySelector(".partner-cat") ? "organisations" : "assignments";
+      if (status) status.textContent = shown === total ? "" : "Showing " + shown + " of " + total + " " + noun + ".";
+    };
+    box.hidden = false;
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-value]");
+      if (!btn || btn.getAttribute("aria-pressed") === "true") return;
+      var group = btn.closest("[data-filter]");
+      forEach(group.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      state[group.getAttribute("data-filter")] = btn.getAttribute("data-value");
+      transition(apply);
     });
+  });
+
+  /* ---------------------------------------------------------
+     Data for the two dialogs, fetched once when first needed
+     --------------------------------------------------------- */
+  var cache = {};
+  function load(name) {
+    if (!cache[name]) {
+      cache[name] = fetch("/assets/data/" + name + ".json", { headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    }
+    return cache[name];
+  }
+  var initials = function (n) { var w = n.trim().split(/\s+/); return (w[0][0] + w[w.length - 1][0]).toUpperCase(); };
+  var has = function (v) { return Array.isArray(v) ? v.length > 0 : !!v; };
+  var clearHash = function () { history.replaceState(null, "", location.pathname + location.search); };
+
+  /* Tiles follow the data, so publishing needs no change to the HTML:
+     a partner with confirmed: true and at least one assignment becomes a
+     link that opens the popup, and a person who has consented to publish
+     and has a portrait gets it in place of the monogram. */
+  var upgraded = Promise.resolve();
+  var plainTiles = document.querySelectorAll("[data-partner-id]");
+  if (plainTiles.length && document.getElementById("partner-dialog") && window.fetch) {
+    upgraded = load("partners").then(function (d) {
+      var live = {}, any = false;
+      d.partners.forEach(function (p) { if (p.confirmed && p.assignments && p.assignments.length) live[p.id] = p; });
+      forEach(plainTiles, function (span) {
+        var p = live[span.getAttribute("data-partner-id")];
+        if (!p) return;
+        var a = document.createElement("a");
+        a.className = "logo-tile is-live";
+        a.href = "/partners#partner=" + p.id;
+        a.setAttribute("data-partner", p.id);
+        a.setAttribute("aria-haspopup", "dialog");
+        a.setAttribute("aria-label", p.name + ": see work together");
+        a.innerHTML = span.innerHTML + '<span class="hint" aria-hidden="true">See work together</span>';
+        span.parentNode.replaceChild(a, span);
+        any = true;
+      });
+      if (any) forEach(document.querySelectorAll("[data-live-note]"), function (n) { n.hidden = false; });
+    }).catch(function () {});
+  }
+  var monos = document.querySelectorAll("[data-person] .portrait .mono");
+  if (monos.length && window.fetch) {
+    load("team").then(function (d) {
+      var by = {};
+      d.team.forEach(function (p) { if (p.consentToPublish && p.portrait) by[p.id] = p; });
+      forEach(monos, function (m) {
+        var p = by[m.closest("[data-person]").getAttribute("data-person")];
+        if (p) m.outerHTML = '<img src="' + esc(p.portrait) + '" width="400" height="500" alt="" loading="lazy" decoding="async">';
+      });
+    }).catch(function () {});
+  }
+
+  /* A dialog closes the same way from Escape, the close button and the
+     backdrop. A click that ends on the backdrop after selecting text
+     inside the dialog does not count. */
+  function wireClose(dlg, close) {
+    var downInside = false;
+    dlg.addEventListener("pointerdown", function (e) { downInside = e.target !== dlg; });
+    dlg.addEventListener("click", function (e) {
+      if (e.target.closest("[data-close]")) { close(); return; }
+      if (e.target === dlg && !downInside) close();
+    });
+    dlg.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
   }
 
   /* ---------------------------------------------------------
-     In-page "jump" navigation: highlight the section in view
+     Partner popup: "work we did together"
+     Only partners with confirmed: true and at least one
+     assignment open it; their tiles carry data-partner.
      --------------------------------------------------------- */
-  forEach(document.querySelectorAll("[data-spy]"), function (spyNav) {
-    var links = spyNav.querySelectorAll('a[href^="#"]');
-    if (!links.length || !hasIO) return;
-    var byId = {};
-    forEach(links, function (a) { byId[a.getAttribute("href").slice(1)] = a; });
-    var setActive = function (id) {
-      forEach(links, function (a) { a.classList.remove("is-active"); a.removeAttribute("aria-current"); });
-      var a = byId[id];
-      if (!a && spyNav.scrollLeft > 0) spyNav.scrollTo({ left: 0 });
-      if (a) {
-        a.classList.add("is-active");
-        a.setAttribute("aria-current", "true");
-        /* keep the active tab visible in a horizontally scrolling bar */
-        var bar = spyNav;
-        if (bar.scrollWidth > bar.clientWidth) {
-          var left = a.offsetLeft - 24;
-          if (left < bar.scrollLeft || a.offsetLeft + a.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left: left, behavior: reduceMotion ? "auto" : "smooth" });
+  var pd = document.getElementById("partner-dialog");
+  if (pd) {
+    var pdLogo = $("#pd-logo", pd);
+    var pdList = [], pdIndex = 0, pdTile = null, pdData = {};
+    var visibleTiles = function () {
+      return Array.prototype.filter.call(document.querySelectorAll("[data-partner]"), function (t) { return !t.closest(".is-filtered"); });
+    };
+    var fillPartner = function (i) {
+      pdIndex = i;
+      var tile = pdList[i];
+      var p = pdData[tile.getAttribute("data-partner")];
+      var img = tile.querySelector(".logo-box");
+      pdLogo.innerHTML = img ? img.innerHTML : "";
+      pdLogo.classList.toggle("logo-fail", !!(img && img.classList.contains("logo-fail")));
+      $("#pd-kicker", pd).textContent = p.category || "";
+      $("#pd-title", pd).textContent = p.name;
+      var facts = [];
+      if (p.relationship) facts.push(["Relationship", p.relationship]);
+      if (p.years) facts.push(["Years", p.years]);
+      if (p.assignments.length) facts.push(["Assignments", String(p.assignments.length)]);
+      var html = facts.length ? '<dl class="facts">' + facts.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>" : "";
+      html += '<h3>Work together</h3><ul class="work-list">' + p.assignments.map(function (a) {
+        var meta = [a.service, a.country, a.year].filter(Boolean).map(esc).join(", ");
+        return "<li><div><strong>" + esc(a.title) + "</strong>" + (meta ? '<div class="meta">' + meta + "</div>" : "") + "</div>" +
+          (a.caseUrl ? '<a class="link" href="' + esc(a.caseUrl) + '">Case page</a>' : "") + "</li>";
+      }).join("") + "</ul>";
+      if (p.quote && p.quote.text) {
+        html += '<blockquote class="dlg-quote"><p>' + esc(p.quote.text) + "</p><footer>" + [p.quote.name, p.quote.title].filter(Boolean).map(esc).join(", ") + "</footer></blockquote>";
+      }
+      $("#pd-body", pd).innerHTML = html;
+      $("#pd-body", pd).scrollTop = 0;
+      $("#pd-count", pd).textContent = (i + 1) + " of " + pdList.length;
+      $(".pager", pd).hidden = pdList.length < 2;
+      history.replaceState(null, "", "#partner=" + p.id);
+    };
+    var openPartner = function (tile) {
+      load("partners").then(function (d) {
+        d.partners.forEach(function (p) { pdData[p.id] = p; });
+        pdList = visibleTiles();
+        var i = pdList.indexOf(tile);
+        if (i < 0) { pdList = Array.prototype.slice.call(document.querySelectorAll("[data-partner]")); i = pdList.indexOf(tile); }
+        pdTile = tile;
+        var from = tile.querySelector(".logo-box");
+        from.style.viewTransitionName = "partner-logo";
+        transition(function () {
+          from.style.viewTransitionName = "";
+          fillPartner(i);
+          pdLogo.style.viewTransitionName = "partner-logo";
+          pd.showModal();
+        });
+      }).catch(function () { location.href = tile.href; });
+    };
+    var closePartner = function () {
+      var back = pdList[pdIndex] && pdList[pdIndex].querySelector(".logo-box");
+      transition(function () {
+        pdLogo.style.viewTransitionName = "";
+        pd.close();
+        if (back) back.style.viewTransitionName = "partner-logo";
+      }).then(function () { if (back) back.style.viewTransitionName = ""; });
+      clearHash();
+    };
+    var step = function (n) {
+      if (pdList.length < 2) return;
+      transition(function () { fillPartner((pdIndex + n + pdList.length) % pdList.length); });
+    };
+    document.addEventListener("click", function (e) {
+      var tile = e.target.closest("[data-partner]");
+      if (!tile || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+      e.preventDefault();
+      openPartner(tile);
+    });
+    pd.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-step]");
+      if (b) step(+b.getAttribute("data-step"));
+    });
+    pd.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    });
+    pd.addEventListener("close", function () {
+      var t = pdList[pdIndex] || pdTile;
+      if (t) t.focus();
+    });
+    wireClose(pd, closePartner);
+  }
+
+  /* ---------------------------------------------------------
+     Profile drawer: a short portfolio. Without consent
+     (consentToPublish) only the name and role are shown.
+     --------------------------------------------------------- */
+  var pf = document.getElementById("profile-dialog");
+  if (pf) {
+    var pfPortrait = $("#pf-portrait", pf);
+    var pfTile = null;
+    var fillProfile = function (p) {
+      var ok = p.consentToPublish;
+      pfPortrait.innerHTML = ok && p.portrait ? '<img src="' + esc(p.portrait) + '" width="400" height="500" alt="">' : '<span class="mono" aria-hidden="true">' + initials(p.name) + "</span>";
+      var parts = ['<h2 class="pf-name" id="pf-name">' + esc(p.name) + "</h2>",
+        '<p class="pf-role">' + esc(p.role) + (ok && p.location ? ", " + esc(p.location) : "") + "</p>"];
+      if (ok) {
+        if (has(p.bio)) parts.push('<div class="pf-section"><p>' + esc(p.bio) + "</p></div>");
+        var tags = [].concat(p.expertise || [], p.methods || [], p.sectors || []).slice(0, 8);
+        if (tags.length) parts.push('<div class="pf-section"><h3>Expertise</h3><ul class="tags">' + tags.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>");
+        var work = (p.selectedAssignments || []).slice(0, 5);
+        if (work.length) parts.push('<div class="pf-section"><h3>Selected assignments</h3><ul class="work-list">' + work.map(function (a) {
+          var meta = [a.role, a.year].filter(Boolean).map(esc).join(", ");
+          return "<li><div><strong>" + esc(a.title) + "</strong>" + (meta ? '<div class="meta">' + meta + "</div>" : "") + "</div>" +
+            (a.caseUrl ? '<a class="link" href="' + esc(a.caseUrl) + '">Case page</a>' : "") + "</li>";
+        }).join("") + "</ul></div>");
+        var edu = [].concat(p.education || []);
+        var langs = [].concat(p.languages || []);
+        if (edu.length || langs.length) {
+          parts.push('<div class="pf-section"><h3>' + (edu.length && langs.length ? "Education and languages" : edu.length ? "Education" : "Languages") + "</h3>" +
+            (edu.length ? "<p>" + edu.map(esc).join("<br>") + "</p>" : "") + (langs.length ? "<p>" + langs.map(esc).join(", ") + "</p>" : "") + "</div>");
         }
       }
+      var actions = ['<a class="btn btn--forest" href="/team/' + esc(p.id) + '">Full profile</a>'];
+      if (ok && p.linkedin) actions.push('<a class="btn btn--line" href="' + esc(p.linkedin) + '" rel="noopener">LinkedIn</a>');
+      if (ok && p.cv) actions.push('<a class="btn btn--line" href="' + esc(p.cv) + '">Download CV</a>');
+      parts.push('<div class="pf-actions">' + actions.join("") + "</div>");
+      $("#pf-body", pf).innerHTML = parts.join("");
+      pf.querySelector(".inner").scrollTop = 0;
+      history.replaceState(null, "", "#team=" + p.id);
     };
-    var sections = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
-    /* On every boundary crossing, pick the last section whose top has
-       passed 40% of the viewport (none when above the first one). */
-    var update = function () {
-      var line = window.innerHeight * 0.4, current = null;
-      sections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= line) current = sec.id; });
-      setActive(current);
+    var openProfile = function (tile) {
+      var id = tile.getAttribute("data-person");
+      load("team").then(function (d) {
+        var p = d.team.filter(function (x) { return x.id === id; })[0];
+        if (!p) { location.href = tile.href; return; }
+        pfTile = tile;
+        var from = tile.querySelector(".portrait");
+        from.style.viewTransitionName = "profile-portrait";
+        transition(function () {
+          from.style.viewTransitionName = "";
+          fillProfile(p);
+          pfPortrait.style.viewTransitionName = "profile-portrait";
+          pf.showModal();
+        });
+      }).catch(function () { location.href = tile.href; });
     };
-    var spyIO = new IntersectionObserver(update, { rootMargin: "-40% 0px -59% 0px" });
-    sections.forEach(function (sec) { spyIO.observe(sec); });
-    update();
-  });
-
-  /* ---------------------------------------------------------
-     Article table of contents: highlight the section in view
-     --------------------------------------------------------- */
-  var tocLinks = document.querySelectorAll(".toc a");
-  if (tocLinks.length && hasIO) {
-    var map = {};
-    forEach(tocLinks, function (a) { map[a.getAttribute("href").slice(1)] = a; });
-    var heads = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
-    var updateToc = function () {
-      var line = window.innerHeight * 0.3, current = heads.length ? heads[0].id : null;
-      heads.forEach(function (h) { if (h.getBoundingClientRect().top <= line) current = h.id; });
-      forEach(tocLinks, function (a) { a.classList.remove("is-active"); a.removeAttribute("aria-current"); });
-      var a = map[current];
-      if (a) { a.classList.add("is-active"); a.setAttribute("aria-current", "location"); }
+    var closeProfile = function () {
+      var back = pfTile && pfTile.querySelector(".portrait");
+      transition(function () {
+        pfPortrait.style.viewTransitionName = "";
+        pf.close();
+        if (back) back.style.viewTransitionName = "profile-portrait";
+      }).then(function () { if (back) back.style.viewTransitionName = ""; });
+      clearHash();
     };
-    var tocIO = new IntersectionObserver(updateToc, { rootMargin: "-30% 0px -69% 0px" });
-    heads.forEach(function (h) { tocIO.observe(h); });
-    updateToc();
+    document.addEventListener("click", function (e) {
+      var tile = e.target.closest("[data-person]");
+      if (!tile || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+      e.preventDefault();
+      openProfile(tile);
+    });
+    pf.addEventListener("close", function () { if (pfTile) pfTile.focus(); });
+    wireClose(pf, closeProfile);
   }
+
+  /* Deep links: /partners#partner=unicef and /about#team=<id> open the dialog */
+  var deep = location.hash.match(/^#(partner|team)=([a-z0-9-]+)$/);
+  if (deep) {
+    upgraded.then(function () {
+      var sel = deep[1] === "partner" ? '[data-partner="' + deep[2] + '"]' : '[data-person="' + deep[2] + '"]';
+      var target = $(sel);
+      if (target) {
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        target.scrollIntoView({ block: "center" });
+        target.click();
+      }
+    });
+  }
+
 
   /* ---------------------------------------------------------
      Clipboard helper with an honest result
@@ -227,19 +384,6 @@
     document.body.removeChild(ta);
     return ok;
   }
-
-  /* Copy-link button (article) */
-  forEach(document.querySelectorAll("[data-copy-link]"), function (btn) {
-    var status = document.getElementById(btn.getAttribute("aria-describedby") || "");
-    btn.addEventListener("click", function () {
-      var url = btn.getAttribute("data-copy-link");
-      copyText(url).then(function (ok) {
-        btn.textContent = ok ? "Link copied" : "Copy link";
-        if (status) status.textContent = ok ? "Link copied to your clipboard." : "Copying was blocked by your browser. The link is: " + url;
-        if (ok) setTimeout(function () { btn.textContent = "Copy link"; if (status) status.textContent = ""; }, 2500);
-      });
-    });
-  });
 
   /* ---------------------------------------------------------
      Consultation form
@@ -363,5 +507,5 @@
   });
 
   /* Footer year */
-  forEach(document.querySelectorAll("[data-year]"), function (y) { y.textContent = new Date().getFullYear(); });
+  forEach(document.querySelectorAll("[data-this-year]"), function (y) { y.textContent = new Date().getFullYear(); });
 })();

@@ -1,5 +1,39 @@
 # Changelog
 
+## Counted in the field (branch design/counted-in-the-field)
+
+This replaces the "REMO brand restored" design, following the design brief of 5 December 2026.
+
+### Foundations
+- Design tokens in `assets/css/tokens.css`, loaded before the stylesheet: forest, REMO green, lime, mist, ink and muted, with the motion timings. Lime is used only for primary buttons, the lit countries on the maps and focus rings on forest.
+- Manrope for headings and Inter for text, self-hosted from Fontsource 5.3.0 and preloaded. Open Sans is removed with its licence.
+- The dot maps are generated from Natural Earth boundaries by `tools/make-maps.mjs`: East Africa with Rwanda, Burundi, Uganda and Kenya lit, Rwanda, Rwanda with Kigali marked, and Somalia. The old hand-made map is removed.
+- Cross-document page transitions: the page cross-fades while the header stays still.
+
+### Components
+- A new stylesheet built from the component kit only: header and full-screen mobile menu, home and inner page heroes, the 4 / 8 split, register rows with a circular arrow that fills lime on hover, case tiles with location maps, logo tiles, person tiles, numbered steps, fact columns, the contact band and the footer with the footprint map.
+- Removed: eyebrows above headings, tick lists, proof cards, the vision quote, the jump bars, scroll reveals and the dropdown menus.
+
+### Pages
+- Home: split hero with the office photograph and the map card, whose four countries light up one after another on arrival; clients and partners; what we do; selected work in a forest mosaic; how an assignment runs; the people who lead the work; contact band.
+- About: who we are with the vision and mission, where we work on a large labelled map, and the whole team as person tiles. "How an assignment runs" moved to Home.
+- Each person has a page at `/team/<id>`, made from `team.json` by `tools/build-team.mjs`.
+- Each practice has its own page at `/services/<practice>` with the questions clients bring, the methods and, where confirmed, its assignments. Old links to `/services#<practice>` and the old article addresses go to these pages.
+- Projects: a featured mosaic, then all assignments with service and country filters that work in place.
+- Case pages: a fact column with the location map, and the other assignments.
+- Clients and partners: category filters and full-colour logo tiles.
+- Contact: the form beside the office details and a map of Rwanda with Kigali marked.
+- A 404 page with the map and links to Home, Projects and Contact.
+
+### Interactions
+- Partner popup: an organisation with confirmed work opens a dialog listing it, with previous and next inside the current filter. The logo travels from the tile into the dialog. None is live yet, because no relationship has been confirmed.
+- Profile drawer: a person tile opens a drawer from the right with the portrait travelling into it. Until a person consents, it shows only their name, role and a link to their page.
+- Both dialogs use the native `<dialog>` element, close with Escape, the close button or the backdrop, return focus to the tile, keep the page behind still and open from links such as `/partners#partner=undp` and `/about#team=<id>`. On phones the popup is a bottom sheet and the drawer fills the screen.
+- With reduced motion set, nothing moves and everything still works. Without View Transitions, CSS keyframes are used instead.
+
+### Still missing
+- The photographs, logos, the REMO mark and the favicon: remo.rw could not be reached from the environment used for this work, so `tools/fetch-images.py` has not been run. It now also fits image sizes on the new pages and in `partners.json`.
+
 ## REMO brand restored (branch design/restore-remo-brand)
 
 - Colours now follow remo.rw: deep green #0B4E1A, lime #88CD2C and blue #2DA0F3, on white and light grey. The beige page, the dark forest green and the pale lime are gone. Lime buttons carry deep green text, and blue is not used for text.

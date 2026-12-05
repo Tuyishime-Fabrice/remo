@@ -2,3 +2,6 @@ tools
 *.md
 .htmlvalidate.json
 .stylelintrc.json
+node_modules
+package.json
+package-lock.json

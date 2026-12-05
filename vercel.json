@@ -40,23 +40,28 @@
     },
     {
       "source": "/news-why-me-matters",
-      "destination": "/services#monitoring-evaluation",
+      "destination": "/services/monitoring-evaluation",
       "permanent": true
     },
     {
       "source": "/why-monitoring-and-evaluation-me-is-key-to-sustainable-development-in-east-africa",
-      "destination": "/services#monitoring-evaluation",
+      "destination": "/services/monitoring-evaluation",
       "permanent": true
     },
     {
       "source": "/building-stronger-institutions-through-monitoring-evaluation-me",
-      "destination": "/services#monitoring-evaluation",
+      "destination": "/services/monitoring-evaluation",
       "permanent": true
     },
     {
       "source": "/the-power-of-evidence-based-research-in-driving-sustainable-development-in-east-africa",
-      "destination": "/services#monitoring-evaluation",
+      "destination": "/services/monitoring-evaluation",
       "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/about#team",
+      "permanent": false
     }
   ],
   "headers": [

@@ -1,0 +1,73 @@
+/* REMO design tokens. Approved direction: "Counted in the field" (see 01-DESIGN-DIRECTION.md).
+   Fonts are self-hosted from Fontsource (@fontsource-variable/manrope, @fontsource-variable/inter), Latin subset, OFL. */
+
+@font-face{font-family:"Manrope";src:url("../fonts/manrope-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/inter-var.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Manrope Fallback";src:local("Arial");size-adjust:103%;ascent-override:96%;descent-override:27%;line-gap-override:0%}
+@font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
+
+:root{
+  /* Colour */
+  --forest-950:#052812;   /* footer, tiles on forest, map card */
+  --forest-900:#073716;   /* hero field, selected work band */
+  --green:#0B4E1A;        /* REMO brand green: links, small headings, active states */
+  --green-700:#13652A;    /* category labels on white */
+  --lime:#88CD2C;         /* primary button (dark text), lit countries, focus on dark */
+  --lime-hover:#9AD648;   /* primary hover: lighter, so dark text stays at 5.7:1 */
+  --lime-200:#D6EEB5;     /* rare soft highlight */
+  --sky:#2DA0F3;          /* logo lens only */
+  --blue-text:#1A6FB0;    /* if blue text is ever needed (5.3:1 on white) */
+  --ink:#0F1A14;          /* text */
+  --ink-2:#2F3B34;        /* secondary headings, nav */
+  --muted:#55615A;        /* captions, meta (6.5:1 on white) */
+  --mist:#F4F6F2;         /* alternate sections */
+  --line:#DCE3D8;         /* hairlines */
+  --white:#FFFFFF;
+  --on-dark:#FFFFFF;
+  --on-dark-2:#C9D6CC;    /* body text on forest (8.9:1) */
+  --on-dark-3:#A9BBAE;    /* labels on forest (6.6:1) */
+  --error:#B42318;
+
+  /* Type */
+  --font-display:"Manrope","Manrope Fallback",Arial,sans-serif;
+  --font-text:"Inter","Inter Fallback",Arial,sans-serif;
+  --fs-hero:clamp(2.25rem,1.1rem + 3vw,3.75rem);
+  --fs-h2:clamp(2rem,1.5rem + 1.6vw,3rem);
+  --fs-h3:clamp(1.25rem,1.1rem + .5vw,1.625rem);
+  --fs-body:1.0625rem;
+  --fs-small:.9375rem;
+  --fs-xs:.8125rem;
+  --lh-tight:1.06;
+  --lh-head:1.15;
+  --lh-body:1.6;
+  --track-display:-.025em;
+
+  /* Space and shape */
+  --container:1240px;
+  --gutter:clamp(20px,4vw,40px);
+  --section:clamp(72px,9vw,128px);
+  --r-tile:12px;
+  --r-dialog:20px;
+  --r-pill:999px;
+
+  /* Motion */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --ease-in:cubic-bezier(.4,0,1,1);
+  --t-fast:160ms;
+  --t-ui:260ms;
+  --t-morph:460ms;
+  --t-slow:640ms;
+}
+
+@view-transition{navigation:auto}
+.site-header{view-transition-name:site-header}
+::view-transition-group(*){animation-duration:var(--t-morph);animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:240ms}
+
+html{scrollbar-gutter:stable}
+html:has(dialog[open]){overflow:hidden}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important;scroll-behavior:auto!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}

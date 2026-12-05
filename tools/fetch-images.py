@@ -98,7 +98,8 @@ for entry in SOURCES:
 
 # Make declared dimensions match the files on disk.
 tag = re.compile(r'<img\b[^>]*>')
-for page in list(ROOT.glob("*.html")) + list(ROOT.glob("projects/*.html")):
+pages = [p for p in ROOT.rglob("*.html") if "node_modules" not in p.parts]
+for page in pages:
     html = page.read_text(encoding="utf-8")
 
     def fix(m):
@@ -106,6 +107,8 @@ for page in list(ROOT.glob("*.html")) + list(ROOT.glob("projects/*.html")):
         src = re.search(r'\ssrc="([^"]+)"', t)
         if not src or src.group(1) not in sizes:
             return t
+        if "/brand/" in src.group(1):
+            return t  # the header and footer mark keeps its display size
         w, h = sizes[src.group(1)]
         t = re.sub(r'\swidth="\d+"', f' width="{w}"', t)
         return re.sub(r'\sheight="\d+"', f' height="{h}"', t)
@@ -113,6 +116,15 @@ for page in list(ROOT.glob("*.html")) + list(ROOT.glob("projects/*.html")):
     new = tag.sub(fix, html)
     if new != html:
         page.write_text(new, encoding="utf-8")
+
+# Keep the logo sizes in the partner data in step, so tiles the build makes stay right.
+data_file = ROOT / "assets" / "data" / "partners.json"
+if data_file.exists():
+    data = json.loads(data_file.read_text(encoding="utf-8"))
+    for p in data["partners"]:
+        if p.get("logo") in sizes:
+            p["logoWidth"], p["logoHeight"] = sizes[p["logo"]]
+    data_file.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 print(f"Wrote {len(sizes)} images (plus WebP copies).")
 if failed:
