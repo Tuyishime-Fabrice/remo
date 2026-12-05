@@ -22,6 +22,7 @@ assets/img/                   photos/, logos/, brand/ (from tools/fetch-images.p
 tools/fetch-images.py         One-off copy of images from the WordPress media library.
 tools/make-maps.mjs           Makes the dot maps from Natural Earth boundaries.
 tools/build-team.mjs          Makes the team pages from team.json and lists them in sitemap.xml.
+tools/stamp-assets.mjs        Gives the stylesheet and script links a version, so browsers load the new files.
 package.json                  Development packages for the two Node tools. The site itself has no dependencies.
 vercel.json                   Clean URLs, redirects from the old WordPress addresses, headers.
 robots.txt, sitemap.xml       For search engines. Update sitemap.xml when you add a page.
@@ -47,6 +48,18 @@ The site is deployed on Vercel from this repository. Vercel reads `vercel.json`:
 - `redirects` send the old WordPress addresses (`/who-we-are/`, `/our-partners/`, `/our-projects/` and so on) to the new pages.
 
 There is no build command and the output directory is the repository root.
+
+The live site is built from the production branch set in Vercel (Settings, Environments, Production). It must be `main`, the repository's default branch.
+
+### After changing a stylesheet or script
+
+Every page links to its stylesheets and script with a version taken from the file's contents, for example `/assets/css/styles.css?v=1e7d295091`. After any change to a file in `assets/css/` or `assets/js/`, update the versions before you commit:
+
+```bash
+node tools/stamp-assets.mjs
+```
+
+A new version makes every browser fetch the new file at once. As a second safeguard, `vercel.json` tells browsers to check with the server before reusing a stylesheet, script or data file. Fonts and images, which rarely change, are kept for seven days.
 
 ### Before launch on remo.rw
 
@@ -149,9 +162,10 @@ After any change to `team.json`, rebuild the team pages:
 
 ```bash
 node tools/build-team.mjs
+node tools/stamp-assets.mjs
 ```
 
-It writes `team/<id>.html` for everyone, removes pages for people no longer in the file and updates the team entries in `sitemap.xml`. It takes the page shell from `about.html`, so run it again after you change the header or footer. For a new person, also copy a person tile on `about.html` (and on Home for leadership), changing the `href`, `data-person`, initials, name and role.
+The first writes `team/<id>.html` for everyone, removes pages for people no longer in the file and updates the team entries in `sitemap.xml`. It takes the page shell from `about.html`, so run it again after you change the header or footer. For a new person, also copy a person tile on `about.html` (and on Home for leadership), changing the `href`, `data-person`, initials, name and role.
 
 ## Add a project
 

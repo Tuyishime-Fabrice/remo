@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "maps": "node tools/make-maps.mjs",
-    "team": "node tools/build-team.mjs"
+    "team": "node tools/build-team.mjs && node tools/stamp-assets.mjs",
+    "stamp": "node tools/stamp-assets.mjs"
   },
   "devDependencies": {
     "d3-geo": "^3.1.1",
