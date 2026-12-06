@@ -1,5 +1,12 @@
 # Changelog
 
+## Menu and team page
+
+- The menu reads Home, About, Services, Projects, Team, Clients and partners, in that order, with the contact button at the end.
+- Team has its own page at /team, with leadership and the associate consultants. It used to jump to the bottom of About, so the two menu links went to the same page.
+- About keeps a short leadership section with a link to the full team. Each person's page now sits under Team in the breadcrumb and the menu.
+- Old links to a person on About (/about#team=<id>) open their profile on the Team page.
+
 ## Old remo.rw pieces on every page
 
 - Section labels with a rule now sit above the section headings on every page, not only Home.

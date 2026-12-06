@@ -348,7 +348,8 @@
     wireClose(pf, closeProfile);
   }
 
-  /* Deep links: /partners#partner=unicef and /about#team=<id> open the dialog */
+  /* Deep links: /partners#partner=unicef and /team#team=<id> open the dialog.
+     Older /about#team=<id> links move to /team when the person is not on the page. */
   var deep = location.hash.match(/^#(partner|team)=([a-z0-9-]+)$/);
   if (deep) {
     upgraded.then(function () {
@@ -358,6 +359,8 @@
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         target.scrollIntoView({ block: "center" });
         target.click();
+      } else if (deep[1] === "team" && !/^\/team(\.html)?$/.test(location.pathname)) {
+        location.replace("/team" + location.hash);
       }
     });
   }

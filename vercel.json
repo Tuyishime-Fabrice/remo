@@ -57,11 +57,6 @@
       "source": "/the-power-of-evidence-based-research-in-driving-sustainable-development-in-east-africa",
       "destination": "/services/monitoring-evaluation",
       "permanent": true
-    },
-    {
-      "source": "/team",
-      "destination": "/about#team",
-      "permanent": false
     }
   ],
   "headers": [

@@ -1,10 +1,10 @@
 // Builds /team/<id>.html for every person in assets/data/team.json, and lists them in sitemap.xml.
-// The page shell (head, header, footer, dialogs) is taken from about.html, so the team pages
+// The page shell (head, header, footer, dialogs) is taken from team.html, so the team pages
 // always match the rest of the site. The content follows the same rules as the profile drawer
 // in assets/js/main.js: only name and role until the person has consented (consentToPublish),
 // and no empty section is ever shown.
 //
-// Run from the repository root after any change to team.json or about.html:
+// Run from the repository root after any change to team.json or team.html:
 //   node tools/build-team.mjs
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'fs';
 
@@ -12,21 +12,21 @@ const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const DOMAIN = 'https://remo.rw';
 const { team } = JSON.parse(read('assets/data/team.json'));
-const about = read('about.html');
+const shell = read('team.html');
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const initials = (n) => { const w = n.trim().split(/\s+/); return (w[0][0] + w[w.length - 1][0]).toUpperCase(); };
 const has = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v));
 const arrow = '<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg>';
 
-// Split about.html into the parts every page shares.
-const mainStart = about.indexOf('<main id="main">');
-const mainEnd = about.indexOf('</main>') + '</main>'.length;
-if (mainStart < 0 || mainEnd < 7) throw new Error('about.html has no <main id="main">');
-const before = about.slice(0, mainStart);
-const after = about.slice(mainEnd);
-const contactBand = (about.match(/<section class="section contact-band[\s\S]*?<\/section>/) || [])[0];
-if (!contactBand) throw new Error('about.html has no contact band');
+// Split team.html into the parts every page shares.
+const mainStart = shell.indexOf('<main id="main">');
+const mainEnd = shell.indexOf('</main>') + '</main>'.length;
+if (mainStart < 0 || mainEnd < 7) throw new Error('team.html has no <main id="main">');
+const before = shell.slice(0, mainStart);
+const after = shell.slice(mainEnd);
+const contactBand = (shell.match(/<section class="section contact-band[\s\S]*?<\/section>/) || [])[0];
+if (!contactBand) throw new Error('team.html has no contact band');
 
 function portrait(p, cls) {
   if (p.consentToPublish && p.portrait) return `<span class="${cls}"><img src="${esc(p.portrait)}" width="400" height="500" alt="" loading="lazy" decoding="async"></span>`;
@@ -71,7 +71,7 @@ function page(p) {
   const main = `
 <section class="page-hero on-dark" aria-labelledby="page-title">
   <div class="wrap">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/about#team">Team</a></li><li><span aria-current="page">${esc(p.name)}</span></li></ol></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/team">Team</a></li><li><span aria-current="page">${esc(p.name)}</span></li></ol></nav>
     <h1 id="page-title">${esc(p.name)}</h1>
     <p class="page-lead">${lead}</p>
   </div>
@@ -96,7 +96,7 @@ ${contactBand.replace('section--white', 'section--mist').replace('section--fores
   const desc = `${p.name} is ${/^[AEIOU]/.test(p.role) ? 'an' : 'a'} ${p.role.toLowerCase()} at Research Moguls (REMO), a research and evaluation firm based in Kigali, Rwanda.`;
   const url = `${DOMAIN}/team/${p.id}`;
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['About', '/about'], ['Team', '/about#team'], [p.name, `/team/${p.id}`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: DOMAIN + u })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Team', '/team'], [p.name, `/team/${p.id}`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: DOMAIN + u })) },
     { '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.role, url, worksFor: { '@id': `${DOMAIN}/#organization` } },
   ].map((o) => `<script type="application/ld+json">\n${JSON.stringify(o, null, 1)}\n</script>`).join('\n');
 
@@ -109,8 +109,7 @@ ${contactBand.replace('section--white', 'section--mist').replace('section--fores
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`)
     .replace(/<meta property="og:type" content="[^"]*">/, '<meta property="og:type" content="profile">')
     .replace(/(<script type="application\/ld\+json">[\s\S]*?<\/script>\n?)+/, ld + '\n')
-    .replace(/<a href="\/about" aria-current="page">/g, '<a href="/about">')
-    .replace(/<a href="\/about#team">Team<\/a>/g, '<a href="/about#team" aria-current="true">Team</a>');
+    .replace(/<a href="\/team" aria-current="page">/g, '<a href="/team" aria-current="true">');
   if (title.length >= 60) console.warn(`title is ${title.length} characters: ${title}`);
   if (desc.length > 160) console.warn(`description is ${desc.length} characters: ${desc}`);
   return head + '<main id="main">' + main + '</main>' + after;

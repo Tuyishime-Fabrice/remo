@@ -116,7 +116,7 @@ A 1240 px container. The recurring composition is the 4 / 8 split (`.split`): th
 
 Only these exist. If a page seems to need something else, reuse one of them.
 
-1. Header (mark, five links, one button) and the full-screen mobile menu (`#site-menu`).
+1. Header (mark, six links, one button) and the full-screen mobile menu (`#site-menu`).
 2. Hero: home (`.hero`, forest field, photo and the map card) and inner pages (`.page-hero`, breadcrumb, H1, one-line lead).
 3. Split section (`.split`).
 4. Register row (`.register`, `.reg-row`): practices, assignments. On the home and Services pages the practices are outlined service cards (`.svc-cards`, `.svc-card`) with a round icon badge, as on the old remo.rw.
@@ -167,7 +167,7 @@ node tools/build-team.mjs
 node tools/stamp-assets.mjs
 ```
 
-The first writes `team/<id>.html` for everyone, removes pages for people no longer in the file and updates the team entries in `sitemap.xml`. It takes the page shell from `about.html`, so run it again after you change the header or footer. For a new person, also copy a person tile on `about.html` (and on Home for leadership), changing the `href`, `data-person`, initials, name and role.
+The first writes `team/<id>.html` for everyone, removes pages for people no longer in the file and updates the team entries in `sitemap.xml`. It takes the page shell from `team.html`, so run it again after you change the header or footer. For a new person, also copy a person tile on `team.html` (and, for leadership, on `about.html` and Home), changing the `href`, `data-person`, initials, name and role.
 
 ## Add a project
 
