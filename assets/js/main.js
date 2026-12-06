@@ -40,82 +40,36 @@
   });
 
   /* ---------------------------------------------------------
-     Header: a shadow once the page has scrolled
+     Header: a hairline once the page has scrolled
      --------------------------------------------------------- */
   var header = $(".site-header");
   if (header) {
-    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 20); };
+    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
 
   /* ---------------------------------------------------------
-     Navigation: the menu button on small screens, and the
-     About us and Services dropdowns
+     Mobile menu: a full-screen dialog that fades in and out
      --------------------------------------------------------- */
-  var toggle = $(".menu-toggle");
-  var nav = document.getElementById("primary-nav");
-  var setMenu = function (open) {
-    if (!toggle || !nav) return;
-    toggle.setAttribute("aria-expanded", String(open));
-    nav.classList.toggle("is-open", open);
-  };
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
-    window.matchMedia("(min-width: 1081px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
-  }
-  var menus = Array.prototype.slice.call(document.querySelectorAll(".nav-item.has-menu"));
-  var closeMenus = function (except) {
-    menus.forEach(function (m) {
-      if (m === except) return;
-      m.classList.remove("is-open");
-      m.querySelector("button").setAttribute("aria-expanded", "false");
-    });
-  };
-  menus.forEach(function (m) {
-    var btn = m.querySelector("button");
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var open = !m.classList.contains("is-open");
-      closeMenus(m);
-      m.classList.toggle("is-open", open);
-      btn.setAttribute("aria-expanded", String(open));
-    });
-    m.addEventListener("focusout", function (e) {
-      if (e.relatedTarget && !m.contains(e.relatedTarget)) { m.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); }
-    });
-  });
-  document.addEventListener("click", function (e) { if (!e.target.closest(".has-menu")) closeMenus(); });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
-    var openItem = $(".nav-item.is-open");
-    if (openItem) { closeMenus(); openItem.querySelector("button").focus(); }
-    else if (nav && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
-  });
-  if (nav) {
-    nav.addEventListener("click", function (e) {
-      var a = e.target.closest("a[href]");
-      if (a && a.getAttribute("href").indexOf("#") > -1 && a.pathname === location.pathname) { setMenu(false); closeMenus(); }
-    });
-  }
-
-  /* ---------------------------------------------------------
-     Home hero: the office photographs change every 7 seconds,
-     paused while the tab is hidden, off for reduced motion
-     --------------------------------------------------------- */
-  var slides = document.querySelectorAll("[data-hero-slides] img");
-  if (slides.length > 1 && !reduceMotion) {
-    var slide = 0, timer = null;
-    var next = function () {
-      var n = (slide + 1) % slides.length;
-      if (!slides[n].complete || slides[n].naturalWidth === 0) { slides[n].loading = "eager"; return; }
-      slides[slide].classList.remove("is-active");
-      slide = n;
-      slides[slide].classList.add("is-active");
+  var menu = document.getElementById("site-menu");
+  var menuBtn = $(".menu-btn");
+  if (menu && menuBtn && menu.showModal) {
+    var closeMenu = function () {
+      if (!menu.open) return;
+      if (reduceMotion) { menu.close(); return; }
+      menu.classList.add("is-closing");
+      setTimeout(function () { menu.classList.remove("is-closing"); menu.close(); }, 190);
     };
-    var start = function () { clearInterval(timer); timer = setInterval(next, 7000); };
-    document.addEventListener("visibilitychange", function () { if (document.hidden) clearInterval(timer); else start(); });
-    start();
+    menuBtn.addEventListener("click", function () { menu.showModal(); });
+    menu.addEventListener("cancel", function (e) { e.preventDefault(); closeMenu(); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("[data-close]")) closeMenu();
+      var a = e.target.closest("a[href]");
+      if (a && a.getAttribute("href").indexOf("#") > -1 && a.pathname === location.pathname) closeMenu();
+    });
+    menu.addEventListener("close", function () { menuBtn.focus(); });
+    window.matchMedia("(min-width: 1081px)").addEventListener("change", function (m) { if (m.matches && menu.open) menu.close(); });
   }
 
   /* ---------------------------------------------------------
