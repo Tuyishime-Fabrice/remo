@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website admin | REMO</title>
+<link rel="icon" href="/assets/img/brand/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/admin/admin.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <p class="brand"><b>REMO</b> <span>Website admin</span></p>
+    <div class="bar-right" id="bar-user" hidden>
+      <a class="bar-link" href="/" target="_blank" rel="noopener">View website <span class="vh">(opens in a new tab)</span></a>
+      <span class="bar-email" id="bar-email"></span>
+      <button class="btn btn--quiet" type="button" id="sign-out">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Shown while the page checks whether you are signed in -->
+  <section class="view" id="view-loading" aria-live="polite">
+    <p class="loading">Loading…</p>
+  </section>
+
+  <!-- Sign in -->
+  <section class="view view--narrow" id="view-login" hidden aria-labelledby="login-title">
+    <div class="card">
+      <h1 id="login-title">Sign in</h1>
+      <p class="muted">Sign in to update the team, projects, clients and partners, and contact details on the REMO website.</p>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button class="btn btn--primary btn--wide" type="submit">Sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Not set up -->
+  <section class="view view--narrow" id="view-setup" hidden aria-labelledby="setup-title">
+    <div class="card">
+      <h1 id="setup-title">The admin portal is not set up yet</h1>
+      <p>Ask the website developer to finish the setup. They will need this:</p>
+      <ul id="setup-list"></ul>
+    </div>
+  </section>
+
+  <!-- The editor -->
+  <section class="view" id="view-app" hidden>
+    <!-- After publishing: shows when the change is live -->
+    <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+    <nav class="tabs" aria-label="What to edit">
+      <button type="button" class="tab" data-tab="team" aria-current="page">Team</button>
+      <button type="button" class="tab" data-tab="projects">Projects</button>
+      <button type="button" class="tab" data-tab="partners">Clients and partners</button>
+      <button type="button" class="tab" data-tab="site">Contact details</button>
+      <button type="button" class="tab tab--help" data-tab="help">Help</button>
+    </nav>
+    <div class="panel" id="panel" tabindex="-1"></div>
+  </section>
+</main>
+
+<!-- Unpublished changes: always visible while there are any -->
+<div class="publish-bar" id="publish-bar" hidden>
+  <div class="publish-in">
+    <p id="publish-count" aria-live="polite"></p>
+    <div class="publish-actions">
+      <button class="btn btn--quiet" type="button" id="discard-all">Discard all changes</button>
+      <button class="btn btn--primary" type="button" id="review">Review and publish</button>
+    </div>
+  </div>
+</div>
+
+
+<dialog class="dialog" id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-in">
+    <h2 id="dialog-title">Confirm</h2>
+    <div id="dialog-body"></div>
+    <div class="dialog-actions" id="dialog-actions"></div>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,5 +1,14 @@
 # Changelog
 
+## Admin portal
+
+- New admin portal at /admin. One person signs in with an email and password and can add, edit, reorder or remove team members, projects, and clients and partners, upload photos, logos and CVs, and change the contact details. Changes stay in the browser until she publishes; then the site rebuilds and the portal says when the change is live.
+- Publishing saves the change to GitHub as one commit through a token kept in Vercel's settings (api/). The server checks every field, tidies dashes and spaces, accepts uploads only into the photo, logo and CV folders, and refuses a change if someone else published in the meantime.
+- The pages are now built from the data by the builder in build/ (npm run build), which Vercel runs on every deploy. Projects and contact details moved out of the code into assets/data/projects.json and site.json, and partners.json gained showOnHome for the home page logos.
+- Text that depended on the content is now written from it: the leadership sentence on Home and About, the number of associate consultants, the projects on each practice page (the first two of that service) and the search titles of new case pages. The project lead on Projects and Home, and the Projects search description, are now general so they stay true as projects change.
+- Logos use their WebP copy only when it exists. The Team page's person names are now level 3 headings, after its level 2 group headings.
+- ADMIN-GUIDE.md explains the portal for the person who uses it; the README explains the setup.
+
 ## Menu and team page
 
 - The menu reads Home, About, Services, Projects, Team, Clients and partners, in that order, with the contact button at the end.

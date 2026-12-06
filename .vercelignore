@@ -1,7 +1,5 @@
-tools
+node_modules
+dist
 *.md
 .htmlvalidate.json
 .stylelintrc.json
-node_modules
-package.json
-package-lock.json

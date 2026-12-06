@@ -1,55 +1,67 @@
 # Research Moguls (REMO) website
 
-The website of Research Moguls (REMO), a research, evaluation and advisory firm in Kigali. It is plain HTML, CSS and JavaScript: no framework, no build step and no runtime dependencies.
+The website of Research Moguls (REMO), a research, evaluation and advisory firm in Kigali. It is plain HTML, CSS and JavaScript with no framework. The pages are made from the content in `assets/data/` by a small Python builder (`build/`), and REMO's staff update that content through the admin portal at `/admin` (see [Admin portal](#admin-portal)).
 
 Content that REMO still has to supply (facts, photos, permissions) is tracked in [CONTENT-NEEDED.md](CONTENT-NEEDED.md). Nothing in that list appears on the site until it is supplied.
 
 ## Files
 
 ```
-index.html, about.html, ...   One file per page. Served without ".html" (/about, /services).
+index.html, about.html, ...   The pages, made by the builder. Served without ".html" (/about, /services).
 services/<practice>.html      One page per practice (/services/monitoring-evaluation and so on).
-projects/<project>.html       One case page per assignment.
-team/<id>.html                One profile page per person. Made by tools/build-team.mjs: do not edit by hand.
+projects/<project>.html       One case page per project in projects.json.
+team/<id>.html                One profile page per person in team.json. Made by tools/build-team.mjs.
 404.html                      Page not found, with the map and three links.
+build/                        The page builder: common.py (header, footer, tiles), pages.py (each page), src/ (form and privacy text).
+admin/                        The admin portal (index.html, admin.css, admin.js), served at /admin.
+api/                          The admin portal's server side, run by Vercel: sign-in, reading and publishing content.
 assets/css/tokens.css         Design tokens (colour, type, space, motion) and the two fonts. Loaded first.
 assets/css/styles.css         The component kit and page layouts.
 assets/js/main.js             Menu, filters, partner popup, profile drawer and the consultation form.
-assets/data/partners.json     The 51 organisations: name, category, logo and, once confirmed, the work done together.
-assets/data/team.json         The 13 people: name, role and, once they consent, their profile.
+assets/data/team.json         The people: name, role, group and, once they consent, their profile.
+assets/data/projects.json     The projects and what each case page says.
+assets/data/partners.json     The clients and partners: name, category, logo and, once confirmed, the work done together.
+assets/data/site.json         Email, phone, office address and map link.
+assets/data/build.json        Written by the builder: which content the pages were built from. The admin portal reads it.
 assets/fonts/                 Manrope and Inter, variable WOFF2, with their SIL Open Font Licences.
-assets/img/                   photos/, logos/, brand/ (from tools/fetch-images.py) and maps/ (from tools/make-maps.mjs).
+assets/img/                   photos/, logos/, team/, brand/ and maps/ (from tools/make-maps.mjs).
+assets/docs/cv/               CVs uploaded through the admin portal.
+tools/build.sh                The build Vercel runs: builder, then tools/copy-dist.mjs, which copies the site into dist/.
+tools/admin-dev.mjs           Runs the admin portal on your computer against a copy of the site.
 tools/fetch-images.py         One-off copy of images from the WordPress media library.
 tools/make-maps.mjs           Makes the outline maps from Natural Earth borders and lakes (tools/data/).
 tools/build-team.mjs          Makes the team pages from team.json and lists them in sitemap.xml.
 tools/stamp-assets.mjs        Gives the stylesheet and script links a version, so browsers load the new files.
-package.json                  Development packages for the two Node tools. The site itself has no dependencies.
-vercel.json                   Clean URLs, redirects from the old WordPress addresses, headers.
-robots.txt, sitemap.xml       For search engines. Update sitemap.xml when you add a page.
+package.json                  npm run build, and the development packages for the map tool.
+vercel.json                   Build command, clean URLs, redirects from the old WordPress addresses, headers.
+robots.txt, sitemap.xml       For search engines. The builder writes sitemap.xml.
 CONTENT-NEEDED.md             What REMO still needs to supply.
+ADMIN-GUIDE.md                How to use the admin portal, for the person who updates the website.
 ```
+
+The HTML pages are made by the builder: change `build/` or the data, then run `npm run build`, rather than editing a page by hand. The builder needs Python 3.9 or later and Node 18 or later, and no packages.
 
 ## Run it locally
 
-The site uses clean URLs (`/about` rather than `/about.html`), so use a server that understands them:
-
 ```bash
-npx serve .
+npm run build
+npx serve dist
 ```
 
-Then open the address it prints, usually <http://localhost:3000>.
+Then open the address it prints, usually <http://localhost:3000>. To try the admin portal as well, see [Try the admin portal on your computer](#try-the-admin-portal-on-your-computer).
 
 ## Deploy
 
 The site is deployed on Vercel from this repository. Vercel reads `vercel.json`:
 
+- `buildCommand` runs `tools/build.sh`: it builds the pages from `assets/data/` and copies the site into `dist/`, which `outputDirectory` tells Vercel to serve. If the build machine has no Python, the committed pages are published as they are, and the admin portal reports that an update has not gone live.
+- The files in `api/` run as Vercel Functions for the admin portal.
 - `cleanUrls` serves `about.html` at `/about`.
 - `trailingSlash: false` sends `/services/` to `/services`.
 - `redirects` send the old WordPress addresses (`/who-we-are/`, `/our-partners/`, `/our-projects/` and so on) to the new pages.
+- `headers` keep the admin portal out of frames and caches, and limit what it may load.
 
-There is no build command and the output directory is the repository root.
-
-The live site is built from the production branch set in Vercel (Settings, Environments, Production). It must be `main`, the repository's default branch.
+The live site is built from the production branch set in Vercel (Settings, Environments, Production). The admin portal publishes to `main` unless `GITHUB_BRANCH` names another branch, so the two must match.
 
 ### After changing a stylesheet or script
 
@@ -70,9 +82,9 @@ A new version makes every browser fetch the new file at once. As a second safegu
    python3 tools/fetch-images.py
    ```
 
-   It downloads each image listed in `tools/image-sources.json` and writes resized JPEG, PNG and WebP files into `assets/img/`. It also writes `favicon.ico`. Then it corrects the `width` and `height` attributes in the HTML to match. It also fits the logo sizes in `assets/data/partners.json`. Until it has run, pages show the organisation's name in place of each logo and a plain forest panel in place of each photo.
-2. **Form.** Put the form service's URL in `data-endpoint` on the form in `contact.html` (see below).
-3. **Indexing.** Remove `<meta name="robots" content="noindex">` from every page. Also remove the `X-Robots-Tag` header from `vercel.json`. Both stop search engines indexing the preview.
+   It downloads each image listed in `tools/image-sources.json` and writes resized JPEG, PNG and WebP files into `assets/img/`. It also writes `favicon.ico`. It also fits the logo sizes in `assets/data/partners.json`. Then run `npm run build`, so the pages pick up the new files (the WebP logos, for example), and commit everything. Until it has run, pages show the organisation's name in place of each logo and a plain forest panel in place of each photo.
+2. **Form.** Put the form service's URL in `data-endpoint` on the form in `build/src/contact-src.html` (see below), then run `npm run build`.
+3. **Indexing.** Remove the `noindex` robots line from `head()` in `build/common.py` and run `npm run build`. Also remove the `X-Robots-Tag` header from `vercel.json`. Both stop search engines indexing the preview.
 4. **Domain.** Point remo.rw at Vercel only once the WordPress site is no longer needed. Canonical URLs, Open Graph URLs, structured data and the sitemap already use `https://remo.rw`.
 
 ## Design
@@ -135,51 +147,58 @@ One orchestrated moment on arrival (the home hero: heading, text, photo, then th
 
 Nothing unconfirmed is on the site, and no empty field is shown: the case pages, the partner popup and the profiles leave out every field that has no value. CONTENT-NEEDED.md lists what REMO still has to supply and where each item would appear.
 
-## Add a partner, or publish the work done with one
+## Admin portal
 
-Each organisation is a record in `assets/data/partners.json`. Fill in what REMO has confirmed:
+The admin portal at `/admin` lets REMO's staff update the team, projects, clients and partners, and contact details without touching code. The wording of the other pages and the design stay with the developer. [ADMIN-GUIDE.md](ADMIN-GUIDE.md) explains it for the person who uses it.
 
-```json
-{
-  "id": "unicef",
-  "relationship": "Client",
-  "years": "2016 to 2024",
-  "assignments": [
-    { "title": "...", "year": "2024", "country": "Rwanda", "service": "Monitoring and evaluation", "role": "Lead firm", "caseUrl": "/projects/..." }
-  ],
-  "quote": { "text": "...", "name": "...", "title": "..." },
-  "confirmed": true
-}
-```
+How it works:
 
-That is all: when a record has `confirmed: true` and at least one assignment, `main.js` turns its logo tile on Home and on Clients and partners into a link that opens the popup, marked with a green dot. Set `confirmed` only after REMO has confirmed the relationship and the permission to show the logo, and add a quote only with written permission.
+1. She signs in with the email and password set in Vercel. The sign-in lasts eight hours.
+2. The portal loads the four data files from GitHub through `api/content.js`. Her changes stay in her browser until she publishes.
+3. Publishing sends the changed data files, and any photos, logos and CVs, to `api/publish.js`. It checks and tidies everything (`api/_validate.js`), refuses the change if someone else published in the meantime, and saves it all to the production branch as one commit, using the GitHub token.
+4. Vercel sees the commit and rebuilds the site. The portal watches `/assets/data/build.json` and tells her when the change is live, usually within two minutes.
 
-For a new organisation, add a record (with `logo`, `logoWidth` and `logoHeight`), put the logo file in `assets/img/logos/`, and copy one `<li>` in the right category on `partners.html`, changing `data-partner-id`, the image and the name.
+Every published change is a commit, so any of them can be undone with `git revert`. Photos are cropped to 800 by 1000 and logos fitted inside 600 by 300 in her browser before they are sent.
 
-## Add or update a person
+### Set it up (once)
 
-Each person is a record in `assets/data/team.json`. Until `consentToPublish` is `true`, only their name and role appear anywhere. With consent, the profile drawer and their page show whatever is filled in: `portrait` (4:5, for example `/assets/img/team/<id>.jpg`), `location`, `bio` (80 to 120 words, third person, approved by the person), `expertise`, `methods` and `sectors` (up to eight tags in all), `selectedAssignments` (up to five), `education`, `languages`, `linkedin` and `cv`.
+1. **A GitHub token.** On GitHub, signed in as someone who can push to this repository, go to Settings, Developer settings, Personal access tokens, Fine-grained tokens, and select Generate new token. Name it "REMO website admin". Under Repository access, choose Only select repositories and pick this repository. Under Permissions, Repository permissions, set Contents to Read and write. Set an expiry date and note it: when the token expires, publishing stops until you add a new one. Copy the token.
+2. **The settings in Vercel.** In the Vercel project, go to Settings, Environment Variables, and add these for Production:
 
-After any change to `team.json`, rebuild the team pages:
+   | Name | Value |
+   | --- | --- |
+   | `ADMIN_EMAIL` | The email address she signs in with |
+   | `ADMIN_PASSWORD` | Her password: at least 12 characters. Give it to her in person or by phone, not by email |
+   | `GITHUB_TOKEN` | The token from step 1 |
+   | `GITHUB_BRANCH` | The production branch from Settings, Environments, Production, if it is not `main` |
+
+3. **Redeploy** (Deployments, the latest one, Redeploy), so the new settings apply.
+4. Open `/admin` on the live site and sign in. Until the settings are complete, the page says which one is missing.
+
+To change her password, change `ADMIN_PASSWORD` in Vercel and redeploy. That also signs out anyone signed in.
+
+### Try the admin portal on your computer
+
+The portal can run against a copy of the site instead of GitHub. Publishing then writes into the copy and rebuilds it, as Vercel would:
 
 ```bash
-node tools/build-team.mjs
-node tools/stamp-assets.mjs
+git worktree add /tmp/remo-copy
 ```
 
-The first writes `team/<id>.html` for everyone, removes pages for people no longer in the file and updates the team entries in `sitemap.xml`. It takes the page shell from `team.html`, so run it again after you change the header or footer. For a new person, also copy a person tile on `team.html` (and, for leadership, on `about.html` and Home), changing the `href`, `data-person`, initials, name and role.
+```bash
+ADMIN_LOCAL_DIR=/tmp/remo-copy ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='a long test password' node tools/admin-dev.mjs
+```
 
-## Add a project
+Then open <http://localhost:8787/admin>. `ADMIN_LOCAL_DIR` is ignored on Vercel.
 
-1. Copy `projects/volcanoes-national-park-baseline.html` to `projects/<short-name>.html`.
-2. In the `<head>`, change the `<title>` (under 60 characters, key term first), the description (120 to 160 characters), `canonical`, `og:url`, `og:title`, `og:description` and the breadcrumb in the JSON-LD.
-3. In the page hero, change the breadcrumb, the heading and the lead (type of work and country).
-4. In the fact column, keep only confirmed facts (Client, Funder, Country, Period, REMO's role, Method). Make a location map for the country (see Maps) and change the map card.
-5. Write the sections you have, in this order: Context, Our approach (with sample sizes), What we found, How it was used. Each is a `<section class="case-section">` with an `<h2>`, placed before "Other assignments".
-6. Add a row to the register on `projects.html` with its `data-service`, `data-country` and `data-year` values, and add or update the matching filter buttons. Add the project to "Other assignments" on the other case pages, and as a case tile on its practice page if it is one of the two shown there.
-7. Add the address to `sitemap.xml`.
+### Changing the data by hand
 
-Publish only what the client has agreed can be public.
+The admin portal is the easy way, but the data files can also be edited directly. Run `npm run build` afterwards and commit the data and the rebuilt pages together.
+
+- **People** (`team.json`): until `consentToPublish` is `true`, only name and role appear anywhere. With consent, the profile drawer and their page show what is filled in: `portrait` (4:5, for example `/assets/img/team/<id>.jpg`), `location`, `bio` (80 to 120 words, third person, approved by the person), `expertise`, `methods` and `sectors` (up to eight tags in all), `selectedAssignments` (up to five), `education`, `languages`, `linkedin` and `cv`. The leadership sentence on Home and About is written from the roles in the Leadership group.
+- **Projects** (`projects.json`): `service` is one of the four practice slugs. `context`, `approach`, `findings` and `use` are plain text, with a blank line between paragraphs. The first three with `featured: true` are on Home and at the top of Projects; each practice page shows the first two projects of its service. A country with a map in `assets/img/maps/map-<country>.svg` gets that map on its case page (see Maps). Without `seoTitle` and `seoDescription`, the builder writes them. Publish only what the client has agreed can be public.
+- **Clients and partners** (`partners.json`): when a record has `confirmed: true` and at least one assignment, its logo tile opens the popup with the work done together, marked with a green dot. Set `confirmed` only after REMO has confirmed the relationship and the permission to show the logo, and add a quote only with written permission. `showOnHome` puts the logo on Home. `logoWidth` and `logoHeight` are the pixel size of the logo file; a WebP copy next to the logo is used when it exists.
+- **Contact details** (`site.json`): used in the footer, the contact bands, the Contact page and the Privacy notice.
 
 ## The logo mark
 
@@ -218,7 +237,7 @@ This writes `assets/img/maps/map-uganda.svg`. Use `--size 300x340` for a tall co
 node tools/make-maps.mjs region
 ```
 
-It also prints where each label on the About page goes, as percentages of the map's width and height. The labels are HTML, so they use the site's fonts; their positions are set in `about.html`.
+It also prints where each label on the About page goes, as percentages of the map's width and height. The labels are HTML, so they use the site's fonts; their positions are set in the `about()` function in `build/pages.py`.
 
 The maps in use were made with:
 

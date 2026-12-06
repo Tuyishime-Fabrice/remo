@@ -1,9 +1,10 @@
 {
   "name": "remo-site",
   "private": true,
-  "description": "Tools for the REMO static site. The site itself has no build step and no runtime dependencies.",
+  "description": "The REMO website. npm run build makes the pages from assets/data/ (build/pages.py) and copies the site into dist/, which Vercel serves.",
   "type": "module",
   "scripts": {
+    "build": "sh tools/build.sh",
     "maps": "node tools/make-maps.mjs",
     "team": "node tools/build-team.mjs && node tools/stamp-assets.mjs",
     "stamp": "node tools/stamp-assets.mjs"

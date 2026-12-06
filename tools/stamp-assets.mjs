@@ -16,7 +16,7 @@ const version = (p) => createHash('sha256').update(readFileSync(join(root, p))).
 function pages(dir) {
   const out = [];
   for (const name of readdirSync(dir)) {
-    if (name.startsWith('.') || name === 'node_modules') continue;
+    if (name.startsWith('.') || name === 'node_modules' || name === 'build' || name === 'admin') continue;
     const p = join(dir, name);
     if (statSync(p).isDirectory()) out.push(...pages(p));
     else if (name.endsWith('.html')) out.push(p);
