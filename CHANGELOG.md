@@ -1,5 +1,11 @@
 # Changelog
 
+## Old remo.rw pieces on every page
+
+- Section labels with a rule now sit above the section headings on every page, not only Home.
+- The Services page lists the four practices as outlined service cards with round icon badges, with the typical work under each description.
+- The buttons in the contact bands at the foot of each page are lime, to match the header button.
+
 ## Colours and pieces from the old remo.rw (branch design/old-site-colours)
 
 - Colours from the old site: its deep green (#094D1C) for the hero and dark bands, a darker shade for the footer and map cards, its light grey (#F5F5F7) in place of the sage sections, and its icon green (#006C48) for labels and icons. The maps are redrawn in the new greens.

@@ -246,6 +246,7 @@ p{text-wrap:pretty}
 .svc-card:hover .svc-badge,.svc-card:focus-visible .svc-badge{background:var(--green-700);color:#fff}
 .svc-card h3{font-size:1.1875rem;line-height:1.25;letter-spacing:-.01em}
 .svc-card p{margin-top:10px;font-size:var(--fs-small);color:var(--ink-2)}
+.svc-card .svc-typical{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:var(--fs-xs);color:var(--muted)}
 .svc-more{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:20px;font-family:var(--font-display);font-weight:700;font-size:var(--fs-small);color:var(--green-700)}
 .svc-card:hover .svc-more svg{transform:translateX(4px)}
 .svc-more svg{transition:transform var(--t-ui) var(--ease)}

@@ -106,7 +106,7 @@ Contrast rules: text on lime is always forest (9.2:1); white is never set on lim
 
 ### Type
 
-Manrope (headings, buttons) and Inter (text), self-hosted from `assets/fonts/` (Fontsource 5.3.0, Latin subset) and preloaded on every page. Sentence case everywhere. The one exception, taken from the old remo.rw, is the small green label with a rule above the home page section headings (`.eyebrow`). Body text is 17 px with a line height of 1.6.
+Manrope (headings, buttons) and Inter (text), self-hosted from `assets/fonts/` (Fontsource 5.3.0, Latin subset) and preloaded on every page. Sentence case everywhere. The one exception, taken from the old remo.rw, is the small green label with a rule above section headings on every page (`.eyebrow`). Body text is 17 px with a line height of 1.6.
 
 ### Layout and backgrounds
 
@@ -119,7 +119,7 @@ Only these exist. If a page seems to need something else, reuse one of them.
 1. Header (mark, five links, one button) and the full-screen mobile menu (`#site-menu`).
 2. Hero: home (`.hero`, forest field, photo and the map card) and inner pages (`.page-hero`, breadcrumb, H1, one-line lead).
 3. Split section (`.split`).
-4. Register row (`.register`, `.reg-row`): practices, assignments. On the home page the practices are outlined service cards (`.svc-cards`, `.svc-card`) with a round icon badge, as on the old remo.rw.
+4. Register row (`.register`, `.reg-row`): practices, assignments. On the home and Services pages the practices are outlined service cards (`.svc-cards`, `.svc-card`) with a round icon badge, as on the old remo.rw.
 5. Case tile (`.case`, in `.mosaic` or `.case-row`) with its location map.
 6. Logo tile (`.logo-grid`, `.logo-tile`) and the partner popup (`#partner-dialog`).
 7. Person tile (`.people`, `.person`) and the profile drawer (`#profile-dialog`).
