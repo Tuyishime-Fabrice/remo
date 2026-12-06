@@ -8,10 +8,10 @@
 
 :root{
   /* Colour */
-  --forest-950:#052812;   /* footer, tiles on forest, map card */
-  --forest-900:#073716;   /* hero field, selected work band */
+  --forest-950:#063A15;   /* footer, tiles on forest, map card */
+  --forest-900:#094D1C;   /* hero field, selected work band: the deep green of the old remo.rw */
   --green:#0B4E1A;        /* REMO brand green: links, small headings, active states */
-  --green-700:#13652A;    /* category labels on white */
+  --green-700:#006C48;    /* the old remo.rw icon green: category labels, section labels, icons (6.5:1 on white) */
   --lime:#88CD2C;         /* primary button (dark text), lit countries, focus on dark */
   --lime-hover:#9AD648;   /* primary hover: lighter, so dark text stays at 5.7:1 */
   --lime-200:#D6EEB5;     /* rare soft highlight */
@@ -20,7 +20,7 @@
   --ink:#0F1A14;          /* text */
   --ink-2:#2F3B34;        /* secondary headings, nav */
   --muted:#55615A;        /* captions, meta (6.5:1 on white) */
-  --mist:#EAF2E3;         /* sage: alternate sections, alternating with white */
+  --mist:#F5F5F7;         /* light grey of the old remo.rw: alternate sections, alternating with white */
   --line:#DCE3D8;         /* hairlines */
   --white:#FFFFFF;
   --on-dark:#FFFFFF;

@@ -42,6 +42,8 @@ p{text-wrap:pretty}
 .btn--forest:hover{background:var(--green)}
 .btn--ghost-light{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
 .btn--ghost-light:hover{background:#fff;color:var(--forest-900)}
+.btn--sky{background:var(--sky);color:var(--forest-950)}
+.btn--sky:hover{background:#5BB6F6}
 .btn--line{border-color:var(--line);color:var(--ink);background:#fff}
 .btn--line:hover{border-color:var(--ink)}
 .btn:disabled{opacity:.6;cursor:progress}
@@ -64,8 +66,9 @@ p{text-wrap:pretty}
 .brand--light small{color:var(--on-dark-2)}
 .nav{margin-left:auto}
 .nav ul{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none;margin:0;padding:0}
-.nav a{display:block;padding:8px 0;font-size:var(--fs-small);font-weight:500;color:var(--ink-2);text-decoration:none;background:linear-gradient(var(--lime),var(--lime)) 0 calc(100% - 2px)/0 2px no-repeat;transition:background-size var(--t-ui) var(--ease),color var(--t-fast)}
-.nav a:hover,.nav a[aria-current]{color:var(--ink);background-size:100% 2px}
+.nav a{display:block;padding:8px 0;font-size:var(--fs-small);font-weight:500;color:var(--ink-2);text-decoration:none;background:linear-gradient(var(--green-700),var(--green-700)) 0 calc(100% - 2px)/0 2px no-repeat;transition:background-size var(--t-ui) var(--ease),color var(--t-fast)}
+.nav a:hover{color:var(--ink);background-size:100% 2px}
+.nav a[aria-current]{color:var(--green-700);background-size:100% 2px}
 .header-cta{min-height:44px;padding:0 18px}
 .menu-btn{display:none;place-items:center;width:44px;height:44px;margin-left:auto;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer}
 .menu-btn:hover{border-color:var(--ink)}
@@ -125,7 +128,7 @@ p{text-wrap:pretty}
 /* 6. SECTIONS AND SPLIT ------------------------------------- */
 .section{padding:var(--section) 0}
 .section--white{background:var(--white)}
-.section--mist{--line:#D2DDCA;background:var(--mist)}
+.section--mist{--line:#E0E2E5;background:var(--mist)}
 .section--white + .section--white{border-top:1px solid var(--line)}
 .section--forest{background:var(--forest-900);color:#fff}
 .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -230,6 +233,24 @@ p{text-wrap:pretty}
 .q-list li{padding:20px 0;border-bottom:1px solid var(--line);font-family:var(--font-display);font-weight:600;font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);line-height:1.35;letter-spacing:-.01em}
 .plain-list li{padding:12px 0;border-bottom:1px solid var(--line)}
 .tools-line{margin-top:20px;font-size:var(--fs-small);color:var(--muted)}
+
+/* Pieces taken from the old remo.rw: section labels with a rule, and outlined
+   service cards with a round icon badge sitting on the top edge */
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-700)}
+.eyebrow::after{content:"";width:56px;height:1.5px;background:currentColor}
+.on-dark .eyebrow{color:var(--lime)}
+.svc-cards{list-style:none;margin:0;padding:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.svc-card{position:relative;display:flex;flex-direction:column;height:100%;padding:52px 24px 24px;border:1.5px solid var(--green);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;transition:background-color var(--t-ui) var(--ease),box-shadow var(--t-ui) var(--ease)}
+.svc-card:hover{box-shadow:0 14px 30px -18px rgba(9,77,28,.45)}
+.svc-badge{position:absolute;top:-40px;left:50%;display:grid;place-items:center;width:80px;height:80px;margin-left:-40px;border-radius:50%;background:#fff;color:var(--green-700);box-shadow:0 6px 18px -6px rgba(15,26,20,.28);transition:background-color var(--t-ui) var(--ease),color var(--t-ui) var(--ease)}
+.svc-card:hover .svc-badge,.svc-card:focus-visible .svc-badge{background:var(--green-700);color:#fff}
+.svc-card h3{font-size:1.1875rem;line-height:1.25;letter-spacing:-.01em}
+.svc-card p{margin-top:10px;font-size:var(--fs-small);color:var(--ink-2)}
+.svc-more{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:20px;font-family:var(--font-display);font-weight:700;font-size:var(--fs-small);color:var(--green-700)}
+.svc-card:hover .svc-more svg{transform:translateX(4px)}
+.svc-more svg{transition:transform var(--t-ui) var(--ease)}
+@media (max-width:1080px){.svc-cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:60px}}
+@media (max-width:600px){.svc-cards{grid-template-columns:1fr}}
 
 /* 11. FILTERS ------------------------------------------------ */
 .filters{display:grid;gap:12px;margin-bottom:32px}

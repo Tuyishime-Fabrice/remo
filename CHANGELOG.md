@@ -1,5 +1,13 @@
 # Changelog
 
+## Colours and pieces from the old remo.rw (branch design/old-site-colours)
+
+- Colours from the old site: its deep green (#094D1C) for the hero and dark bands, a darker shade for the footer and map cards, its light grey (#F5F5F7) in place of the sage sections, and its icon green (#006C48) for labels and icons. The maps are redrawn in the new greens.
+- The header button is now lime, as on the old site, and the home hero's second button is the logo blue.
+- Home: the practices are outlined service cards with a round icon badge on the top edge, using the old site's icons. Small green labels with a rule sit above the home section headings.
+- The current menu link is green and underlined.
+- Everything else stays as it was: layout, pages, copy, dialogs, filters, maps, form and photos.
+
 ## Real maps and fresh files
 
 - The dot maps are replaced by vector outline maps with real country borders and lakes, from Natural Earth. Rwanda, Uganda, Kenya and Burundi are lit in lime, and the Kigali office is marked. The About map names the four countries and their neighbours.

@@ -79,23 +79,25 @@ A new version makes every browser fetch the new file at once. As a second safegu
 
 The direction is "Counted in the field": REMO's own colours used with discipline, Manrope and Inter, real photographs only, and one signature device, the outline map of East Africa with REMO's four countries lit. Every value is a token in `assets/css/tokens.css`.
 
+Colours and a few pieces come from the old remo.rw site: its deep green, light grey and bright lime, the outlined service cards with round icon badges, the section labels and the green underline under the current menu link.
+
 ### Colours
 
 | Token | Value | Use |
 |---|---|---|
-| `--forest-900` | #073716 | Home hero, inner page heroes, the "Selected work" band. At most two forest bands per page, plus the footer. |
-| `--forest-950` | #052812 | Footer, case tiles, map cards |
+| `--forest-900` | #094D1C | Home hero, inner page heroes, the "Selected work" band. At most two forest bands per page, plus the footer. |
+| `--forest-950` | #063A15 | Footer, case tiles, map cards |
 | `--green` | #0B4E1A | REMO brand green: links, small headings, focus ring on white |
-| `--green-700` | #13652A | Type labels and categories on white |
+| `--green-700` | #006C48 | The old remo.rw icon green: section labels, categories, service card icons, the active menu link |
 | `--lime` | #88CD2C | Primary button (dark text), lit countries on the maps, focus ring on forest. Never text on white. |
 | `--lime-hover` | #9AD648 | Primary button hover |
 | `--lime-200` | #D6EEB5 | Selected filter, form confirmation |
-| `--sky` | #2DA0F3 | The logo's lens only. Never text. |
+| `--sky` | #2DA0F3 | The logo's lens and the blue "See our work" button on the home hero (forest text). Never text. |
 | `--blue-text` | #1A6FB0 | If blue text is ever needed (5.3:1 on white) |
 | `--ink` | #0F1A14 | Text |
 | `--ink-2` | #2F3B34 | Secondary text, navigation |
 | `--muted` | #55615A | Captions and labels (6.5:1 on white) |
-| `--mist` | #EAF2E3 | Sage: alternate section background, portrait and tag tints |
+| `--mist` | #F5F5F7 | The light grey of the old remo.rw: alternate section background, portrait and tag tints |
 | `--line` | #DCE3D8 | Hairlines |
 | `--on-dark-2` | #C9D6CC | Body text on forest |
 | `--on-dark-3` | #A9BBAE | Labels on forest |
@@ -104,11 +106,11 @@ Contrast rules: text on lime is always forest (9.2:1); white is never set on lim
 
 ### Type
 
-Manrope (headings, buttons) and Inter (text), self-hosted from `assets/fonts/` (Fontsource 5.3.0, Latin subset) and preloaded on every page. Sentence case everywhere, no capitals or tracked labels above headings. Body text is 17 px with a line height of 1.6.
+Manrope (headings, buttons) and Inter (text), self-hosted from `assets/fonts/` (Fontsource 5.3.0, Latin subset) and preloaded on every page. Sentence case everywhere. The one exception, taken from the old remo.rw, is the small green label with a rule above the home page section headings (`.eyebrow`). Body text is 17 px with a line height of 1.6.
 
 ### Layout and backgrounds
 
-A 1240 px container. The recurring composition is the 4 / 8 split (`.split`): the heading and one-sentence lead on the left, the evidence on the right. White and sage sections alternate and no two neighbouring sections share a background; forest is used at most twice per page. On sage sections the hairline colour is a shade darker so rules stay visible. Radius 12 px for tiles and images, 20 px for dialogs, a full pill for buttons only. No shadows.
+A 1240 px container. The recurring composition is the 4 / 8 split (`.split`): the heading and one-sentence lead on the left, the evidence on the right. White and light grey sections alternate and no two neighbouring sections share a background; forest is used at most twice per page. On grey sections the hairline colour is a shade darker so rules stay visible. Radius 12 px for tiles and images, 20 px for dialogs, a full pill for buttons only. No shadows.
 
 ### Components
 
@@ -117,7 +119,7 @@ Only these exist. If a page seems to need something else, reuse one of them.
 1. Header (mark, five links, one button) and the full-screen mobile menu (`#site-menu`).
 2. Hero: home (`.hero`, forest field, photo and the map card) and inner pages (`.page-hero`, breadcrumb, H1, one-line lead).
 3. Split section (`.split`).
-4. Register row (`.register`, `.reg-row`): practices, assignments.
+4. Register row (`.register`, `.reg-row`): practices, assignments. On the home page the practices are outlined service cards (`.svc-cards`, `.svc-card`) with a round icon badge, as on the old remo.rw.
 5. Case tile (`.case`, in `.mosaic` or `.case-row`) with its location map.
 6. Logo tile (`.logo-grid`, `.logo-tile`) and the partner popup (`#partner-dialog`).
 7. Person tile (`.people`, `.person`) and the profile drawer (`#profile-dialog`).
