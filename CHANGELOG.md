@@ -1,5 +1,11 @@
 # Changelog
 
+## Page builder in Node
+
+- The pages are now built by build/build.mjs, in Node, instead of the Python builder (build/common.py and build/pages.py, removed). Vercel always has Node, so every deploy and every change published from the admin portal now rebuilds the pages. Before, a build machine without Python published the old pages, and an update would not have gone live.
+- The Node builder makes the same pages, byte for byte, as the Python one. This was checked on the current content and on test content with unusual characters, spacing, line endings, long titles and logo sizes.
+- Two small fixes: a role written as an abbreviation now takes the right article ("an M&E lead"), and a Google Maps link made from an address containing "&" or quotes is no longer escaped twice. Neither changes the current pages.
+
 ## Team profiles and projects from the CVs
 
 - Full profiles for Arthur Byabagambi, Emmanuel Niyonsaba, Benon Karara and Nthati Rose Lesaoana, written from their CVs: biography, expertise, education, languages and selected assignments. Their profiles are now shown in full (consentToPublish), on the Team page popup and on their own pages.

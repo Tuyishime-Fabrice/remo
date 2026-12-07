@@ -57,7 +57,9 @@ const PHONE = esc(strip(SITE.phone)).replaceAll(' ', '&nbsp;');
 const PHONE_HREF = 'tel:' + SITE.phone.replace(/[^0-9+]/g, '');
 const ADDRESS_LINES = SITE.addressLines.filter((x) => strip(x)).map((x) => esc(strip(x)));
 const ADDRESS = ADDRESS_LINES.join(', ');
-const MAPS_LINK = esc(SITE.mapsLink || ('https://www.google.com/maps/search/?api=1&query=' + words(ADDRESS.replaceAll(',', '')).join('+')));
+// Without a mapsLink, search Google Maps for the address (built from the plain text, then escaped once).
+const mapsQuery = words(SITE.addressLines.map(strip).filter(Boolean).join(' ').replaceAll(',', '')).map(encodeURIComponent).join('+');
+const MAPS_LINK = esc(SITE.mapsLink || 'https://www.google.com/maps/search/?api=1&query=' + mapsQuery);
 const ORG_ID = DOMAIN + '/#organization';
 const DEFAULT_OG = '/assets/img/photos/office-01.jpg';
 
@@ -388,6 +390,13 @@ const NUM_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 
 const numWord = (n) => (n < NUM_WORDS.length ? NUM_WORDS[n] : String(n));
 const isUpper = (w) => w.toUpperCase() === w && w.toLowerCase() !== w;
 
+// "an" before a vowel sound: "an associate", and for an abbreviation read letter by letter, "an M&E lead".
+function article(phrase) {
+  const w = words(phrase)[0] || '';
+  if (isUpper(w)) return 'AEFHILMNORSX'.includes(chars(w)[0]) ? 'an' : 'a';
+  return 'aeiou'.includes(chars(w)[0]) ? 'an' : 'a';
+}
+
 // 'two managing partners, a director and a senior associate', from the roles in team.json.
 function leadersPhrase(people) {
   const counts = new Map();
@@ -398,7 +407,7 @@ function leadersPhrase(people) {
   const bits = [];
   for (const [r, n] of counts) {
     const low = words(r).map((w) => (isUpper(w) ? w : w.toLowerCase())).join(' ');
-    bits.push(n === 1 ? ('aeiou'.includes(chars(low)[0]) ? 'an ' : 'a ') + low : `${numWord(n)} ${low}s`);
+    bits.push(n === 1 ? article(low) + ' ' + low : `${numWord(n)} ${low}s`);
   }
   if (!bits.length) return '';
   return bits.length === 1 ? bits[0] : bits.slice(0, -1).join(', ') + ' and ' + bits[bits.length - 1];
