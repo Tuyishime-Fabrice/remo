@@ -1,5 +1,14 @@
 # Changelog
 
+## Team profiles and projects from the CVs
+
+- Full profiles for Arthur Byabagambi, Emmanuel Niyonsaba, Benon Karara and Nthati Rose Lesaoana, written from their CVs: biography, expertise, education, languages and selected assignments. Their profiles are now shown in full (consentToPublish), on the Team page popup and on their own pages.
+- Arthur's surname is now spelt Byabagambi, as in all four CVs, and his page moved to /team/arthur-byabagambi.
+- 27 new case pages from the assignments in Arthur's CV since he joined REMO in June 2013, and the four existing cases filled in with client, funder, period, role and what was done. Three are featured: VIBE, the UN cooperation framework for Rwanda and Somalia's Centennial Vision 2060.
+- 42 clients and partners now open "Work we did together", with the assignments from the CV, their years and links to the case pages. Assignments from before June 2013 are left out.
+- A case page now lists six related assignments, those of the same service first, with a link to all projects, instead of every other project.
+- The CV files themselves are not published: they hold personal phone numbers, email addresses and referees' contact details.
+
 ## Admin portal
 
 - New admin portal at /admin. One person signs in with an email and password and can add, edit, reorder or remove team members, projects, and clients and partners, upload photos, logos and CVs, and change the contact details. Changes stay in the browser until she publishes; then the site rebuilds and the portal says when the change is live.

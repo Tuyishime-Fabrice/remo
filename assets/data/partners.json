@@ -10,11 +10,68 @@
       "logoWidth": 300,
       "logoHeight": 169,
       "relationship": null,
-      "years": null,
+      "years": "2017 to 2024",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "UN Sustainable Development Cooperation Framework 2024 to 2030",
+          "year": "2024",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": "/projects/united-nations-cooperation-framework-rwanda"
+        },
+        {
+          "title": "Update of the UN common country analysis",
+          "year": "2023",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "UN Sustainable Development Cooperation Framework",
+          "year": "2021",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Mid-term review of UNDAP II",
+          "year": "2021",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/undap-ii-mid-term-review"
+        },
+        {
+          "title": "UN Rwanda annual report 2019 to 2020",
+          "year": "2020",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Seychelles Strategic Partnership Framework",
+          "year": "2018",
+          "country": "Seychelles",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": "/projects/seychelles-strategic-partnership-framework"
+        },
+        {
+          "title": "Common country analysis for UNDAP II",
+          "year": "2017",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": true
     },
     {
@@ -26,11 +83,44 @@
       "logoWidth": 315,
       "logoHeight": 160,
       "relationship": null,
-      "years": null,
+      "years": "2013 to 2016",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Mid-term evaluation of the Deepening Democracy and Accountable Governance programme",
+          "year": "2016",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Results-based management training for governance programmes",
+          "year": "2015",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": "/projects/results-based-management-training"
+        },
+        {
+          "title": "End of programme evaluation of Inclusive Participation in Governance",
+          "year": "2013",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Final evaluation of the IDP-Mutobo project",
+          "year": "2013",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": true
     },
     {
@@ -42,11 +132,28 @@
       "logoWidth": 300,
       "logoHeight": 118,
       "relationship": null,
-      "years": null,
+      "years": "2016",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Issues paper for the Future of Work initiative",
+          "year": "2016",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Decent Work Country Programme for Rwanda",
+          "year": "2016",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": "/projects/decent-work-country-programme-rwanda"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": true
     },
     {
@@ -58,11 +165,20 @@
       "logoWidth": 300,
       "logoHeight": 169,
       "relationship": null,
-      "years": null,
+      "years": "2015",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Research4Life user experience review",
+          "year": "2015",
+          "country": null,
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": true
     },
     {
@@ -74,11 +190,68 @@
       "logoWidth": 300,
       "logoHeight": 91,
       "relationship": null,
-      "years": null,
+      "years": "2018 to 2020",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Safe public spaces scoping study",
+          "year": "2020",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": "/projects/un-women-safe-public-spaces-scoping"
+        },
+        {
+          "title": "Results-based management training for staff and partners",
+          "year": "2020",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": "/projects/results-based-management-training"
+        },
+        {
+          "title": "Business advisory support for women-owned businesses affected by COVID-19",
+          "year": "2020",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Strategic plan for the Career Women’s Network Kigali",
+          "year": "2020",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Final evaluation of the joint programme on gender equality",
+          "year": "2018",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Stakeholder consultations for the country office strategic note",
+          "year": "2018",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Country portfolio evaluation",
+          "year": "2018",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -90,11 +263,20 @@
       "logoWidth": 300,
       "logoHeight": 167,
       "relationship": null,
-      "years": null,
+      "years": "2019",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Terminal evaluation of capacity building for industrial research and development",
+          "year": "2019",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -106,11 +288,36 @@
       "logoWidth": 1473,
       "logoHeight": 669,
       "relationship": null,
-      "years": null,
+      "years": "2014 to 2022",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Results-based management workshop for the country office",
+          "year": "2022",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": "/projects/results-based-management-training"
+        },
+        {
+          "title": "Results-based management training with the Imbuto Foundation",
+          "year": "2016",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": "/projects/results-based-management-training"
+        },
+        {
+          "title": "Evaluation of the joint programme with the Imbuto Foundation",
+          "year": "2014",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -138,11 +345,20 @@
       "logoWidth": 516,
       "logoHeight": 193,
       "relationship": null,
-      "years": null,
+      "years": "2014",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Final evaluation of a skills training project for returnees",
+          "year": "2014",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -154,11 +370,20 @@
       "logoWidth": 360,
       "logoHeight": 130,
       "relationship": null,
-      "years": null,
+      "years": "2024",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Somalia Centennial Vision 2060",
+          "year": "2024",
+          "country": "Somalia",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": "/projects/somalia-long-term-development-vision"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -170,11 +395,20 @@
       "logoWidth": 300,
       "logoHeight": 90,
       "relationship": null,
-      "years": null,
+      "years": "2014",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Poverty Assessment Tool survey for the Ejo Heza project",
+          "year": "2014",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": true
     },
     {
@@ -186,11 +420,140 @@
       "logoWidth": 300,
       "logoHeight": 108,
       "relationship": null,
-      "years": null,
+      "years": "2014 to 2025",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Annual reviews and completion review of TradeMark Africa",
+          "year": "2020 to 2025",
+          "country": "Rwanda, Ethiopia, Somaliland, Tanzania",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/trademark-africa-annual-reviews"
+        },
+        {
+          "title": "Political economy analysis of local policy implementation",
+          "year": "2024",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Advisory services to the Rwanda Technical Assistance Facility",
+          "year": "2023 to 2025",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": "/projects/rwanda-technical-assistance-facility-advisory"
+        },
+        {
+          "title": "Imihigo impact evaluation",
+          "year": "2022 to 2023",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/imihigo-impact-evaluation"
+        },
+        {
+          "title": "Scoping study on local governance and citizen engagement",
+          "year": "2023",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Kibeho-Munini resettlement monitoring framework and second phase baseline",
+          "year": "2018 to 2019",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/kibeho-munini-tea-resettlement"
+        },
+        {
+          "title": "Completion review of the Rwanda Multi-donor Civil Society Support Programme",
+          "year": "2020",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Process tracing of DFID support to the Rwanda Revenue Authority",
+          "year": "2020",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Ndego irrigation scheme socio-economic baseline",
+          "year": "2019",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/ndego-irrigation-socio-economic-baseline"
+        },
+        {
+          "title": "Annual review of the Ikiraro civil society programme",
+          "year": "2019",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Social impact assessment for the Gabiro Farms commercial project",
+          "year": "2018",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Reviews of the Genocide Research and Reconciliation Programme",
+          "year": "2015 to 2017",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Annual review of the Programme of Support to Agriculture",
+          "year": "2016",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Design of support to local government financial management",
+          "year": "2016",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Annual review of the 12+ programme",
+          "year": "2015",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Annual review of civil society and peacebuilding programmes",
+          "year": "2014",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -234,11 +597,28 @@
       "logoWidth": 300,
       "logoHeight": 125,
       "relationship": null,
-      "years": null,
+      "years": "2019 to 2024",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Appraisal of the Local Governance for Poverty Reduction Project",
+          "year": "2024",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": "/projects/local-governance-poverty-reduction-appraisal"
+        },
+        {
+          "title": "Smart Rwanda Master Plan mid-term evaluation",
+          "year": "2019",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/smart-rwanda-master-plan-mid-term-evaluation"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": true
     },
     {
@@ -250,11 +630,28 @@
       "logoWidth": 360,
       "logoHeight": 140,
       "relationship": null,
-      "years": null,
+      "years": "2017 to 2020",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "National Employment Programme evaluation",
+          "year": "2020",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/national-employment-programme-evaluation"
+        },
+        {
+          "title": "Evaluation of research capacity and higher education support",
+          "year": "2017",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -282,11 +679,28 @@
       "logoWidth": 300,
       "logoHeight": 169,
       "relationship": null,
-      "years": null,
+      "years": "2014 to 2023",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Rwanda ACE project economic analysis",
+          "year": "2023",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": "/projects/rwanda-ace-economic-analysis"
+        },
+        {
+          "title": "Progress assessment of the Skills Development Project",
+          "year": "2014",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": true
     },
     {
@@ -298,11 +712,20 @@
       "logoWidth": 300,
       "logoHeight": 127,
       "relationship": null,
-      "years": null,
+      "years": "2022 to 2023",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Imihigo impact evaluation",
+          "year": "2022 to 2023",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/imihigo-impact-evaluation"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": true
     },
     {
@@ -330,11 +753,28 @@
       "logoWidth": 326,
       "logoHeight": 155,
       "relationship": null,
-      "years": null,
+      "years": "2016 to 2023",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Kigali Wholesale Market socio-economic census",
+          "year": "2023",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/kigali-wholesale-market-socio-economic-census"
+        },
+        {
+          "title": "Kibeho-Munini tea expansion resettlement studies",
+          "year": "2016 to 2021",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/kibeho-munini-tea-resettlement"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -346,11 +786,20 @@
       "logoWidth": 300,
       "logoHeight": 62,
       "relationship": null,
-      "years": null,
+      "years": "2022",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Volcanoes National Park socio-economic baseline",
+          "year": "2022",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/volcanoes-national-park-baseline"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": true
     },
     {
@@ -362,11 +811,28 @@
       "logoWidth": 300,
       "logoHeight": 159,
       "relationship": null,
-      "years": null,
+      "years": "2016",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Leasing market demand study",
+          "year": "2016",
+          "country": "Rwanda",
+          "service": "Market research",
+          "role": null,
+          "caseUrl": "/projects/leasing-market-demand-study"
+        },
+        {
+          "title": "Mid-term evaluation of the Financial Sector Development Program II",
+          "year": "2016",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -378,11 +844,20 @@
       "logoWidth": 300,
       "logoHeight": 178,
       "relationship": null,
-      "years": null,
+      "years": "2019",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Smart Rwanda Master Plan mid-term evaluation",
+          "year": "2019",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/smart-rwanda-master-plan-mid-term-evaluation"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -410,11 +885,20 @@
       "logoWidth": 300,
       "logoHeight": 132,
       "relationship": null,
-      "years": null,
+      "years": "2019",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Impact assessment and results framework",
+          "year": "2019",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/business-development-fund-impact-assessment"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -426,11 +910,20 @@
       "logoWidth": 300,
       "logoHeight": 100,
       "relationship": null,
-      "years": null,
+      "years": "2018",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Long Term Savings Scheme product testing",
+          "year": "2018",
+          "country": "Rwanda",
+          "service": "Market research",
+          "role": null,
+          "caseUrl": "/projects/long-term-savings-scheme-product-testing"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -442,11 +935,52 @@
       "logoWidth": 300,
       "logoHeight": 100,
       "relationship": null,
-      "years": null,
+      "years": "2014 to 2022",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Financial needs of DASSO members",
+          "year": "2022",
+          "country": "Rwanda",
+          "service": "Market research",
+          "role": null,
+          "caseUrl": "/projects/dasso-financial-needs-assessment"
+        },
+        {
+          "title": "District Access to Finance Forums",
+          "year": "2018",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Long Term Savings Scheme product testing",
+          "year": "2018",
+          "country": "Rwanda",
+          "service": "Market research",
+          "role": null,
+          "caseUrl": "/projects/long-term-savings-scheme-product-testing"
+        },
+        {
+          "title": "National Agriculture Insurance Scheme demand assessment",
+          "year": "2017",
+          "country": "Rwanda",
+          "service": "Market research",
+          "role": null,
+          "caseUrl": "/projects/agriculture-insurance-demand-assessment"
+        },
+        {
+          "title": "Informal sector pension scheme demand study",
+          "year": "2014",
+          "country": "Rwanda",
+          "service": "Market research",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -458,11 +992,20 @@
       "logoWidth": 367,
       "logoHeight": 137,
       "relationship": null,
-      "years": null,
+      "years": "2015",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Skills assessment for the manufacturing sector",
+          "year": "2015",
+          "country": "Rwanda",
+          "service": "Market research",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -474,11 +1017,28 @@
       "logoWidth": 300,
       "logoHeight": 212,
       "relationship": null,
-      "years": null,
+      "years": "2014 to 2016",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Results-based management training with the Imbuto Foundation",
+          "year": "2016",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": "/projects/results-based-management-training"
+        },
+        {
+          "title": "Evaluation of the joint programme with the Imbuto Foundation",
+          "year": "2014",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -490,11 +1050,52 @@
       "logoWidth": 300,
       "logoHeight": 192,
       "relationship": null,
-      "years": null,
+      "years": "2020 to 2028",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "VIBE programme monitoring, evaluation and learning",
+          "year": "2025 to 2028",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/vibe-monitoring-evaluation-learning"
+        },
+        {
+          "title": "Annual reviews and completion review of TradeMark Africa",
+          "year": "2020 to 2025",
+          "country": "Rwanda, Ethiopia, Somaliland, Tanzania",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/trademark-africa-annual-reviews"
+        },
+        {
+          "title": "Kigali Wholesale Market socio-economic census",
+          "year": "2023",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/kigali-wholesale-market-socio-economic-census"
+        },
+        {
+          "title": "Evaluation of support for sanitary and phytosanitary compliance",
+          "year": "2022",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Evaluation of support to the National Trade Facilitation Committee",
+          "year": "2022",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": true
     },
     {
@@ -506,11 +1107,20 @@
       "logoWidth": 300,
       "logoHeight": 85,
       "relationship": null,
-      "years": null,
+      "years": "2017",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Micro-pensions demand in Uganda",
+          "year": "2017",
+          "country": "Uganda",
+          "service": "Market research",
+          "role": null,
+          "caseUrl": "/projects/micro-pensions-demand-uganda"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -538,11 +1148,20 @@
       "logoWidth": 300,
       "logoHeight": 65,
       "relationship": null,
-      "years": null,
+      "years": "2021",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Country assessment for the Clearinghouse for Financing Development Data",
+          "year": "2021",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -554,11 +1173,28 @@
       "logoWidth": 301,
       "logoHeight": 167,
       "relationship": null,
-      "years": null,
+      "years": "2017 to 2023",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Forest Landscape Restoration baseline and final evaluation",
+          "year": "2018 to 2023",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/forest-landscape-restoration-evaluation"
+        },
+        {
+          "title": "Final evaluation of Farmer Managed Natural Regeneration",
+          "year": "2017",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": true
     },
     {
@@ -570,11 +1206,20 @@
       "logoWidth": 353,
       "logoHeight": 143,
       "relationship": null,
-      "years": null,
+      "years": "2017",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Strengthening School Readiness in Rwanda baseline",
+          "year": "2017",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -602,11 +1247,28 @@
       "logoWidth": 372,
       "logoHeight": 135,
       "relationship": null,
-      "years": null,
+      "years": "2022 to 2024",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Community Scorecard impact study",
+          "year": "2024",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/community-scorecard-impact-study"
+        },
+        {
+          "title": "Mid-term evaluation of the PPIMA programme, phase IV",
+          "year": "2022",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -618,11 +1280,20 @@
       "logoWidth": 310,
       "logoHeight": 163,
       "relationship": null,
-      "years": null,
+      "years": "2022",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Scoping study on artisanal and small-scale mining",
+          "year": "2022",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -634,11 +1305,20 @@
       "logoWidth": 300,
       "logoHeight": 150,
       "relationship": null,
-      "years": null,
+      "years": "2017",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Risk and resilience context analysis",
+          "year": "2017",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -650,11 +1330,28 @@
       "logoWidth": 300,
       "logoHeight": 115,
       "relationship": null,
-      "years": null,
+      "years": "2023 to 2024",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Political economy analysis of local policy implementation",
+          "year": "2024",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Scoping study on local governance and citizen engagement",
+          "year": "2023",
+          "country": "Rwanda",
+          "service": "Programme design and management",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -666,11 +1363,20 @@
       "logoWidth": 1370,
       "logoHeight": 680,
       "relationship": null,
-      "years": null,
+      "years": "2022",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Volcanoes National Park socio-economic baseline",
+          "year": "2022",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/volcanoes-national-park-baseline"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -682,11 +1388,20 @@
       "logoWidth": 300,
       "logoHeight": 169,
       "relationship": null,
-      "years": null,
+      "years": "2016 to 2021",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Kibeho-Munini tea expansion resettlement studies",
+          "year": "2016 to 2021",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/kibeho-munini-tea-resettlement"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -698,11 +1413,20 @@
       "logoWidth": 275,
       "logoHeight": 183,
       "relationship": null,
-      "years": null,
+      "years": "2019",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Public transport tender for the City of Kigali",
+          "year": "2019",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": "/projects/jali-public-transport-bid"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -713,12 +1437,37 @@
       "logo": "/assets/img/logos/adam-smith-international.png",
       "logoWidth": 391,
       "logoHeight": 129,
-      "relationship": null,
-      "years": null,
+      "relationship": "REMO worked as a subcontractor",
+      "years": "2018 to 2019",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Kibeho-Munini resettlement monitoring framework and second phase baseline",
+          "year": "2018 to 2019",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/kibeho-munini-tea-resettlement"
+        },
+        {
+          "title": "Ndego irrigation scheme socio-economic baseline",
+          "year": "2019",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/ndego-irrigation-socio-economic-baseline"
+        },
+        {
+          "title": "Social impact assessment for the Gabiro Farms commercial project",
+          "year": "2018",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -729,12 +1478,21 @@
       "logo": "/assets/img/logos/opm.png",
       "logoWidth": 300,
       "logoHeight": 94,
-      "relationship": null,
-      "years": null,
+      "relationship": "REMO worked as a subcontractor",
+      "years": "2020",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Process tracing of DFID support to the Rwanda Revenue Authority",
+          "year": "2020",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -745,12 +1503,29 @@
       "logo": "/assets/img/logos/itad.png",
       "logoWidth": 300,
       "logoHeight": 167,
-      "relationship": null,
-      "years": null,
+      "relationship": "REMO worked as a subcontractor",
+      "years": "2019 to 2020",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Completion review of the Rwanda Multi-donor Civil Society Support Programme",
+          "year": "2020",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        },
+        {
+          "title": "Annual review of the Ikiraro civil society programme",
+          "year": "2019",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": null
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -761,12 +1536,29 @@
       "logo": "/assets/img/logos/dai.jpg",
       "logoWidth": 300,
       "logoHeight": 157,
-      "relationship": null,
-      "years": null,
+      "relationship": "REMO worked as a subcontractor",
+      "years": "2022 to 2025",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Advisory services to the Rwanda Technical Assistance Facility",
+          "year": "2023 to 2025",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": "/projects/rwanda-technical-assistance-facility-advisory"
+        },
+        {
+          "title": "Imihigo impact evaluation",
+          "year": "2022 to 2023",
+          "country": "Rwanda",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/imihigo-impact-evaluation"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -777,12 +1569,21 @@
       "logo": "/assets/img/logos/fcg.png",
       "logoWidth": 405,
       "logoHeight": 124,
-      "relationship": null,
-      "years": null,
+      "relationship": "REMO worked as a subcontractor",
+      "years": "2020 to 2025",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Annual reviews and completion review of TradeMark Africa",
+          "year": "2020 to 2025",
+          "country": "Rwanda, Ethiopia, Somaliland, Tanzania",
+          "service": "Monitoring and evaluation",
+          "role": null,
+          "caseUrl": "/projects/trademark-africa-annual-reviews"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {
@@ -793,12 +1594,21 @@
       "logo": "/assets/img/logos/cidt.jpg",
       "logoWidth": 300,
       "logoHeight": 88,
-      "relationship": null,
-      "years": null,
+      "relationship": "Joint training delivery",
+      "years": "2015",
       "website": null,
-      "assignments": [],
+      "assignments": [
+        {
+          "title": "Results-based management training for governance programmes",
+          "year": "2015",
+          "country": "Rwanda",
+          "service": "Consultancy and advisory",
+          "role": null,
+          "caseUrl": "/projects/results-based-management-training"
+        }
+      ],
       "quote": null,
-      "confirmed": false,
+      "confirmed": true,
       "showOnHome": false
     },
     {

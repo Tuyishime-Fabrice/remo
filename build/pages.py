@@ -384,6 +384,7 @@ def projects():
         secs = ''.join(f'<section class="case-section" aria-labelledby="c-{k}"><h2 id="c-{k}">{label}</h2>{paragraphs(p[k])}</section>'
                        for k, label in CASE_SECTIONS if p.get(k))
         others = [q for q in PROJECTS if q is not p]
+        others = ([q for q in others if q['practice'] == p['practice']] + [q for q in others if q['practice'] != p['practice']])[:6]
         rel = register([(f'/projects/{q["slug"]}', f'<span class="kind">{e(q["type"])}</span><h3>{e(q["title"])}</h3>',
                          ', '.join(x for x in (q.get('country'), PR_BY_SLUG[q['practice']]['title']) if x), None, '') for q in others])
         body = f'''<section class="section {b()}" aria-label="Assignment details">
@@ -394,7 +395,7 @@ def projects():
     </aside>
     <div class="split-body">
       {secs}
-      <section class="case-related" aria-labelledby="rel-title"><h2 id="rel-title" class="h3">Other assignments</h2>{rel}</section>
+      <section class="case-related" aria-labelledby="rel-title"><h2 id="rel-title" class="h3">Related assignments</h2>{rel}<p class="case-all"><a class="link" href="/projects">All projects</a></p></section>
     </div>
   </div>
 </section>'''

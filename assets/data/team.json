@@ -2,23 +2,72 @@
   "_readme": "Team records for the profile panel and /team/<id> pages. Names, roles and groups are taken from about.html. Everything else stays empty until the person supplies it and consents to publication (consentToPublish). Bio: 80 to 120 words, written in the third person. A selected assignment looks like: {\"title\": \"...\", \"year\": \"2024\", \"role\": \"Team leader\", \"caseUrl\": \"/projects/...\"}.",
   "team": [
     {
-      "id": "arthur-byabagamba",
-      "name": "Arthur Byabagamba",
+      "id": "arthur-byabagambi",
+      "name": "Arthur Byabagambi",
       "role": "Managing Partner",
       "group": "Leadership",
       "portrait": null,
-      "location": null,
-      "yearsExperience": null,
-      "expertise": [],
-      "sectors": [],
+      "location": "Kigali, Rwanda",
+      "yearsExperience": 20,
+      "expertise": [
+        "Programme evaluation",
+        "Baseline studies",
+        "Theory of change and results frameworks",
+        "Strategy development",
+        "Results-based management training"
+      ],
+      "sectors": [
+        "Governance",
+        "Financial inclusion",
+        "Agriculture"
+      ],
       "methods": [],
-      "languages": [],
-      "bio": null,
-      "education": [],
-      "selectedAssignments": [],
+      "languages": [
+        "English",
+        "French",
+        "Kinyarwanda"
+      ],
+      "bio": "Arthur Byabagambi is a Managing Partner of REMO and a specialist in programme design, monitoring and evaluation, with 20 years of experience. He joined REMO in 2013 after working with PwC, the World Bank funded eRwanda project and the Swedish Cooperative Centre. He has led evaluations, baselines, reviews and strategy work for UN agencies, the World Bank, FCDO, Sida, GIZ and Rwandan institutions, in health, education, agriculture, ICT, governance, gender and finance. Recent work includes the United Nations cooperation framework for Rwanda, Somalia’s Centennial Vision 2060 and FCDO reviews of TradeMark Africa. He holds a Master of Assessment and Evaluation from the University of Melbourne.",
+      "education": [
+        "Master of Assessment and Evaluation, University of Melbourne, 2012",
+        "Postgraduate Diploma in Project Planning, Monitoring and Evaluation, Uganda Management Institute, 2006",
+        "BSc Agriculture, Makerere University, 2004"
+      ],
+      "selectedAssignments": [
+        {
+          "title": "Financial Sector Development Strategy 2025 to 2030",
+          "year": "2025",
+          "role": "Lead M&E consultant",
+          "caseUrl": "/projects/financial-sector-development-strategy"
+        },
+        {
+          "title": "FCDO reviews of TradeMark Africa",
+          "year": "2020 to 2025",
+          "role": "Review lead",
+          "caseUrl": "/projects/trademark-africa-annual-reviews"
+        },
+        {
+          "title": "UN cooperation framework for Rwanda 2024 to 2030",
+          "year": "2024",
+          "role": "Lead consultant",
+          "caseUrl": "/projects/united-nations-cooperation-framework-rwanda"
+        },
+        {
+          "title": "Somalia Centennial Vision 2060",
+          "year": "2024",
+          "role": "Co-lead",
+          "caseUrl": "/projects/somalia-long-term-development-vision"
+        },
+        {
+          "title": "Kibeho-Munini tea expansion resettlement studies",
+          "year": "2016 to 2021",
+          "role": "Lead consultant",
+          "caseUrl": "/projects/kibeho-munini-tea-resettlement"
+        }
+      ],
       "linkedin": null,
       "cv": null,
-      "consentToPublish": false
+      "consentToPublish": true
     },
     {
       "id": "solomon-nsereko",
@@ -122,17 +171,41 @@
       "group": "Associate consultants",
       "portrait": null,
       "location": null,
-      "yearsExperience": null,
-      "expertise": [],
-      "sectors": [],
+      "yearsExperience": 10,
+      "expertise": [
+        "Programme design",
+        "MEL systems",
+        "Results frameworks",
+        "Curriculum development",
+        "Leadership development"
+      ],
+      "sectors": [
+        "Gender",
+        "Youth leadership"
+      ],
       "methods": [],
-      "languages": [],
-      "bio": null,
-      "education": [],
-      "selectedAssignments": [],
+      "languages": [
+        "English",
+        "Sesotho"
+      ],
+      "bio": "Nthati Rose Lesaoana is a programme design, monitoring, evaluation and learning specialist with more than ten years of experience delivering donor funded programmes in Southern and East Africa. Her work covers leadership development, gender responsive programming, youth leadership and institutional strengthening. At REMO she is the M&E expert on the VIBE programme, developing results frameworks, performance indicators and learning systems. She is also Head of Programmes at Gate Consulting Group, where she designed the leadership curriculum for the GIZ funded Women Executives Evolution programme, and previously led Gateway Consultancy and managed a youth leadership programme at Africa Unite.",
+      "education": [
+        "PhD Peace Studies, Durban University of Technology (graduation expected September 2026)",
+        "MBA Strategic Management, Jomo Kenyatta University of Agriculture and Technology, 2016",
+        "BA Psychology and Sociology, University of the Western Cape, 2012",
+        "Certificate in Monitoring, Evaluation, Accountability and Learning, 2026"
+      ],
+      "selectedAssignments": [
+        {
+          "title": "VIBE programme monitoring, evaluation and learning",
+          "year": "2025 to 2028",
+          "role": "M&E expert",
+          "caseUrl": "/projects/vibe-monitoring-evaluation-learning"
+        }
+      ],
       "linkedin": null,
       "cv": null,
-      "consentToPublish": false
+      "consentToPublish": true
     },
     {
       "id": "benon-karara",
@@ -140,18 +213,59 @@
       "role": "Associate Consultant",
       "group": "Associate consultants",
       "portrait": null,
-      "location": null,
-      "yearsExperience": null,
+      "location": "Kigali, Rwanda",
+      "yearsExperience": 6,
       "expertise": [],
-      "sectors": [],
-      "methods": [],
-      "languages": [],
-      "bio": null,
-      "education": [],
-      "selectedAssignments": [],
+      "sectors": [
+        "Governance and decentralisation",
+        "Agriculture",
+        "Gender",
+        "Education"
+      ],
+      "methods": [
+        "Field coordination",
+        "Qualitative research",
+        "Quantitative data analysis",
+        "Survey programming"
+      ],
+      "languages": [
+        "Kinyarwanda",
+        "English"
+      ],
+      "bio": "Benon Karara is a research consultant with more than six years of experience in qualitative and quantitative research for national and international organisations, in over 25 districts of Rwanda. He manages data, coordinates fieldwork, prepares and translates tools, conducts interviews and analyses data on social economics, governance, education, gender and climate change adaptation. As an associate consultant with REMO he manages the research team for the VIBE programme, and has worked on the Community Scorecard impact study, sector strategic plans for NST2 and an FCDO study of how civil society influences public policy in Rwanda. He is the founder of DATAPLUS Rwanda, a youth-led research social enterprise.",
+      "education": [
+        "MSc Economics, University of Kigali (in progress)",
+        "BSc Agricultural Economics, University of Rwanda, 2021"
+      ],
+      "selectedAssignments": [
+        {
+          "title": "VIBE programme monitoring, evaluation and learning",
+          "year": "2025",
+          "role": "Project manager",
+          "caseUrl": "/projects/vibe-monitoring-evaluation-learning"
+        },
+        {
+          "title": "How civil society organisations influence public policy in Rwanda",
+          "year": "2026",
+          "role": "Associate consultant",
+          "caseUrl": null
+        },
+        {
+          "title": "Community Scorecard impact study",
+          "year": "2024",
+          "role": "Senior research assistant",
+          "caseUrl": "/projects/community-scorecard-impact-study"
+        },
+        {
+          "title": "Sector strategic plans for NST2",
+          "year": "2024",
+          "role": "Senior research assistant",
+          "caseUrl": null
+        }
+      ],
       "linkedin": null,
       "cv": null,
-      "consentToPublish": false
+      "consentToPublish": true
     },
     {
       "id": "kennethe-githuma",
@@ -217,17 +331,64 @@
       "group": "Associate consultants",
       "portrait": null,
       "location": null,
-      "yearsExperience": null,
+      "yearsExperience": 9,
       "expertise": [],
-      "sectors": [],
-      "methods": [],
-      "languages": [],
-      "bio": null,
-      "education": [],
-      "selectedAssignments": [],
+      "sectors": [
+        "Agriculture",
+        "Resettlement and livelihoods",
+        "Governance"
+      ],
+      "methods": [
+        "Field survey coordination",
+        "Focus group discussions",
+        "Key informant interviews",
+        "Electronic questionnaires",
+        "Translation of research tools"
+      ],
+      "languages": [
+        "Kinyarwanda",
+        "English",
+        "French"
+      ],
+      "bio": "Emmanuel Niyonsaba is a field researcher with nine years of experience in survey coordination and qualitative research in Rwanda. For REMO he translates research tools, codes electronic questionnaires, leads field teams, runs focus group discussions and key informant interviews, and contributes to analysis and reporting. He has worked on REMO assignments since 2016, including the Kibeho-Munini tea expansion studies, the Forest Landscape Restoration baseline and final evaluation, the Imihigo impact evaluation and the monitoring of the VIBE programme. He also collects data for environmental and social impact assessments with other firms. He holds a BSc in Business Information Technology from the University of Rwanda.",
+      "education": [
+        "BSc Business Information Technology, University of Rwanda, 2013"
+      ],
+      "selectedAssignments": [
+        {
+          "title": "VIBE programme monitoring, evaluation and learning",
+          "year": "2025",
+          "role": "Research assistant",
+          "caseUrl": "/projects/vibe-monitoring-evaluation-learning"
+        },
+        {
+          "title": "Community Scorecard impact study",
+          "year": "2024",
+          "role": "Research assistant",
+          "caseUrl": "/projects/community-scorecard-impact-study"
+        },
+        {
+          "title": "Imihigo impact evaluation",
+          "year": "2023",
+          "role": "Research assistant",
+          "caseUrl": "/projects/imihigo-impact-evaluation"
+        },
+        {
+          "title": "Forest Landscape Restoration baseline and evaluation",
+          "year": "2018 to 2023",
+          "role": "Field team leader",
+          "caseUrl": "/projects/forest-landscape-restoration-evaluation"
+        },
+        {
+          "title": "Kibeho-Munini tea expansion resettlement studies",
+          "year": "2016 to 2021",
+          "role": "Field team leader",
+          "caseUrl": "/projects/kibeho-munini-tea-resettlement"
+        }
+      ],
       "linkedin": null,
       "cv": null,
-      "consentToPublish": false
+      "consentToPublish": true
     },
     {
       "id": "rachel-muzirankoni",

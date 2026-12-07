@@ -273,6 +273,7 @@ p{text-wrap:pretty}
 .case-section h2{font-size:var(--fs-h3);margin-bottom:12px}
 .case-section p+p{margin-top:12px}
 .case-related h2{margin-bottom:20px}
+.case-all{margin-top:20px}
 .profile-aside .pf-portrait{width:100%;max-width:280px}
 .pf-section+.pf-section{margin-top:40px}
 .pf-section h2,.pf-section h3{margin-bottom:12px}
