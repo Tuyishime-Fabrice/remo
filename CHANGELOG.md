@@ -1,5 +1,11 @@
 # Changelog
 
+## Links to each service's assignments, shorter case pages
+
+- Each service page now links to the Projects page already filtered to that service ("All 14 assignments" on Monitoring and evaluation), instead of the full list. A link such as /projects?service=market-research opens the list filtered.
+- Case pages list four related assignments instead of six, in compact rows, and the link under them opens all the assignments of the same service.
+- On phones, a case page's facts sit in two columns and the country map is left out (the country is in the facts), so the story starts sooner.
+
 ## Shorter project lists and photo crops
 
 - The Projects page lists the first eight assignments, with a button to show all 31. Choosing a service or country filter still searches every assignment. Without JavaScript the full list shows.
@@ -28,7 +34,7 @@
 - Arthur's surname is now spelt Byabagambi, as in all four CVs, and his page moved to /team/arthur-byabagambi.
 - 27 new case pages from the assignments in Arthur's CV since he joined REMO in June 2013, and the four existing cases filled in with client, funder, period, role and what was done. Three are featured: VIBE, the UN cooperation framework for Rwanda and Somalia's Centennial Vision 2060.
 - 42 clients and partners now open "Work we did together", with the assignments from the CV, their years and links to the case pages. Assignments from before June 2013 are left out.
-- A case page now lists six related assignments, those of the same service first, with a link to all projects, instead of every other project.
+- A case page now lists related assignments (six at first, now four), those of the same service first, with a link to all projects, instead of every other project.
 - The CV files themselves are not published: they hold personal phone numbers, email addresses and referees' contact details.
 
 ## Admin portal

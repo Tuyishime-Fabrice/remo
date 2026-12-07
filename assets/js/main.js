@@ -135,12 +135,24 @@
       if (status) status.textContent = shown === total ? "" : "Showing " + shown + " of " + total + " " + noun + ".";
     };
     box.hidden = false;
-    box.addEventListener("click", function (e) {
-      var btn = e.target.closest("button[data-value]");
-      if (!btn || btn.getAttribute("aria-pressed") === "true") return;
+    var choose = function (btn) {
       var group = btn.closest("[data-filter]");
       forEach(group.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
       state[group.getAttribute("data-filter")] = btn.getAttribute("data-value");
+    };
+    // A link such as /projects?service=market-research opens the list already filtered.
+    var params = new URLSearchParams(location.search), preset = false;
+    forEach(box.querySelectorAll("[data-filter]"), function (group) {
+      var v = params.get(group.getAttribute("data-filter"));
+      var btn = v && group.querySelector('button[data-value="' + v.replace(/[^a-z0-9-]/g, "") + '"]');
+      if (btn) { choose(btn); preset = true; }
+    });
+    if (preset) apply();
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-value]");
+      if (!btn || btn.getAttribute("aria-pressed") === "true") return;
+      choose(btn);
+      if (preset) { history.replaceState(null, "", location.pathname + location.hash); preset = false; }
       transition(apply);
     });
   });

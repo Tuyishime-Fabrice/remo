@@ -690,13 +690,17 @@ function services() {
     parts.push(split(b(), 'methods', d.methodsTitle, null,
       '<ul class="plain-list">' + d.methods.map((m) => `<li>${m}</li>`).join('') + '</ul>' + tools, '', 'Our approach'));
     if (d.feature) parts.push(split(b(), 'baselines', d.feature[0], null, `<p class="statement statement--sm">${d.feature[1]}</p>`, '', 'In focus'));
-    const cases = PROJECTS.filter((q) => q.practice === pr.slug).slice(0, 2);
+    const all = PROJECTS.filter((q) => q.practice === pr.slug);
+    const cases = all.slice(0, 2);
+    const more = all.length > cases.length
+      ? `<a class="btn btn--ghost-light" href="/projects?service=${slugify(pr.title)}#all">All ${all.length} assignments</a>`
+      : '<a class="btn btn--ghost-light" href="/projects">All projects</a>';
     if (cases.length) {
       const tiles = cases.map((q) => caseTile(q)).join('');
       const n = cases.length;
       parts.push(`<section class="section ${b('forest')}" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="sec-head"><div>${eyebrow('Our work')}<h2 class="sec-title" id="work-title">${n === 1 ? 'Assignment' : 'Assignments'}</h2></div><a class="btn btn--ghost-light" href="/projects">All projects</a></div>
+    <div class="sec-head"><div>${eyebrow('Our work')}<h2 class="sec-title" id="work-title">${n === 1 ? 'Assignment' : 'Assignments'}</h2></div>${more}</div>
     <div class="case-row${n === 1 ? ' case-row--one' : ''}">${tiles}</div>
   </div>
 </section>`);
@@ -791,7 +795,7 @@ function projects() {
     const secs = CASE_SECTIONS.filter(([k]) => p[k]).map(([k, label]) =>
       `<section class="case-section" aria-labelledby="c-${k}"><h2 id="c-${k}">${label}</h2>${paragraphs(p[k])}</section>`).join('');
     let others = PROJECTS.filter((q) => q !== p);
-    others = [...others.filter((q) => q.practice === p.practice), ...others.filter((q) => q.practice !== p.practice)].slice(0, 6);
+    others = [...others.filter((q) => q.practice === p.practice), ...others.filter((q) => q.practice !== p.practice)].slice(0, 4);
     const rel = register(others.map((q) => [`/projects/${q.slug}`, `<span class="kind">${e(q.type)}</span><h3>${e(q.title)}</h3>`,
       [q.country, practiceTitle(q)].filter(Boolean).join(', '), null, '']));
     const body = `<section class="section ${b()}" aria-label="Assignment details">
@@ -802,7 +806,7 @@ function projects() {
     </aside>
     <div class="split-body">
       ${secs}
-      <section class="case-related" aria-labelledby="rel-title"><h2 id="rel-title" class="h3">Related assignments</h2>${rel}<p class="case-all"><a class="link" href="/projects">All projects</a></p></section>
+      <section class="case-related" aria-labelledby="rel-title"><h2 id="rel-title" class="h3">Related assignments</h2>${rel}<p class="case-all"><a class="link" href="/projects?service=${slugify(pr.title)}#all">All ${PROJECTS.filter((q) => q.practice === p.practice).length} ${pr.title.toLowerCase()} assignments</a></p></section>
     </div>
   </div>
 </section>`;
