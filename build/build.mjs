@@ -323,8 +323,11 @@ function mapImg(name, alt = '', cls = 'map') {
   return `<img class="${cls}" src="/assets/img/maps/map-${name}.svg" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
 }
 
+// Tiles show three short facts; the case page has the rest.
+const TILE_FACTS = [['client', 'Client'], ['country', 'Country'], ['year', 'Period']];
+
 function caseTile(p, feature = false, level = 3) {
-  const facts = CASE_FACTS.filter(([key]) => p[key]).map(([key, label]) => [label, p[key]]);
+  const facts = TILE_FACTS.filter(([key]) => p[key]).map(([key, label]) => [label, p[key]]);
   let dl = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('');
   dl = dl ? `<dl>${dl}</dl>` : '';
   const mp = p.map ? `<span class="case-map">${mapImg(p.map)}</span>` : '';
@@ -445,8 +448,8 @@ const STEPS = [
 const PAGES = [];
 const page = (kw) => PAGES.push(kw);
 
-function register(rows) {
-  return '<ul class="register">' + rows.map(([href, title, desc, typical, attrs]) => {
+function register(rows, id = '') {
+  return `<ul class="register"${id ? ` id="${id}"` : ''}>` + rows.map(([href, title, desc, typical, attrs]) => {
     const t = typical ? `<p class="typical">${typical}</p>` : '';
     return `<li class="reg-row"${attrs}><a href="${href}"><div class="reg-title">${title}</div>` +
       `<div class="reg-desc"><p>${desc}</p>${t}</div><span class="go">${arrow()}</span></a></li>`;
@@ -549,7 +552,8 @@ function about() {
         <div><dt>Vision</dt><dd>Governments, development partners and businesses in East Africa make decisions on evidence they can trust.</dd></div>
         <div><dt>Mission</dt><dd>To design and carry out research, evaluation and advisory work that answers the questions our clients need answered, on time and in plain language.</dd></div>
       </dl>
-      ${photo('office-03', 'REMO consultants working on laptops around a table', '(max-width: 1080px) 100vw, 60vw')}`, '', 'About us');
+      ${photo('office-03', 'REMO consultants working on laptops around a table', '100vw', 'photo photo--narrow')}`,
+  photo('office-03', 'REMO consultants working on laptops around a table', '34vw', 'photo photo--side'), 'About us');
   const labels = [['Uganda', 38.4, 37.6, ' map-label--in'], ['Kenya', 54.5, 46.9, ' map-label--in'],
     ['Rwanda<small>Head office, Kigali</small>', 25.3, 55.2, ' map-label--left map-label--up'], ['Burundi', 25.8, 60.4, ' map-label--left map-label--down'],
     ['Tanzania', 45.2, 70.2, ' map-label--ctx'], ['DR Congo', 16.2, 66.5, ' map-label--ctx'], ['South Sudan', 31.6, 25.1, ' map-label--ctx'],
@@ -738,7 +742,7 @@ function projects() {
   </div>
 </section>`;
   // filters: only dimensions with values
-  const dims = [['service', 'Service', practiceTitle], ['country', 'Country', (p) => p.country], ['year', 'Year', (p) => p.year]];
+  const dims = [['service', 'Service', practiceTitle], ['country', 'Country', (p) => p.country]];
   const groups = [];
   for (const [key, label, fn] of dims) {
     const vals = new Map();
@@ -751,8 +755,9 @@ function projects() {
       `<button type="button" data-value="${slugify(v)}" aria-pressed="false">${e(v)} <span class="n">${n}</span></button>`).join('');
     groups.push(`<div class="filter-group" role="group" aria-labelledby="f-${key}" data-filter="${key}"><span class="filter-label" id="f-${key}">${label}</span>${btns}</div>`);
   }
-  const rows = PROJECTS.map((p) => {
-    const attrs = ` data-service="${slugify(practiceTitle(p))}" data-country="${slugify(p.country || '')}" data-year="${slugify(p.year || '')}"`;
+  const FIRST = 8;
+  const rows = PROJECTS.map((p, i) => {
+    const attrs = ` data-service="${slugify(practiceTitle(p))}" data-country="${slugify(p.country || '')}"${i >= FIRST ? ' data-more' : ''}`;
     const meta = [p.country, practiceTitle(p)].filter(Boolean).join(', ');
     return [`/projects/${p.slug}`, `<span class="kind">${e(p.type)}</span><h3>${e(p.title)}</h3>`, e(meta), null, attrs];
   });
@@ -760,7 +765,8 @@ function projects() {
   <div class="wrap">
     <div class="sec-head"><div>${eyebrow('Our work')}<h2 class="sec-title" id="all-title">All assignments</h2></div></div>
     <div class="filters" data-filters="#assignments" hidden>${groups.join('')}<p class="filter-status" role="status" aria-live="polite"></p></div>
-    <div id="assignments">${register(rows)}</div>
+    <div id="assignments">${register(rows, 'assignment-list')}</div>
+    ${PROJECTS.length > FIRST ? `<p class="more-wrap" data-more-for="#assignment-list" hidden><button type="button" class="btn btn--line more-btn" aria-controls="assignment-list" aria-expanded="false" data-label-more="Show all ${PROJECTS.length} assignments" data-label-less="Show fewer assignments">Show all ${PROJECTS.length} assignments</button></p>` : ''}
   </div>
 </section>`;
   const main = [hero, featured, reg, contactBand(b(), 'Planning a similar study? Send us your terms of reference and the deadline.', 'Send terms of reference')].join('\n\n');

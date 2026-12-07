@@ -1,5 +1,14 @@
 # Changelog
 
+## Shorter project lists and photo crops
+
+- The Projects page lists the first eight assignments, with a button to show all 31. Choosing a service or country filter still searches every assignment. Without JavaScript the full list shows.
+- The Year filter is removed: most years had one or two assignments, and the 17 buttons made the filters hard to read.
+- Project tiles on the Home and Projects pages show the client, the country and the period. The funder, REMO's role and the method stay on the case page.
+- A client or partner with more than five assignments shows the first five in its popup, with a button to show the rest.
+- About: the team photo now sits under "Who we are", in the empty left column, cropped square. On phones it shows under the mission.
+- Services: the meeting room photo is cropped to a shorter band (3:1) on wide screens and 16:10 on phones.
+
 ## Logo and photos
 
 - The REMO mark, cut from the logo REMO sent, now shows in the header, the menu and the footer, and is the favicon and the phone icon. The full logo with the name is kept at assets/img/brand/remo-logo.png.

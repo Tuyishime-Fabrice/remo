@@ -89,9 +89,35 @@
      Filters (Projects, Clients and partners): buttons that
      filter the list in place, inside a View Transition
      --------------------------------------------------------- */
+  /* Long lists show the first few rows and a button for the rest.
+     Without JavaScript every row stays visible. */
+  var moreSync = {};
+  forEach(document.querySelectorAll("[data-more-for]"), function (wrap) {
+    var sel = wrap.getAttribute("data-more-for");
+    var list = $(sel);
+    var btn = $("button", wrap);
+    if (!list || !btn) return;
+    var open = false, filtered = false;
+    var sync = function () {
+      list.classList.toggle("reg-collapsed", !open && !filtered);
+      wrap.hidden = filtered;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = btn.getAttribute(open ? "data-label-less" : "data-label-more");
+    };
+    btn.addEventListener("click", function () {
+      open = !open;
+      sync();
+      if (!open) btn.scrollIntoView({ block: "nearest" });
+    });
+    moreSync[sel] = function (isFiltered) { filtered = isFiltered; sync(); };
+    sync();
+  });
+
   forEach(document.querySelectorAll("[data-filters]"), function (box) {
     var list = $(box.getAttribute("data-filters"));
     if (!list) return;
+    var reg = list.querySelector(".register[id]");
+    var more = reg ? moreSync["#" + reg.id] : null;
     var items = list.querySelectorAll(".reg-row, .partner-cat");
     var status = $(".filter-status", box);
     var state = {};
@@ -105,6 +131,7 @@
         if (ok) shown += n;
       });
       var noun = list.querySelector(".partner-cat") ? "organisations" : "assignments";
+      if (more) more(shown !== total);
       if (status) status.textContent = shown === total ? "" : "Showing " + shown + " of " + total + " " + noun + ".";
     };
     box.hidden = false;
@@ -210,15 +237,26 @@
       if (p.years) facts.push(["Years", p.years]);
       if (p.assignments.length) facts.push(["Assignments", String(p.assignments.length)]);
       var html = facts.length ? '<dl class="facts">' + facts.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>" : "";
-      html += '<h3>Work together</h3><ul class="work-list">' + p.assignments.map(function (a) {
+      var FIRST = 5, extra = p.assignments.length - FIRST;
+      html += '<h3>Work together</h3><ul class="work-list' + (extra > 0 ? ' is-collapsed" id="pd-work' : "") + '">' + p.assignments.map(function (a, n) {
         var meta = [a.service, a.country, a.year].filter(Boolean).map(esc).join(", ");
-        return "<li><div><strong>" + esc(a.title) + "</strong>" + (meta ? '<div class="meta">' + meta + "</div>" : "") + "</div>" +
+        return "<li" + (n >= FIRST ? " data-more" : "") + "><div><strong>" + esc(a.title) + "</strong>" + (meta ? '<div class="meta">' + meta + "</div>" : "") + "</div>" +
           (a.caseUrl ? '<a class="link" href="' + esc(a.caseUrl) + '">Case page</a>' : "") + "</li>";
       }).join("") + "</ul>";
+      if (extra > 0) {
+        html += '<p class="more-wrap more-wrap--left"><button type="button" class="btn btn--line" aria-controls="pd-work" aria-expanded="false">Show all ' + p.assignments.length + " assignments</button></p>";
+      }
       if (p.quote && p.quote.text) {
         html += '<blockquote class="dlg-quote"><p>' + esc(p.quote.text) + "</p><footer>" + [p.quote.name, p.quote.title].filter(Boolean).map(esc).join(", ") + "</footer></blockquote>";
       }
       $("#pd-body", pd).innerHTML = html;
+      var moreBtn = $("#pd-body .more-wrap button", pd);
+      if (moreBtn) moreBtn.addEventListener("click", function () {
+        var list = $("#pd-work", pd);
+        var open = list.classList.toggle("is-collapsed") === false;
+        moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        moreBtn.textContent = open ? "Show fewer" : "Show all " + p.assignments.length + " assignments";
+      });
       $("#pd-body", pd).scrollTop = 0;
       $("#pd-count", pd).textContent = (i + 1) + " of " + pdList.length;
       $(".pager", pd).hidden = pdList.length < 2;
