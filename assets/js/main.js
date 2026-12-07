@@ -230,6 +230,12 @@
       var img = tile.querySelector(".logo-box");
       pdLogo.innerHTML = img ? img.innerHTML : "";
       pdLogo.classList.toggle("logo-fail", !!(img && img.classList.contains("logo-fail")));
+      forEach(pdLogo.querySelectorAll("img"), function (im) {
+        im.classList.remove("img-failed");
+        im.loading = "eager";
+        im.addEventListener("error", function () { markFailed(im); });
+        if (im.complete && im.naturalWidth === 0) markFailed(im);
+      });
       $("#pd-kicker", pd).textContent = p.category || "";
       $("#pd-title", pd).textContent = p.name;
       var facts = [];

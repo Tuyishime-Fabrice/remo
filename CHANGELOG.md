@@ -6,6 +6,7 @@
 - The Year filter is removed: most years had one or two assignments, and the 17 buttons made the filters hard to read.
 - Project tiles on the Home and Projects pages show the client, the country and the period. The funder, REMO's role and the method stay on the case page.
 - A client or partner with more than five assignments shows the first five in its popup, with a button to show the rest.
+- When a client or partner logo file is missing, its popup now shows the name in the logo box instead of a broken image.
 - About: the team photo now sits under "Who we are", in the empty left column, cropped square. On phones it shows under the mission.
 - Services: the meeting room photo is cropped to a shorter band (3:1) on wide screens and 16:10 on phones.
 

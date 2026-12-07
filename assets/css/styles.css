@@ -364,7 +364,9 @@ dialog{padding:0;border:0;color:var(--ink);background:#fff;max-width:none;max-he
 .dlg-head{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 28px 24px;border-bottom:1px solid var(--line)}
 .dlg-logo{display:grid;place-items:center;height:96px;padding:10px;border:1px solid var(--line);border-radius:var(--r-tile);background:#fff}
 .dlg-logo img{width:auto;max-width:100%;max-height:72px;object-fit:contain}
-.dlg-logo .logo-name{display:block}
+.dlg-logo .logo-name{font-size:.75rem;line-height:1.2;text-align:center;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.dlg-logo.logo-fail .logo-name,.dlg-logo:not(:has(img)) .logo-name{display:-webkit-box}
+.dlg-logo:has(img):not(.logo-fail) .logo-name{display:none}
 .dlg-kicker{font-size:var(--fs-small);font-weight:600;color:var(--green-700)}
 .dlg-title{margin-top:4px;font-size:1.75rem;line-height:1.12}
 .dlg-body{max-height:min(62vh,560px);padding:24px 28px 28px;overflow:auto}
