@@ -1,5 +1,11 @@
 # Changelog
 
+## Logo and photos
+
+- The REMO mark, cut from the logo REMO sent, now shows in the header, the menu and the footer, and is the favicon and the phone icon. The full logo with the name is kept at assets/img/brand/remo-logo.png.
+- The two office photos are replaced by the full-size copies REMO sent (1600 px wide), and now appear on the pages: the team around a table on About, under the mission, and the meeting room with a presenter on Services, under the four practices. Each page's sharing image is its own photo.
+- The two new photos REMO sent were small previews (under 200 px wide), too small to show; they will go in when the full-size files arrive.
+
 ## Page builder in Node
 
 - The pages are now built by build/build.mjs, in Node, instead of the Python builder (build/common.py and build/pages.py, removed). Vercel always has Node, so every deploy and every change published from the admin portal now rebuilds the pages. Before, a build machine without Python published the old pages, and an update would not have gone live.

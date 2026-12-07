@@ -251,6 +251,13 @@ function pageHero(crumbs, title, lead = null, extra = '') {
 </section>`;
 }
 
+// A photo from assets/img/photos/: <name>.jpg and .webp at 1600 px, and <name>-800 at 800 px.
+function photo(name, alt, sizes, cls = 'photo') {
+  const set = (ext) => `/assets/img/photos/${name}-800.${ext} 800w, /assets/img/photos/${name}.${ext} 1600w`;
+  return `<figure class="${cls}"><picture><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">` +
+    `<img src="/assets/img/photos/${name}.jpg" srcset="${set('jpg')}" sizes="${sizes}" width="1600" height="900" alt="${alt}" loading="lazy" decoding="async"></picture></figure>`;
+}
+
 const arrow = () => '<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg>';
 
 // Gives each section its background so that white and sage (mist) alternate and
@@ -541,7 +548,8 @@ function about() {
       <dl class="fact-col fact-col--wide">
         <div><dt>Vision</dt><dd>Governments, development partners and businesses in East Africa make decisions on evidence they can trust.</dd></div>
         <div><dt>Mission</dt><dd>To design and carry out research, evaluation and advisory work that answers the questions our clients need answered, on time and in plain language.</dd></div>
-      </dl>`, '', 'About us');
+      </dl>
+      ${photo('office-03', 'REMO consultants working on laptops around a table', '(max-width: 1080px) 100vw, 60vw')}`, '', 'About us');
   const labels = [['Uganda', 38.4, 37.6, ' map-label--in'], ['Kenya', 54.5, 46.9, ' map-label--in'],
     ['Rwanda<small>Head office, Kigali</small>', 25.3, 55.2, ' map-label--left map-label--up'], ['Burundi', 25.8, 60.4, ' map-label--left map-label--down'],
     ['Tanzania', 45.2, 70.2, ' map-label--ctx'], ['DR Congo', 16.2, 66.5, ' map-label--ctx'], ['South Sudan', 31.6, 25.1, ' map-label--ctx'],
@@ -577,7 +585,7 @@ function about() {
   </div>
 </section>`;
   const main = [hero, who, where, team, contactBand(b(), 'Discuss an assignment with the people who would lead it.', 'Discuss an assignment')].join('\n\n');
-  page({ file: 'about.html', path: '/about', nav: 'about', main, og: '/assets/img/photos/office-02.jpg',
+  page({ file: 'about.html', path: '/about', nav: 'about', main, og: '/assets/img/photos/office-03.jpg',
     title: 'About REMO | Research Consultancy in Kigali, Rwanda',
     desc: 'Research Moguls (REMO) is a research and evaluation consultancy based in Kigali since 2007, working in Rwanda, Uganda, Kenya and Burundi. Team and offices.',
     ld: [breadcrumbLd([HOME, ['About', '/about']])] });
@@ -659,10 +667,11 @@ function services() {
   <div class="wrap">
     <div class="sec-head"><div>${eyebrow('Our services')}<h2 class="sec-title" id="practices-title">Our practices</h2><p class="sec-lead">Each practice page sets out the questions clients bring, the methods we use and assignments you can read.</p></div></div>
     <ul class="svc-cards">${cards}</ul>
+    ${photo('office-02', 'A presenter at a screen speaking to participants working on laptops in a meeting room', '(max-width: 1280px) 100vw, 1240px', 'photo photo--wide')}
   </div>
 </section>`;
   const main = [hero, reg, contactBand(b(), 'If the brief does not fit one practice neatly, send it anyway and we will reply with how we would approach it.', 'Discuss an assignment', '/contact?service=not-sure')].join('\n\n');
-  page({ file: 'services.html', path: '/services', nav: 'services', main, og: '/assets/img/photos/office-03.jpg',
+  page({ file: 'services.html', path: '/services', nav: 'services', main, og: '/assets/img/photos/office-02.jpg',
     title: 'Evaluation, Research and Advisory Services | REMO',
     desc: 'Monitoring and evaluation, market research, programme design and advisory work by REMO: the questions clients bring, the methods we use and assignments.',
     ld: [breadcrumbLd([HOME, ['Services', '/services']])] });
