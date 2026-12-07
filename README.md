@@ -1,6 +1,6 @@
 # Research Moguls (REMO) website
 
-The website of Research Moguls (REMO), a research, evaluation and advisory firm in Kigali. It is plain HTML, CSS and JavaScript with no framework. The pages are made from the content in `assets/data/` by a small Python builder (`build/`), and REMO's staff update that content through the admin portal at `/admin` (see [Admin portal](#admin-portal)).
+The website of Research Moguls (REMO), a research, evaluation and advisory firm in Kigali. It is plain HTML, CSS and JavaScript with no framework. The pages are made from the content in `assets/data/` by a small Node builder (`build/`), and REMO's staff update that content through the admin portal at `/admin` (see [Admin portal](#admin-portal)).
 
 Content that REMO still has to supply (facts, photos, permissions) is tracked in [CONTENT-NEEDED.md](CONTENT-NEEDED.md). Nothing in that list appears on the site until it is supplied.
 
@@ -12,7 +12,7 @@ services/<practice>.html      One page per practice (/services/monitoring-evalua
 projects/<project>.html       One case page per project in projects.json.
 team/<id>.html                One profile page per person in team.json. Made by tools/build-team.mjs.
 404.html                      Page not found, with the map and three links.
-build/                        The page builder: common.py (header, footer, tiles), pages.py (each page), src/ (form and privacy text).
+build/                        The page builder: build.mjs (every page, the sitemap and build.json), src/ (form and privacy text, icons).
 admin/                        The admin portal (index.html, admin.css, admin.js), served at /admin.
 api/                          The admin portal's server side, run by Vercel: sign-in, reading and publishing content.
 assets/css/tokens.css         Design tokens (colour, type, space, motion) and the two fonts. Loaded first.
@@ -39,7 +39,7 @@ CONTENT-NEEDED.md             What REMO still needs to supply.
 ADMIN-GUIDE.md                How to use the admin portal, for the person who updates the website.
 ```
 
-The HTML pages are made by the builder: change `build/` or the data, then run `npm run build`, rather than editing a page by hand. The builder needs Python 3.9 or later and Node 18 or later, and no packages.
+The HTML pages are made by the builder: change `build/` or the data, then run `npm run build`, rather than editing a page by hand. The builder needs Node 18 or later and no packages.
 
 ## Run it locally
 
@@ -54,7 +54,7 @@ Then open the address it prints, usually <http://localhost:3000>. To try the adm
 
 The site is deployed on Vercel from this repository. Vercel reads `vercel.json`:
 
-- `buildCommand` runs `tools/build.sh`: it builds the pages from `assets/data/` and copies the site into `dist/`, which `outputDirectory` tells Vercel to serve. If the build machine has no Python, the committed pages are published as they are, and the admin portal reports that an update has not gone live.
+- `buildCommand` runs `tools/build.sh`: it builds the pages from `assets/data/` and copies the site into `dist/`, which `outputDirectory` tells Vercel to serve. Vercel always has Node, so every deploy rebuilds the pages from the data.
 - The files in `api/` run as Vercel Functions for the admin portal.
 - `cleanUrls` serves `about.html` at `/about`.
 - `trailingSlash: false` sends `/services/` to `/services`.
@@ -84,7 +84,7 @@ A new version makes every browser fetch the new file at once. As a second safegu
 
    It downloads each image listed in `tools/image-sources.json` and writes resized JPEG, PNG and WebP files into `assets/img/`. It also writes `favicon.ico`. It also fits the logo sizes in `assets/data/partners.json`. Then run `npm run build`, so the pages pick up the new files (the WebP logos, for example), and commit everything. Until it has run, pages show the organisation's name in place of each logo and a plain forest panel in place of each photo.
 2. **Form.** Put the form service's URL in `data-endpoint` on the form in `build/src/contact-src.html` (see below), then run `npm run build`.
-3. **Indexing.** Remove the `noindex` robots line from `head()` in `build/common.py` and run `npm run build`. Also remove the `X-Robots-Tag` header from `vercel.json`. Both stop search engines indexing the preview.
+3. **Indexing.** Remove the `noindex` robots line from `head()` in `build/build.mjs` and run `npm run build`. Also remove the `X-Robots-Tag` header from `vercel.json`. Both stop search engines indexing the preview.
 4. **Domain.** Point remo.rw at Vercel only once the WordPress site is no longer needed. Canonical URLs, Open Graph URLs, structured data and the sitemap already use `https://remo.rw`.
 
 ## Design
@@ -237,7 +237,7 @@ This writes `assets/img/maps/map-uganda.svg`. Use `--size 300x340` for a tall co
 node tools/make-maps.mjs region
 ```
 
-It also prints where each label on the About page goes, as percentages of the map's width and height. The labels are HTML, so they use the site's fonts; their positions are set in the `about()` function in `build/pages.py`.
+It also prints where each label on the About page goes, as percentages of the map's width and height. The labels are HTML, so they use the site's fonts; their positions are set in the `about()` function in `build/build.mjs`.
 
 The maps in use were made with:
 

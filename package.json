@@ -1,7 +1,7 @@
 {
   "name": "remo-site",
   "private": true,
-  "description": "The REMO website. npm run build makes the pages from assets/data/ (build/pages.py) and copies the site into dist/, which Vercel serves.",
+  "description": "The REMO website. npm run build makes the pages from assets/data/ (build/build.mjs) and copies the site into dist/, which Vercel serves.",
   "type": "module",
   "scripts": {
     "build": "sh tools/build.sh",

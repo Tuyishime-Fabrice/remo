@@ -111,7 +111,7 @@ export function sameText(a, b) {
 
 export const gitBlobSha = (buf) => createHash('sha1').update(`blob ${buf.length}\0`).update(buf).digest('hex');
 
-// The hash build/pages.py writes to assets/data/build.json, so the portal can tell when its change is live.
+// The hash build/build.mjs writes to assets/data/build.json, so the portal can tell when its change is live.
 export function contentHash(texts) {
   return createHash('sha256').update(Buffer.from(DATA_FILES.map((n) => texts[n]).join('\n'), 'utf8')).digest('hex');
 }
