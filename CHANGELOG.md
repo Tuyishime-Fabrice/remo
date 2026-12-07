@@ -1,5 +1,11 @@
 # Changelog
 
+## Home hero photo
+
+- The home page hero now uses the meeting room photo as a full background. A green field covers the left half under the heading and fades out past the middle, and the East Africa map card sits where the green meets the photo.
+- On tablets and phones the text sits on green and the full photo shows below it, faded in at the top, so the presenter and the room stay in view.
+- Between 1081 and 1359 px wide the map card moves to the bottom right, so it no longer covers the end of the introduction.
+
 ## Links to each service's assignments, shorter case pages
 
 - Each service page now links to the Projects page already filtered to that service ("All 14 assignments" on Monitoring and evaluation), instead of the full list. A link such as /projects?service=market-research opens the list filtered.

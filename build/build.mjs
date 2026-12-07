@@ -139,9 +139,9 @@ function head(p) {
   const t = e(p.title), d = e(p.desc);
   let pre = '';
   if (p.preload) {
-    pre = '<link rel="preload" as="image" href="/assets/img/photos/office-01.webp" ' +
-      'imagesrcset="/assets/img/photos/office-01-800.webp 800w, /assets/img/photos/office-01.webp 1600w" ' +
-      'imagesizes="(max-width: 1080px) 100vw, 42vw" type="image/webp" fetchpriority="high">\n';
+    pre = '<link rel="preload" as="image" href="/assets/img/photos/office-02.webp" ' +
+      'imagesrcset="/assets/img/photos/office-02-800.webp 800w, /assets/img/photos/office-02.webp 1600w" ' +
+      'imagesizes="100vw" type="image/webp" fetchpriority="high">\n';
   }
   const blocks = (p.ld || []).map(jsonld).join('\n');
   const robots = '<meta name="robots" content="noindex">\n';
@@ -527,8 +527,7 @@ function home() {
     </div>
   </div>
   <figure class="hero-photo">
-    <picture><source type="image/webp" srcset="/assets/img/photos/office-01-800.webp 800w, /assets/img/photos/office-01.webp 1600w" sizes="(max-width: 1080px) 100vw, 42vw"><img src="/assets/img/photos/office-01.jpg" srcset="/assets/img/photos/office-01-800.jpg 800w, /assets/img/photos/office-01.jpg 1600w" sizes="(max-width: 1080px) 100vw, 42vw" width="1600" height="900" alt="REMO consultants working at a shared table in the office" fetchpriority="high" decoding="async"></picture>
-    <figcaption>REMO office, Kigali</figcaption>
+    <picture><source type="image/webp" srcset="/assets/img/photos/office-02-800.webp 800w, /assets/img/photos/office-02.webp 1600w" sizes="100vw"><img src="/assets/img/photos/office-02.jpg" srcset="/assets/img/photos/office-02-800.jpg 800w, /assets/img/photos/office-02.jpg 1600w" sizes="100vw" width="1600" height="900" alt="A presenter at a screen speaking to participants working on laptops in a meeting room" fetchpriority="high" decoding="async"></picture>
   </figure>
   <figure class="hero-map">
     ${heroMapSvg()}
