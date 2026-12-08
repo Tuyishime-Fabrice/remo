@@ -1,5 +1,10 @@
 # Changelog
 
+## Clearer publishing errors
+
+- When GitHub refuses the token, the admin portal now says why: the token is not valid or has expired, or it can read the website but not save to it. Before, both showed only "Publishing failed".
+- The setup steps in the README now say the fine-grained token must come from the account that owns the repository, with a classic token as the alternative.
+
 ## Home hero photo
 
 - The home page hero now uses the meeting room photo as a full background. A green field covers the left half under the heading and fades out past the middle, and the East Africa map card sits where the green meets the photo.

@@ -45,6 +45,9 @@ export default async function handler(req, res) {
     if (e instanceof Invalid) return send(res, 400, { error: e.message });
     if (e instanceof Conflict) return send(res, 409, { error: 'Someone else published a change while you were editing. Reload to get the latest version, then make your change again.' });
     console.error(e);
+    // GitHub refused the token: say so, so the developer knows what to fix.
+    if (e.status === 401) return send(res, 502, { error: 'Publishing failed: the GitHub token saved in Vercel is not valid or has expired. Nothing was changed. Tell the developer.', detail: e.message });
+    if (e.status === 403 || e.status === 404) return send(res, 502, { error: `Publishing failed: the GitHub token saved in Vercel can read the website but not save to it. Nothing was changed. Tell the developer: the token needs Contents set to Read and write on ${c.repo}.`, detail: e.message });
     send(res, 502, { error: 'Publishing failed. Nothing was changed. Try again in a minute; if it keeps happening, tell the developer.', detail: e.message });
   }
 }

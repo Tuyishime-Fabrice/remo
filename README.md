@@ -162,7 +162,7 @@ Every published change is a commit, so any of them can be undone with `git rever
 
 ### Set it up (once)
 
-1. **A GitHub token.** On GitHub, signed in as someone who can push to this repository, go to Settings, Developer settings, Personal access tokens, Fine-grained tokens, and select Generate new token. Name it "REMO website admin". Under Repository access, choose Only select repositories and pick this repository. Under Permissions, Repository permissions, set Contents to Read and write. Set an expiry date and note it: when the token expires, publishing stops until you add a new one. Copy the token.
+1. **A GitHub token.** On GitHub, signed in as the account that owns this repository (a fine-grained token cannot write to another person's repository, even for a collaborator), go to Settings, Developer settings, Personal access tokens, Fine-grained tokens, and select Generate new token. Name it "REMO website admin". Under Repository access, choose Only select repositories and pick this repository. Under Permissions, Repository permissions, set Contents to Read and write. Set an expiry date and note it: when the token expires, publishing stops until you add a new one. Copy the token. If the token has to come from a collaborator's account instead, use a classic token (Personal access tokens, Tokens (classic)) with the `public_repo` scope, or `repo` if the repository is private.
 2. **The settings in Vercel.** In the Vercel project, go to Settings, Environment Variables, and add these for Production:
 
    | Name | Value |
