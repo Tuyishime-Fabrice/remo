@@ -398,13 +398,34 @@
       "portrait": "/assets/img/team/rachel-muzirankoni-n00t0.jpg",
       "location": "kigali",
       "yearsExperience": 3,
-      "expertise": [],
+      "expertise": [
+        "Qualitative Research",
+        "Quantitative Research",
+        "Field Data Collection"
+      ],
       "sectors": [],
-      "methods": [],
-      "languages": [],
-      "bio": null,
-      "education": [],
-      "selectedAssignments": [],
+      "methods": [
+        "Qualitative Data Collection",
+        "Quantitative Data Collection",
+        "Field Interviews",
+        "Questionnaire Administration"
+      ],
+      "languages": [
+        "English",
+        "kinyarwanda"
+      ],
+      "bio": "Rachel Muzirankoni is a Research Associate at Research Moguls (REMO), with three years of professional experience in research. She has practical experience in qualitative and quantitative data collection, including fieldwork, household surveys, interviews, . She holds a Bachelor's Degree in Economics from the University of Rwanda, College of Business and Economics. Rachel brings strong communication, interpersonal and teamwork skills, alongside a commitment to data quality, research ethics and professionalism. She contributes to research activities through effective engagement with respondents and collaboration with research teams.",
+      "education": [
+        "Bachelor's Degree in Economics"
+      ],
+      "selectedAssignments": [
+        {
+          "title": "VIBE",
+          "year": "2025-2028",
+          "role": "REsearch associate",
+          "caseUrl": null
+        }
+      ],
       "linkedin": null,
       "cv": null,
       "consentToPublish": false
