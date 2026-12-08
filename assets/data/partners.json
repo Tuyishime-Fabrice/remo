@@ -1165,6 +1165,22 @@
       "showOnHome": false
     },
     {
+      "id": "mastercard-foundation",
+      "name": "Mastercard foundation",
+      "group": "Clients",
+      "category": "Regional and international programmes",
+      "logo": "/assets/img/logos/mastercard-foundation-sei4h.png",
+      "logoWidth": 300,
+      "logoHeight": 300,
+      "relationship": null,
+      "years": null,
+      "website": null,
+      "assignments": [],
+      "quote": null,
+      "confirmed": false,
+      "showOnHome": false
+    },
+    {
       "id": "world-vision",
       "name": "World Vision",
       "group": "Clients",
