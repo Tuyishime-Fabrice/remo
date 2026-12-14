@@ -1,5 +1,12 @@
 # Changelog
 
+## Partner logos
+
+- 42 client and partner logos, from the files REMO sent, now show on the Clients and partners page, on the home page and in the popups. Each is trimmed, fitted inside 600 by 300 px and saved as a small PNG, with a WebP copy where that is smaller. SVG files were turned into PNG, so nothing from them runs on the site.
+- Light backgrounds around the AFR, NAEB, NEC, RGB and PSF logos are now transparent, so no pale box shows when a tile is highlighted. The same was done for the Mastercard Foundation logo added through the admin portal, which had a checkerboard pattern saved into the image.
+- Upright and square logos, such as UNDP and the coat of arms, may now be a little taller (80 px instead of 64 px), so they no longer look smaller than the wide ones.
+- Still without a logo, and shown by name: FCDO, Global Affairs Canada, the Swiss Agency for Development and Cooperation, BDF, Ejo Heza, PARIS21, Norwegian People’s Aid, Kvinna till Kvinna Foundation and FCG.
+
 ## Clearer publishing errors
 
 - When GitHub refuses the token, the admin portal now says why: the token is not valid or has expired, or it can read the website but not save to it. Before, both showed only "Publishing failed".
