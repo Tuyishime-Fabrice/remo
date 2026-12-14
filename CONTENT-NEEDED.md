@@ -83,7 +83,7 @@ The News page and its one article have been taken down. Their addresses redirect
 
 | Item | Page and section | What is needed | Why it matters | Status |
 |---|---|---|---|---|
-| Form endpoint | Contact, consultation form | Choose a form-handling service (for example Formspree, Basin or REMO's own server) and put its endpoint URL in the form's `data-endpoint` attribute. It must accept multipart uploads up to 5 MB and return a 2xx status on success. Until it is set, the form tells visitors it could not send their request and gives the email address and phone number. | Without it the form cannot deliver anything. | Needed |
+| Form endpoint | Contact, consultation form | Choose a form-handling service (for example Formspree, Basin or REMO's own server) and put its endpoint URL in `FORM_ENDPOINT` at the top of `assets/js/main.js`. It must accept multipart uploads up to 5 MB and return a 2xx status on success. Until it is set, the form tells visitors it could not send their request and gives the email address and phone number. | Without it the form cannot deliver anything. | Needed |
 | Location maps for new projects | Projects and case pages | For each new assignment, the country and, if it should be marked, the place. A map is generated with `tools/make-maps.mjs` (README.md, "Maps"). | Case tiles use the map in place of a photograph. | Needed |
 | Office map pin | Contact, Office | The exact Google Maps pin (share link or coordinates) for the office. The map embed has been removed because it searched for the street rather than showing the office. The address and a directions link remain. | A map pointing at the wrong building costs visitors time. | Needed |
 

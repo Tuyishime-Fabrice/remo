@@ -1,6 +1,18 @@
 /* Research Moguls (REMO) site script, with no dependencies.
    Everything here is progressive enhancement: without it every page is
-   readable, every tile is a working link and the form falls back to email. */
+   readable and every tile is a working link. Without it the contact form
+   asks visitors to email instead. All motion is in the last section, "Motion". */
+
+/* ---------------------------------------------------------
+   FORM_ENDPOINT: where the contact form sends requests.
+   Paste the URL from your form service here, for example
+   "https://formspree.io/f/abcdwxyz". The form posts its fields and
+   the attached terms of reference as multipart/form-data and asks for
+   JSON back. While this is empty, sending shows the email address and
+   phone number instead, and the visitor's answers stay in the form.
+   --------------------------------------------------------- */
+var FORM_ENDPOINT = "";
+
 (function () {
   "use strict";
 
@@ -40,17 +52,7 @@
   });
 
   /* ---------------------------------------------------------
-     Header: a hairline once the page has scrolled
-     --------------------------------------------------------- */
-  var header = $(".site-header");
-  if (header) {
-    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
-
-  /* ---------------------------------------------------------
-     Mobile menu: a full-screen dialog that fades in and out
+     Mobile menu: a full-screen dialog (its motion is in styles.css)
      --------------------------------------------------------- */
   var menu = document.getElementById("site-menu");
   var menuBtn = $(".menu-btn");
@@ -59,7 +61,7 @@
       if (!menu.open) return;
       if (reduceMotion) { menu.close(); return; }
       menu.classList.add("is-closing");
-      setTimeout(function () { menu.classList.remove("is-closing"); menu.close(); }, 190);
+      setTimeout(function () { menu.classList.remove("is-closing"); menu.close(); }, 200);
     };
     menuBtn.addEventListener("click", function () { menu.showModal(); });
     menu.addEventListener("cancel", function (e) { e.preventDefault(); closeMenu(); });
@@ -87,7 +89,8 @@
 
   /* ---------------------------------------------------------
      Filters (Projects, Clients and partners): buttons that
-     filter the list in place, inside a View Transition
+     filter the list in place. On Projects, phones get one
+     Filter button that opens the same buttons in a bottom sheet.
      --------------------------------------------------------- */
   /* Long lists show the first few rows and a button for the rest.
      Without JavaScript every row stays visible. */
@@ -118,13 +121,17 @@
     if (!list) return;
     var reg = list.querySelector(".register[id]");
     var more = reg ? moreSync["#" + reg.id] : null;
-    var items = list.querySelectorAll(".reg-row, .partner-cat");
+    var items = Array.prototype.slice.call(list.querySelectorAll(".reg-row, .partner-cat"));
     var status = $(".filter-status", box);
+    var countBadge = $(".filter-count", box);
     var state = {};
+    var matches = function (it) {
+      return Object.keys(state).every(function (k) { return !state[k] || it.getAttribute("data-" + k) === state[k]; });
+    };
     var apply = function () {
       var shown = 0, total = 0;
-      forEach(items, function (it) {
-        var ok = Object.keys(state).every(function (k) { return !state[k] || it.getAttribute("data-" + k) === state[k]; });
+      items.forEach(function (it) {
+        var ok = matches(it);
         it.classList.toggle("is-filtered", !ok);
         var n = it.classList.contains("partner-cat") ? it.querySelectorAll(".logo-grid > li").length : 1;
         total += n;
@@ -133,6 +140,13 @@
       var noun = list.querySelector(".partner-cat") ? "organisations" : "assignments";
       if (more) more(shown !== total);
       if (status) status.textContent = shown === total ? "" : "Showing " + shown + " of " + total + " " + noun + ".";
+      if (countBadge) {
+        var active = Object.keys(state).filter(function (k) { return state[k]; }).length;
+        countBadge.textContent = active;
+        countBadge.hidden = !active;
+        var toggle = countBadge.parentNode;
+        toggle.setAttribute("aria-label", active ? "Filter, " + active + " active" : "Filter");
+      }
     };
     box.hidden = false;
     var choose = function (btn) {
@@ -153,8 +167,33 @@
       if (!btn || btn.getAttribute("aria-pressed") === "true") return;
       choose(btn);
       if (preset) { history.replaceState(null, "", location.pathname + location.hash); preset = false; }
-      transition(apply);
+      motion.filter(items, matches, apply);
     });
+
+    /* The bottom sheet on phones. On wider screens the same dialog is
+       open without being modal and sits in the page as a plain block. */
+    var sheet = $(".filter-sheet", box);
+    var toggleBtn = $(".filter-toggle", box);
+    if (sheet && toggleBtn && sheet.showModal) {
+      var phone = window.matchMedia("(max-width: 720px)");
+      var isModal = function () { try { return sheet.matches(":modal"); } catch (err) { return false; } };
+      var place = function () {
+        if (phone.matches) { if (sheet.open && !isModal()) sheet.close(); }
+        else { if (isModal()) sheet.close(); if (!sheet.open) sheet.show(); }
+      };
+      var closeSheet = function () { motion.closeDialog(sheet, function () { toggleBtn.focus(); }); };
+      toggleBtn.addEventListener("click", function () {
+        if (sheet.open) sheet.close();
+        sheet.showModal();
+      });
+      sheet.addEventListener("click", function (e) {
+        if (!isModal()) return;
+        if (e.target.closest("[data-close], [data-apply]") || e.target === sheet) closeSheet();
+      });
+      sheet.addEventListener("cancel", function (e) { if (isModal()) { e.preventDefault(); closeSheet(); } });
+      phone.addEventListener("change", place);
+      place();
+    }
   });
 
   /* ---------------------------------------------------------
@@ -190,8 +229,9 @@
         a.href = "/partners#partner=" + p.id;
         a.setAttribute("data-partner", p.id);
         a.setAttribute("aria-haspopup", "dialog");
-        a.setAttribute("aria-label", p.name + ": see work together");
-        a.innerHTML = span.innerHTML + '<span class="hint" aria-hidden="true">See work together</span>';
+        var n = p.assignments.length, count = n + (n === 1 ? " assignment" : " assignments");
+        a.setAttribute("aria-label", p.name + ": " + count + ", see the work together");
+        a.innerHTML = span.innerHTML + '<span class="logo-count" aria-hidden="true">' + count + "</span>";
         span.parentNode.replaceChild(a, span);
         any = true;
       });
@@ -287,23 +327,14 @@
         var i = pdList.indexOf(tile);
         if (i < 0) { pdList = Array.prototype.slice.call(document.querySelectorAll("[data-partner]")); i = pdList.indexOf(tile); }
         pdTile = tile;
-        var from = tile.querySelector(".logo-box");
-        from.style.viewTransitionName = "partner-logo";
-        transition(function () {
-          from.style.viewTransitionName = "";
-          fillPartner(i);
-          pdLogo.style.viewTransitionName = "partner-logo";
-          pd.showModal();
-        });
+        fillPartner(i);
+        pd.showModal();
+        $("#pd-title", pd).setAttribute("tabindex", "-1");
+        $("#pd-title", pd).focus();
       }).catch(function () { location.href = tile.href; });
     };
     var closePartner = function () {
-      var back = pdList[pdIndex] && pdList[pdIndex].querySelector(".logo-box");
-      transition(function () {
-        pdLogo.style.viewTransitionName = "";
-        pd.close();
-        if (back) back.style.viewTransitionName = "partner-logo";
-      }).then(function () { if (back) back.style.viewTransitionName = ""; });
+      motion.closeDialog(pd);
       clearHash();
     };
     var step = function (n) {
@@ -446,11 +477,12 @@
 
   /* ---------------------------------------------------------
      Consultation form
-     With JavaScript, the form posts to the URL in data-endpoint.
-     The thank-you message appears only after the endpoint confirms
-     receipt. If there is no endpoint, or sending fails, the visitor
-     is given the email address and phone number instead. Without
-     JavaScript, the form's mailto action is the fallback.
+     The form posts to FORM_ENDPOINT (top of this file) with fetch.
+     The thank-you panel replaces the form only after the endpoint
+     confirms receipt. If there is no endpoint, or sending fails, an
+     error under the form gives the email address and phone number,
+     and the answers stay in the form. Without JavaScript the form
+     is hidden and a note gives the email address.
      --------------------------------------------------------- */
   forEach(document.querySelectorAll("[data-consult]"), function (wrap) {
     var form = wrap.querySelector("form");
@@ -459,7 +491,8 @@
     var status = wrap.querySelector(".form-status");
     var submit = form.querySelector("[type=submit]");
     var copyStatus = wrap.querySelector(".copy-status");
-    var endpoint = (form.getAttribute("data-endpoint") || "").trim();
+    var endpoint = String(FORM_ENDPOINT || "").trim();
+    var chosen = document.getElementById("f-tor-chosen");
     var MAX_BYTES = 5 * 1024 * 1024;
     form.noValidate = true;
 
@@ -491,6 +524,18 @@
       if (err) err.textContent = msg;
       return !msg;
     }
+    /* The chosen file's name and size, under the file field */
+    var tor = form.elements.tor;
+    var showChosen = function () {
+      var f = tor && tor.files && tor.files[0];
+      if (!chosen) return;
+      chosen.hidden = !f;
+      if (!f) { chosen.textContent = ""; return; }
+      var kb = f.size / 1024;
+      chosen.textContent = "Attached: " + f.name + " (" + (kb < 1000 ? Math.max(1, Math.round(kb)) + " KB" : (kb / 1024).toFixed(1) + " MB") + ")";
+    };
+    if (tor) tor.addEventListener("change", showChosen);
+
     Object.keys(rules).forEach(function (name) {
       var el = form.elements[name];
       if (!el) return;
@@ -520,6 +565,7 @@
     function setBusy(busy) {
       form.setAttribute("aria-busy", busy ? "true" : "false");
       submit.disabled = busy;
+      submit.classList.toggle("is-busy", busy);
       submit.firstChild.nodeValue = busy ? "Sending\u2026 " : "Send request ";
     }
 
@@ -529,6 +575,7 @@
       var bad = Object.keys(rules).filter(function (name) { return !check(name); });
       if (bad.length) {
         status.textContent = bad.length === 1 ? "1 field needs your attention." : bad.length + " fields need your attention.";
+        bad.forEach(function (name) { motion.shake(form.elements[name]); });
         form.elements[bad[0]].focus();
         return;
       }
@@ -557,6 +604,7 @@
     var again = wrap.querySelector("[data-reset]");
     if (again) again.addEventListener("click", function () {
       form.reset();
+      showChosen();
       forEach(form.querySelectorAll("[aria-invalid]"), function (el) { el.removeAttribute("aria-invalid"); });
       forEach(form.querySelectorAll(".field-error"), function (el) { el.textContent = ""; });
       ok.hidden = true;
@@ -567,4 +615,192 @@
 
   /* Footer year */
   forEach(document.querySelectorAll("[data-this-year]"), function (y) { y.textContent = new Date().getFullYear(); });
+
+  /* =========================================================
+     Motion
+     Everything on this site that moves is started here, and the
+     matching styles are in the "Motion" section of styles.css.
+     Only transform and opacity are animated. With reduced motion
+     asked for, nothing here hides content or plays a sequence:
+     content is shown as it is, and closing a dialog is immediate.
+     ========================================================= */
+  var motion = (function () {
+    var canObserve = "IntersectionObserver" in window;
+    var canAnimate = !!Element.prototype.animate;
+    var onceVisible = function (els, threshold, fn) {
+      if (!els.length) return;
+      if (!canObserve) { forEach(els, fn); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); fn(en.target, en); } });
+      }, { threshold: threshold });
+      forEach(els, function (el) { io.observe(el); });
+    };
+
+    /* 1. Header: past 16px of scroll it shrinks a little and gains a soft shadow */
+    var header = $(".site-header");
+    if (header) {
+      var scrolled = null;
+      var onScroll = function () {
+        var now = window.scrollY > 16;
+        if (now !== scrolled) { scrolled = now; header.classList.toggle("is-scrolled", now); }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+
+    /* One underline that slides to the link under the pointer or focus,
+       and back to the current page's link when the pointer leaves. */
+    var nav = $(".nav");
+    if (nav) {
+      var ink = document.createElement("span");
+      ink.className = "nav-ink";
+      ink.setAttribute("aria-hidden", "true");
+      nav.appendChild(ink);
+      nav.classList.add("has-ink");
+      var current = $("a[aria-current]", nav);
+      var moveTo = function (a, instant) {
+        if (!a || !a.offsetWidth) { ink.style.opacity = "0"; return; }
+        if (instant) ink.classList.add("is-instant");
+        ink.style.transform = "translate(" + a.offsetLeft + "px," + (a.offsetTop + a.offsetHeight - 4) + "px) scaleX(" + a.offsetWidth + ")";
+        ink.style.opacity = "1";
+        if (instant) requestAnimationFrame(function () { ink.classList.remove("is-instant"); });
+      };
+      var rest = function () { moveTo(current, false); };
+      nav.addEventListener("mouseover", function (e) { var a = e.target.closest("a"); if (a) moveTo(a, false); });
+      nav.addEventListener("focusin", function (e) { var a = e.target.closest("a"); if (a) moveTo(a, false); });
+      nav.addEventListener("mouseleave", rest);
+      nav.addEventListener("focusout", function (e) { if (!nav.contains(e.relatedTarget)) rest(); });
+      var place = function () { moveTo(current, true); };
+      window.addEventListener("resize", place, { passive: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+      place();
+    }
+
+    /* 2. Home hero: number the headline's lines so they rise one after another,
+       then start the sequence (styles.css holds the timings). */
+    var hero = $(".hero");
+    if (hero) {
+      var top = null, line = -1;
+      forEach(hero.querySelectorAll("h1 .w"), function (w) {
+        var y = w.offsetTop;
+        if (y !== top) { line++; top = y; }
+        w.style.setProperty("--line", line);
+      });
+      hero.style.setProperty("--lines", line + 1);
+    }
+    root.classList.add("hero-go");
+
+    /* 3. Scroll reveal: headings, cards, rows and people fade and rise once,
+       at 15% visible. Items arriving together are staggered 60ms apart,
+       up to six; the rest come in with the sixth. */
+    var reveal = document.querySelectorAll(
+      "main .sec-head, main .split-head, .svc-cards > li, .mosaic .case, .case-row > .case, " +
+      ".register > .reg-row, .people > li, .steps, .contact-band h2, .logo-grid--home, .partner-cat, .form-card");
+    if (!reduceMotion && canObserve) {
+      forEach(reveal, function (el) { el.classList.add("reveal"); });
+      var revealIo = new IntersectionObserver(function (entries) {
+        var batch = new Map();
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var parent = en.target.parentNode;
+          var k = batch.get(parent) || 0;
+          batch.set(parent, k + 1);
+          en.target.style.setProperty("--d", Math.min(k, 6) * 60 + "ms");
+          en.target.classList.add("is-in");
+          revealIo.unobserve(en.target);
+        });
+      }, { threshold: 0.15 });
+      forEach(reveal, function (el) { revealIo.observe(el); });
+    }
+    var showAll = function (els) { forEach(els, function (el) { el.style.removeProperty("--d"); el.classList.add("is-in"); }); };
+
+    /* 4. Counts under the hero run up from 0 over 800ms when they come into view */
+    var counts = document.querySelectorAll("[data-count]");
+    if (!reduceMotion) {
+      forEach(counts, function (el) { el.textContent = "0"; });
+      onceVisible(counts, 0.5, function (el) {
+        var end = +el.getAttribute("data-count"), t0 = null;
+        var tick = function (t) {
+          if (t0 === null) t0 = t;
+          var p = Math.min(1, (t - t0) / 800);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+
+    /* 6. How an assignment runs: draw the line and fill the circles once in view */
+    onceVisible(document.querySelectorAll(".steps"), 0.35, function (el) { el.classList.add("is-drawn"); });
+
+    /* 7. Maps: the About map lights its countries in turn; the Contact map's
+       Kigali ring pulses only while it is on screen. */
+    onceVisible(document.querySelectorAll(".where-map"), 0.3, function (el) { el.classList.add("is-lit"); });
+    var pulses = document.querySelectorAll(".map-pulse");
+    if (pulses.length && canObserve && !reduceMotion) {
+      var pulseIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { en.target.classList.toggle("is-running", en.isIntersecting); });
+      });
+      forEach(pulses, function (el) { pulseIo.observe(el); });
+    }
+
+    /* 8. Filters: rows that leave fade out, then the rows that stay slide to
+       their new places from where they were (FLIP) and new rows fade in. */
+    var running = null;
+    function filter(items, matches, apply) {
+      if (running) running();
+      if (reduceMotion || !canAnimate) { apply(); return; }
+      var first = new Map();
+      items.forEach(function (el) { if (el.offsetParent !== null) first.set(el, el.getBoundingClientRect()); });
+      showAll(items);
+      var leaving = items.filter(function (el) { return first.has(el) && !matches(el); });
+      var anims = [], done = false;
+      var play = function () {
+        if (done) return;
+        done = true;
+        anims.forEach(function (a) { a.cancel(); });
+        anims = [];
+        apply();
+        var vh = window.innerHeight;
+        items.forEach(function (el) {
+          if (el.offsetParent === null) return;
+          var a = first.get(el), b = el.getBoundingClientRect();
+          if (b.top > vh || b.bottom < 0) return;
+          if (a) {
+            var dx = a.left - b.left, dy = a.top - b.top;
+            if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+            anims.push(el.animate([{ transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "none" }],
+              { duration: 280, easing: "cubic-bezier(.2,.7,.2,1)" }));
+          } else {
+            anims.push(el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, delay: 60, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }));
+          }
+        });
+        running = null;
+      };
+      running = play;
+      if (!leaving.length) { play(); return; }
+      anims = leaving.map(function (el) { return el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-in", fill: "forwards" }); });
+      anims[0].onfinish = play;
+    }
+
+    /* 9 and 11. Dialogs close with their exit animation, then really close */
+    function closeDialog(dlg, done) {
+      var end = function () { dlg.classList.remove("is-closing"); if (dlg.open) dlg.close(); if (done) done(); };
+      if (!dlg.open) return;
+      if (reduceMotion) { end(); return; }
+      dlg.classList.add("is-closing");
+      setTimeout(end, 220);
+    }
+
+    /* 11. An invalid field shakes once */
+    function shake(el) {
+      if (!el || reduceMotion) return;
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+      el.addEventListener("animationend", function off() { el.classList.remove("shake"); el.removeEventListener("animationend", off); });
+    }
+
+    return { filter: filter, closeDialog: closeDialog, shake: shake };
+  })();
 })();

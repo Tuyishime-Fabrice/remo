@@ -52,6 +52,10 @@ function fixed2(x) {
 
 // ---------------------------------------------------------------- data
 const SITE = readJSON('assets/data/site.json');
+// The one email address every page shows: the footer, the contact bands, the Contact and Privacy pages
+// and the structured data all read EMAIL. It comes from "email" in assets/data/site.json (also editable
+// in the admin portal at /admin), so changing that one value changes it everywhere.
+// TODO: switch to info@remo.rw once that mailbox receives mail.
 const EMAIL = esc(strip(SITE.email));
 const PHONE = esc(strip(SITE.phone)).replaceAll(' ', '&nbsp;');
 const PHONE_HREF = 'tel:' + SITE.phone.replace(/[^0-9+]/g, '');
@@ -76,7 +80,7 @@ const SPRITE = {
 };
 
 const NAV = [['home', '/', 'Home'], ['about', '/about', 'About'], ['services', '/services', 'Services'], ['projects', '/projects', 'Projects'],
-  ['team', '/team', 'Team'], ['partners', '/partners', 'Clients and partners']];
+  ['team', '/team', 'Team'], ['partners', '/partners', 'Clients and partners'], ['contact', '/contact', 'Contact']];
 
 const PRACTICES = [
   { slug: 'monitoring-evaluation', icon: 'i-me', title: 'Monitoring and evaluation',
@@ -167,7 +171,7 @@ ${robots}${canon}<meta name="theme-color" content="#073716">
 <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
 ${pre}<link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("hero-go")},700)</script>
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/styles.css">
 ${blocks}
@@ -182,7 +186,6 @@ const brand = (cls = 'brand') => `<a class="${cls}" href="/">${BRAND_IMG}` +
 
 function header(cur) {
   const links = NAV.map(([key, href, label]) => `<li><a href="${href}"${key === cur ? ' aria-current="page"' : ''}>${label}</a></li>`);
-  const menuLinks = [...links, '<li><a href="/contact">Contact</a></li>'];
   return `<header class="site-header" id="top">
   <div class="wrap">
     ${brand()}
@@ -199,7 +202,7 @@ function header(cur) {
     <button class="dlg-close" type="button" data-close><svg width="16" height="16" aria-hidden="true"><use href="#close"/></svg><span class="vh">Close menu</span></button>
   </div>
   <nav class="wrap menu-nav" aria-label="Menu">
-    <ul>${menuLinks.join('')}</ul>
+    <ul>${links.join('')}</ul>
     <a class="btn btn--lime" href="/contact">Discuss an assignment <svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a>
   </nav>
 </dialog>`;
@@ -220,7 +223,7 @@ function footer() {
       </nav>
       <nav aria-labelledby="ft-company">
         <h2 id="ft-company">Company</h2>
-        <ul><li><a href="/about">About</a></li><li><a href="/team">Team</a></li><li><a href="/partners">Clients and partners</a></li><li><a href="/projects">Projects</a></li><li><a href="/privacy">Privacy notice</a></li></ul>
+        <ul><li><a href="/about">About</a></li><li><a href="/team">Team</a></li><li><a href="/partners">Clients and partners</a></li><li><a href="/projects">Projects</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy notice</a></li></ul>
       </nav>
       <div>
         <h2>Contact</h2>
@@ -301,11 +304,14 @@ function logoImg(p, lazy = true) {
 
 const partnerLive = (p) => Boolean(p.confirmed && p.assignments && p.assignments.length);
 
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+
 function logoTile(p) {
   const inner = `<span class="logo-box">${logoImg(p)}<span class="logo-name" aria-hidden="true">${e(p.name)}</span></span>`;
   if (partnerLive(p)) {
+    const count = plural(p.assignments.length, 'assignment');
     return `<li><a class="logo-tile is-live" href="/partners#partner=${p.id}" data-partner="${p.id}" aria-haspopup="dialog" ` +
-      `aria-label="${e(p.name)}: see work together">${inner}<span class="hint" aria-hidden="true">See work together</span></a></li>`;
+      `aria-label="${e(p.name)}: ${count}, see the work together">${inner}<span class="logo-count" aria-hidden="true">${count}</span></a></li>`;
   }
   return `<li><span class="logo-tile" data-partner-id="${p.id}">${inner}</span></li>`;
 }
@@ -332,8 +338,11 @@ function caseTile(p, feature = false, level = 3) {
   dl = dl ? `<dl>${dl}</dl>` : '';
   const mp = p.map ? `<span class="case-map">${mapImg(p.map)}</span>` : '';
   const cls = feature ? 'case case--feature' : 'case';
+  // "Baseline, quarterly monitoring, mid-term and end-term evaluations" becomes three short facts.
+  const parts = feature && p.method ? p.method.split(/,\s*/).map(strip).filter(Boolean) : [];
+  const method = parts.length ? '<ul class="case-method">' + parts.map((m) => `<li>${e(cap(m))}</li>`).join('') + '</ul>' : '';
   return `<a class="${cls}" href="/projects/${p.slug}"><div class="case-top"><span class="kind">${e(p.type)}</span>` +
-    `<h${level}><span class="title-link">${e(p.title)}</span></h${level}></div>${dl}${mp}</a>`;
+    `<h${level}><span class="title-link">${e(p.title)}</span></h${level}>${method}</div>${dl}${mp}</a>`;
 }
 
 function mosaic(projects, level = 3) {
@@ -456,7 +465,7 @@ function register(rows, id = '') {
   }).join('') + '</ul>';
 }
 
-const sym = (name) => `<svg width="28" height="28" aria-hidden="true"><use href="#${name}"/></svg>`;
+const sym = (name, size = 24) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#${name}"/></svg>`;
 const eyebrow = (text) => (text ? `<p class="eyebrow">${text}</p>` : '');
 
 function split(band, sid, title, lead, right, extraLeft = '', kicker = '') {
@@ -469,18 +478,20 @@ function split(band, sid, title, lead, right, extraLeft = '', kicker = '') {
 </section>`;
 }
 
-function heroMapSvg() {
-  return strip(read(join(ROOT, 'assets/img/maps/east-africa.svg')))
-    .replaceAll('aria-labelledby="map-t"', 'aria-labelledby="hero-map-t"').replaceAll('id="map-t"', 'id="hero-map-t"');
-}
+// The East Africa map inline (not an <img>), so the About page can light its countries one by one.
+const regionMapSvg = (id) => strip(read(join(ROOT, 'assets/img/maps/east-africa.svg')))
+  .replace('<svg ', '<svg width="640" height="560" ').replaceAll('aria-labelledby="map-t"', `aria-labelledby="${id}"`).replaceAll('id="map-t"', `id="${id}"`);
+
+// Each word of the home headline in its own span, so main.js can bring the lines in one after another.
+const heroWords = (html) => html.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
 
 // ---------------------------------------------------------------- Home
 function home() {
   const b = Bands();
   const live = HOME_LOGOS.some((i) => partnerLive(P_BY_ID[i]));
   const lead = 'UN agencies, donors, Rwandan public bodies and research firms that REMO has worked for or with.' +
-    `<span data-live-note${live ? '' : ' hidden'}> Select an organisation marked with a green dot to see the work we did together.</span>`;
-  const cards = PRACTICES.map((p) => `<li><a class="svc-card" href="/services/${p.slug}"><span class="svc-badge">${sym(p.icon)}</span>` +
+    `<span data-live-note${live ? '' : ' hidden'}> Select an organisation to see the work we did together.</span>`;
+  const cards = PRACTICES.map((p) => `<li><a class="svc-card" href="/services/${p.slug}"><span class="svc-icon">${sym(p.icon)}</span>` +
     `<h3>${p.title}</h3><p>${p.home}</p><span class="svc-more">Read more ${arrow()}</span></a></li>`).join('');
   const practices = `<section class="section ${b()}" id="practices" aria-labelledby="practices-title">
   <div class="wrap">
@@ -490,7 +501,7 @@ function home() {
 </section>`;
   const clients = split(b(), 'clients', 'Clients and partners', lead,
     '<ul class="logo-grid logo-grid--home">' + HOME_LOGOS.map((i) => logoTile(P_BY_ID[i])).join('') + '</ul>',
-    `<a class="link" href="/partners">All ${PARTNERS.length} organisations</a>`, 'Who we work with');
+    `<a class="link" href="/partners">All ${PARTNERS.length} organisations</a>`);
   const feat = featuredProjects();
   const work = `<section class="section ${b('forest')}" id="work" aria-labelledby="work-title">
   <div class="wrap">
@@ -511,7 +522,7 @@ function home() {
   const people = `<section class="section ${b()}" id="people" aria-labelledby="people-title">
   <div class="wrap">
     <div class="sec-head">
-      <div>${eyebrow('Our team')}<h2 class="sec-title" id="people-title">The people who lead the work</h2><p class="sec-lead">${cap(LEAD_PHRASE)}. Select a person to see their profile.</p></div>
+      <div><h2 class="sec-title" id="people-title">The people who lead the work</h2><p class="sec-lead">${cap(LEAD_PHRASE)}. Select a person to see their profile.</p></div>
       <a class="link" href="/team">Meet all ${TEAM.length} people</a>
     </div>
     <ul class="people">${LEADERS.map((p) => personTile(p)).join('')}</ul>
@@ -519,22 +530,26 @@ function home() {
 </section>`;
   const hero = `<section class="hero on-dark" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <h1 id="hero-title"><span>Evaluation, research and advice for development programmes in East&nbsp;Africa</span></h1>
+    <h1 id="hero-title">${heroWords('Evaluation, research and advice for development programmes in East&nbsp;Africa')}</h1>
     <p class="hero-lead">REMO designs and runs baseline studies, evaluations, surveys and market research for governments, UN agencies, donors and NGOs. Based in Kigali, working across Rwanda, Uganda, Kenya and Burundi since 2007.</p>
     <div class="hero-actions">
       <a class="btn btn--lime" href="/contact">Discuss an assignment ${arrow()}</a>
-      <a class="btn btn--sky" href="/projects">See our work</a>
+      <a class="btn btn--ghost-light" href="/projects">See our work</a>
     </div>
   </div>
   <figure class="hero-photo">
     <picture><source media="(max-width: 1080px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><source type="image/webp" srcset="/assets/img/photos/office-04-1000.webp 1000w, /assets/img/photos/office-04.webp 2000w" sizes="150vw"><img src="/assets/img/photos/office-04.jpg" srcset="/assets/img/photos/office-04-1000.jpg 1000w, /assets/img/photos/office-04.jpg 2000w" sizes="150vw" width="2000" height="1125" alt="A speaker addressing participants seated at tables with laptops in a meeting room" fetchpriority="high" decoding="async"></picture>
   </figure>
-  <figure class="hero-map">
-    ${heroMapSvg()}
-    <figcaption>Rwanda, Burundi, Uganda and Kenya</figcaption>
-  </figure>
 </section>`;
-  const main = [hero, practices, clients, work, how, people,
+  // Four counts under the hero. The numbers come from the data, so they stay right as content changes.
+  const proofItems = [['Founded in Kigali', '2007', false], ['Assignments', PROJECTS.length, true],
+    ['Clients and partners', PARTNERS.length, true], ['Consultants', TEAM.length, true]];
+  const proof = `<section class="proof" aria-label="REMO in numbers">
+  <div class="wrap">
+    <dl class="proof-list">${proofItems.map(([label, n, count]) => `<div><dt>${label}</dt><dd${count ? ` data-count="${n}"` : ''}>${n}</dd></div>`).join('')}</dl>
+  </div>
+</section>`;
+  const main = [hero, proof, practices, clients, work, how, people,
     contactBand(b(), 'Have terms of reference? Send them to us and we will reply with questions or a proposal.')].join('\n\n');
   page({ file: 'index.html', path: '/', nav: 'home', main, preload: true,
     title: 'Evaluation and Research Consultancy, East Africa | REMO',
@@ -552,26 +567,26 @@ function about() {
         <div><dt>Mission</dt><dd>To design and carry out research, evaluation and advisory work that answers the questions our clients need answered, on time and in plain language.</dd></div>
       </dl>
       ${photo('office-03', 'REMO consultants working on laptops around a table', '100vw', 'photo photo--narrow')}`,
-  photo('office-03', 'REMO consultants working on laptops around a table', '34vw', 'photo photo--side'), 'About us');
+  photo('office-03', 'REMO consultants working on laptops around a table', '34vw', 'photo photo--side'));
   const labels = [['Uganda', 38.4, 37.6, ' map-label--in'], ['Kenya', 54.5, 46.9, ' map-label--in'],
     ['Rwanda<small>Head office, Kigali</small>', 25.3, 55.2, ' map-label--left map-label--up'], ['Burundi', 25.8, 60.4, ' map-label--left map-label--down'],
     ['Tanzania', 45.2, 70.2, ' map-label--ctx'], ['DR Congo', 16.2, 66.5, ' map-label--ctx'], ['South Sudan', 31.6, 25.1, ' map-label--ctx'],
     ['Ethiopia', 59.7, 22.2, ' map-label--ctx'], ['Somalia', 77.4, 34.8, ' map-label--ctx']];
+  // Assignments per country, counted from projects.json. A country with none listed keeps the plain label.
+  const inCountry = (c) => PROJECTS.filter((q) => q.country === c).length;
+  const countLine = (c) => (inCountry(c) ? plural(inCountry(c), 'assignment') : 'Assignments');
+  const whereRows = [['Rwanda', 'Head office in Kigali, ' + countLine('Rwanda').toLowerCase()], ['Uganda', countLine('Uganda')],
+    ['Kenya', countLine('Kenya')], ['Burundi', countLine('Burundi')]].map(([c, d]) => `<div><dt>${c}</dt><dd>${d}</dd></div>`).join('');
   const lab = labels.map(([n, x, y, c]) => `<span class="map-label${c}" style="left:${x}%;top:${y}%" aria-hidden="true">${n}</span>`).join('');
   const where = `<section class="section ${b('forest')}" id="where" aria-labelledby="where-title">
   <div class="wrap split">
     <div class="split-head">
-      ${eyebrow('Our presence')}<h2 class="sec-title" id="where-title">Where we work</h2>
+      <h2 class="sec-title" id="where-title">Where we work</h2>
       <p class="sec-lead">The head office is in Kimihurura, Kigali. REMO has carried out assignments in Rwanda, Uganda, Kenya and Burundi.</p>
-      <dl class="fact-col fact-col--dark">
-        <div><dt>Rwanda</dt><dd>Head office in Kigali, and assignments</dd></div>
-        <div><dt>Uganda</dt><dd>Assignments</dd></div>
-        <div><dt>Kenya</dt><dd>Assignments</dd></div>
-        <div><dt>Burundi</dt><dd>Assignments</dd></div>
-      </dl>
+      <dl class="fact-col fact-col--dark">${whereRows}</dl>
     </div>
     <figure class="where-map">
-      <img src="/assets/img/maps/east-africa.svg" width="640" height="560" alt="Map of East Africa with Rwanda, Uganda, Kenya and Burundi highlighted" loading="lazy" decoding="async">
+      ${regionMapSvg('where-map-t')}
       ${lab}
     </figure>
   </div>
@@ -581,7 +596,7 @@ function about() {
   const team = `<section class="section ${b()}" id="team" aria-labelledby="team-title">
   <div class="wrap">
     <div class="sec-head">
-      <div>${eyebrow('Our people')}<h2 class="sec-title" id="team-title">Leadership</h2><p class="sec-lead">REMO is led by ${LEAD_PHRASE}${support}.</p></div>
+      <div><h2 class="sec-title" id="team-title">Leadership</h2><p class="sec-lead">REMO is led by ${LEAD_PHRASE}${support}.</p></div>
       <a class="link" href="/team">Meet the full team</a>
     </div>
     <ul class="people">${LEADERS.map((p) => personTile(p)).join('')}</ul>
@@ -604,13 +619,12 @@ function team() {
     if (!groups.has(p.group)) groups.set(p.group, []);
     groups.get(p.group).push(p);
   }
-  const secs = [...groups].map(([g, ps], i) => {
+  const secs = [...groups].map(([g, ps]) => {
     const sid = g === 'Leadership' ? 'leadership' : 'associates';
-    const kick = i === 0 ? 'Our people' : 'Our consultants';
     const small = g === 'Leadership' ? '' : ' people--small';
     return `<section class="section ${b()}" id="${sid}" aria-labelledby="${sid}-title">
   <div class="wrap">
-    <div class="sec-head"><div>${eyebrow(kick)}<h2 class="sec-title" id="${sid}-title">${g}</h2></div></div>
+    <div class="sec-head"><div><h2 class="sec-title" id="${sid}-title">${g}</h2></div></div>
     <ul class="people${small}">${ps.map((p) => personTile(p)).join('')}</ul>
   </div>
 </section>`;
@@ -664,11 +678,11 @@ function services() {
   let b = Bands();
   const hero = pageHero([HOME, ['Services', '/services']], 'Services',
     'Four practices: monitoring and evaluation, market research, programme design and management, and consultancy and advisory.');
-  const cards = PRACTICES.map((p) => `<li><a class="svc-card" href="/services/${p.slug}"><span class="svc-badge">${sym(p.icon)}</span>` +
+  const cards = PRACTICES.map((p) => `<li><a class="svc-card" href="/services/${p.slug}"><span class="svc-icon">${sym(p.icon)}</span>` +
     `<h3>${p.title}</h3><p>${p.index}</p><p class="svc-typical">${p.typical}</p><span class="svc-more">Read more ${arrow()}</span></a></li>`).join('');
   const reg = `<section class="section ${b()}" id="practices" aria-labelledby="practices-title">
   <div class="wrap">
-    <div class="sec-head"><div>${eyebrow('Our services')}<h2 class="sec-title" id="practices-title">Our practices</h2><p class="sec-lead">Each practice page sets out the questions clients bring, the methods we use and assignments you can read.</p></div></div>
+    <div class="sec-head"><div><h2 class="sec-title" id="practices-title">Our practices</h2><p class="sec-lead">Each practice page sets out the questions clients bring, the methods we use and assignments you can read.</p></div></div>
     <ul class="svc-cards">${cards}</ul>
     ${photo('office-02', 'A presenter at a screen speaking to participants working on laptops in a meeting room', '(max-width: 1280px) 100vw, 1240px', 'photo photo--wide')}
   </div>
@@ -684,11 +698,11 @@ function services() {
     const crumbs = [HOME, ['Services', '/services'], [pr.title, `/services/${pr.slug}`]];
     const parts = [pageHero(crumbs, pr.title, d.intro)];
     parts.push(split(b(), 'questions', 'Questions clients bring', null,
-      '<ul class="q-list">' + d.questions.map((q) => `<li>${q}</li>`).join('') + '</ul>', '', pr.title));
+      '<ul class="q-list">' + d.questions.map((q) => `<li>${q}</li>`).join('') + '</ul>'));
     const tools = d.tools ? `<p class="tools-line">${d.tools}</p>` : '';
     parts.push(split(b(), 'methods', d.methodsTitle, null,
-      '<ul class="plain-list">' + d.methods.map((m) => `<li>${m}</li>`).join('') + '</ul>' + tools, '', 'Our approach'));
-    if (d.feature) parts.push(split(b(), 'baselines', d.feature[0], null, `<p class="statement statement--sm">${d.feature[1]}</p>`, '', 'In focus'));
+      '<ul class="plain-list">' + d.methods.map((m) => `<li>${m}</li>`).join('') + '</ul>' + tools));
+    if (d.feature) parts.push(split(b(), 'baselines', d.feature[0], null, `<p class="statement statement--sm">${d.feature[1]}</p>`));
     const all = PROJECTS.filter((q) => q.practice === pr.slug);
     const cases = all.slice(0, 2);
     const more = all.length > cases.length
@@ -699,7 +713,7 @@ function services() {
       const n = cases.length;
       parts.push(`<section class="section ${b('forest')}" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="sec-head"><div>${eyebrow('Our work')}<h2 class="sec-title" id="work-title">${n === 1 ? 'Assignment' : 'Assignments'}</h2></div>${more}</div>
+    <div class="sec-head"><div><h2 class="sec-title" id="work-title">${n === 1 ? 'Assignment' : 'Assignments'}</h2></div>${more}</div>
     <div class="case-row${n === 1 ? ' case-row--one' : ''}">${tiles}</div>
   </div>
 </section>`);
@@ -732,6 +746,10 @@ function caseMeta(p) {
 }
 
 const practiceTitle = (p) => PR_BY_SLUG[p.practice].title;
+// "TradeMark Africa · Rwanda · 2025 to 2028": the fields a project has, with no separator left over.
+// Country and year never break inside, and a separator stays with the item before it.
+const rowMeta = (p) => [p.client, p.country, p.year].map((x) => strip(x || '')).filter(Boolean)
+  .map((x, i) => (i ? e(x).replaceAll(' ', '&nbsp;') : e(x))).join('&nbsp;<span class="sep" aria-hidden="true">·</span> ');
 
 function projects() {
   let b = Bands();
@@ -740,7 +758,7 @@ function projects() {
   const feat = featuredProjects();
   const featured = `<section class="section ${b()}" id="featured" aria-labelledby="featured-title">
   <div class="wrap">
-    ${eyebrow('Featured assignments')}<h2 class="vh" id="featured-title">Featured assignments</h2>
+    <div class="sec-head"><div><h2 class="sec-title" id="featured-title">Featured assignments</h2></div></div>
     ${mosaic(feat)}
   </div>
 </section>`;
@@ -761,13 +779,20 @@ function projects() {
   const FIRST = 8;
   const rows = PROJECTS.map((p, i) => {
     const attrs = ` data-service="${slugify(practiceTitle(p))}" data-country="${slugify(p.country || '')}"${i >= FIRST ? ' data-more' : ''}`;
-    const meta = [p.country, practiceTitle(p)].filter(Boolean).join(', ');
-    return [`/projects/${p.slug}`, `<span class="kind">${e(p.type)}</span><h3>${e(p.title)}</h3>`, e(meta), null, attrs];
+    return [`/projects/${p.slug}`, `<span class="kind">${e(p.type)}</span><h3>${e(p.title)}</h3>`, rowMeta(p), null, attrs];
   });
   const reg = `<section class="section ${b()}" id="all" aria-labelledby="all-title">
   <div class="wrap">
-    <div class="sec-head"><div>${eyebrow('Our work')}<h2 class="sec-title" id="all-title">All assignments</h2></div></div>
-    <div class="filters" data-filters="#assignments" hidden>${groups.join('')}<p class="filter-status" role="status" aria-live="polite"></p></div>
+    <div class="sec-head"><div><h2 class="sec-title" id="all-title">All assignments</h2></div></div>
+    <div class="filters filters--sheet" data-filters="#assignments" hidden>
+      <button class="btn btn--line filter-toggle" type="button" aria-haspopup="dialog" aria-controls="filter-sheet">Filter <span class="filter-count" hidden></span></button>
+      <dialog class="filter-sheet" id="filter-sheet" aria-labelledby="filter-sheet-title" open>
+        <div class="sheet-head"><h3 class="sheet-title" id="filter-sheet-title">Filter assignments</h3><button class="dlg-close" type="button" data-close><svg width="16" height="16" aria-hidden="true"><use href="#close"/></svg><span class="vh">Close filters</span></button></div>
+        <div class="sheet-body">${groups.join('')}</div>
+        <div class="sheet-foot"><button class="btn btn--lime sheet-apply" type="button" data-apply>Apply</button></div>
+      </dialog>
+      <p class="filter-status" role="status" aria-live="polite"></p>
+    </div>
     <div id="assignments">${register(rows, 'assignment-list')}</div>
     ${PROJECTS.length > FIRST ? `<p class="more-wrap" data-more-for="#assignment-list" hidden><button type="button" class="btn btn--line more-btn" aria-controls="assignment-list" aria-expanded="false" data-label-more="Show all ${PROJECTS.length} assignments" data-label-less="Show fewer assignments">Show all ${PROJECTS.length} assignments</button></p>` : ''}
   </div>
@@ -796,7 +821,7 @@ function projects() {
     let others = PROJECTS.filter((q) => q !== p);
     others = [...others.filter((q) => q.practice === p.practice), ...others.filter((q) => q.practice !== p.practice)].slice(0, 4);
     const rel = register(others.map((q) => [`/projects/${q.slug}`, `<span class="kind">${e(q.type)}</span><h3>${e(q.title)}</h3>`,
-      [q.country, practiceTitle(q)].filter(Boolean).join(', '), null, '']));
+      rowMeta(q), null, '']));
     const body = `<section class="section ${b()}" aria-label="Assignment details">
   <div class="wrap split">
     <aside class="split-head case-aside" aria-label="Facts">
@@ -837,10 +862,10 @@ function partners() {
       <ul class="logo-grid">${ps.map(logoTile).join('')}</ul>
     </section>`;
   });
-  const lead = 'Select an organisation marked with a green dot to see the work we did together.';
+  const lead = 'Select an organisation to see the work we did together.';
   const sec = `<section class="section ${b()}" id="organisations" aria-labelledby="org-title">
   <div class="wrap">
-    ${eyebrow('Who we work with')}<h2 class="vh" id="org-title">Organisations</h2>
+    <h2 class="vh" id="org-title">Organisations</h2>
     <p class="sec-lead sec-lead--gap" data-live-note${live ? '' : ' hidden'}>${lead}</p>
     <div class="filters filters--tabs" data-filters="#partner-cats" hidden><div class="filter-group" role="group" aria-label="Filter by category" data-filter="category">${tabs}</div><p class="filter-status" role="status" aria-live="polite"></p></div>
     <div id="partner-cats" class="partner-cats">
@@ -860,35 +885,52 @@ function partners() {
 const siteDetails = (src) => src.replaceAll('mailto:info@researchmogulsea.com', 'mailto:' + EMAIL).replaceAll('info@researchmogulsea.com', EMAIL)
   .replaceAll('tel:+250781199611', PHONE_HREF).replaceAll('+250&nbsp;781&nbsp;199&nbsp;611', PHONE);
 
+// Where the Kigali marker sits on map-rwanda-kigali.svg, as percentages of the map, for the pulse ring.
+const KIGALI = (() => {
+  const svg = read(join(ROOT, 'assets/img/maps/map-rwanda-kigali.svg'));
+  const [w, h] = MAP_SIZE['rwanda-kigali'];
+  const m = svg.match(/<circle cx="([\d.]+)" cy="([\d.]+)"/);
+  return m ? [fixed2(m[1] / w * 100), fixed2(m[2] / h * 100)] : [50, 50];
+})();
+
 function contact() {
   const old = siteDetails(read(join(HERE, 'src/contact-src.html')));
   let form = old.match(/<form class="form"[\s\S]*?<\/form>\s*<div class="form-result form-result--ok"[\s\S]*?<\/div>\s*<div class="form-result form-result--fail"[\s\S]*?<\/div>/)[0];
   form = form.replaceAll('class="btn btn--primary"', 'class="btn btn--lime"').replaceAll('class="btn btn--outline"', 'class="btn btn--line"');
   form = form.replaceAll('<span class="btn-icon"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>', arrow());
   form = form.replace(/<h4>([^\n]*?)<\/h4>/g, (m, x) => `<h3>${x}</h3>`);
+  // The form posts with fetch to FORM_ENDPOINT, set at the top of assets/js/main.js. It no longer
+  // opens the visitor's email app, which dropped the attachment and did nothing for webmail users.
+  form = form.replace(/ action="mailto:[^"]*" method="post" enctype="text\/plain" data-endpoint=""/, ' method="post" enctype="multipart/form-data"');
+  form = form.replace('<span class="field-error" id="f-tor-error"></span>',
+    '<span class="file-chosen" id="f-tor-chosen" aria-live="polite" hidden></span><span class="field-error" id="f-tor-error"></span>');
+  form = form.replace(/<h3>Thank you\. Your request has reached our team\.<\/h3>\s*<p>We will reply to the email address you gave\.<\/p>/,
+    '<svg class="ok-mark" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" pathLength="1"/><path d="M13.5 22.5l6 6 11-12" pathLength="1"/></svg>' +
+    '<h3>Thanks, we have your request.</h3>\n          <p>We usually reply within two working days.</p>');
+  if (!form.includes('ok-mark') || form.includes('mailto:' + EMAIL + '" method') || !form.includes('f-tor-chosen')) throw new Error('contact form source changed');
   const b = Bands();
   const hero = pageHero([HOME, ['Contact', '/contact']], 'Contact', 'Send us the terms of reference or a short description of the assignment, and we will reply by email.');
   const body = `<section class="section ${b()}" id="consultation" aria-label="Enquiry form and office details">
   <div class="wrap contact-grid">
     <div class="form-card" data-consult>
-      ${eyebrow('Get in touch')}<h2 class="h3" id="form-title">Tell us about the assignment</h2>
+      <h2 class="h3" id="form-title">Tell us about the assignment</h2>
       <p class="form-intro">Include the objectives, the location, the timeline and, if you have them, the terms of reference. Fields are required unless marked optional.</p>
-      <noscript><p class="no-js-note">With JavaScript off, sending opens your email app with your answers. Attach the terms of reference there, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></noscript>
+      <noscript><p class="no-js-note">This form needs JavaScript to send. Email your request and the terms of reference to <a href="mailto:${EMAIL}">${EMAIL}</a> instead.</p></noscript>
       ${form}
     </div>
     <aside class="office" id="office" aria-labelledby="office-title">
-      ${eyebrow('Visit us')}<h2 class="h3" id="office-title">Office</h2>
+      <h2 class="h3" id="office-title">Office</h2>
       <dl class="fact-col">
         <div><dt>Email</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
         <div><dt>Phone</dt><dd><a href="${PHONE_HREF}">${PHONE}</a></dd></div>
         <div><dt>Address</dt><dd>${ADDRESS_LINES.join('<br>')}</dd></div>
       </dl>
       <a class="link" href="${MAPS_LINK}" target="_blank" rel="noopener">Get directions <span class="vh">(opens Google Maps in a new tab)</span></a>
-      <figure class="map-card">${mapImg('rwanda-kigali', 'Map of Rwanda with Kigali marked')}<figcaption>Head office, Kigali</figcaption></figure>
+      <figure class="map-card"><span class="map-frame">${mapImg('rwanda-kigali', 'Map of Rwanda with Kigali marked')}<span class="map-pulse" style="left:${KIGALI[0]}%;top:${KIGALI[1]}%" aria-hidden="true"></span></span><figcaption>Head office, Kigali</figcaption></figure>
     </aside>
   </div>
 </section>`;
-  page({ file: 'contact.html', path: '/contact', nav: null, main: hero + '\n\n' + body,
+  page({ file: 'contact.html', path: '/contact', nav: 'contact', main: hero + '\n\n' + body,
     title: 'Contact REMO | Discuss a Research Assignment',
     desc: 'Send REMO your terms of reference or a short brief for an evaluation, survey or market study. Office in Kimihurura, Kigali. Email and phone details here.',
     ld: [breadcrumbLd([HOME, ['Contact', '/contact']])] });

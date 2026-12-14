@@ -83,7 +83,7 @@ A new version makes every browser fetch the new file at once. As a second safegu
    ```
 
    It downloads each image listed in `tools/image-sources.json` and writes resized JPEG, PNG and WebP files into `assets/img/`. It also writes `favicon.ico`. It also fits the logo sizes in `assets/data/partners.json`. Then run `npm run build`, so the pages pick up the new files (the WebP logos, for example), and commit everything. Until it has run, pages show the organisation's name in place of each logo and a plain forest panel in place of each photo.
-2. **Form.** Put the form service's URL in `data-endpoint` on the form in `build/src/contact-src.html` (see below), then run `npm run build`.
+2. **Form.** Put the form service's URL in `FORM_ENDPOINT` at the top of `assets/js/main.js` (see below), then run `npm run build`.
 3. **Indexing.** Remove the `noindex` robots line from `head()` in `build/build.mjs` and run `npm run build`. Also remove the `X-Robots-Tag` header from `vercel.json`. Both stop search engines indexing the preview.
 4. **Domain.** Point remo.rw at Vercel only once the WordPress site is no longer needed. Canonical URLs, Open Graph URLs, structured data and the sitemap already use `https://remo.rw`.
 
@@ -206,11 +206,12 @@ The header, menu and footer use the restored PNG mark from remo.rw, served at it
 
 ## Consultation form
 
-The form in `contact.html` posts to the URL in its `data-endpoint` attribute, as `multipart/form-data` (so the terms of reference file is included). Any service that accepts a multipart POST and returns a 2xx status works, for example Formspree or Basin.
+The form in `contact.html` posts to the URL in `FORM_ENDPOINT`, a constant at the top of `assets/js/main.js`, as `multipart/form-data` (so the terms of reference file is included). Any service that accepts a multipart POST and returns a 2xx status works, for example Formspree or Basin. Formspree accepts file uploads only on a paid plan.
 
-- The thank-you message ("Thank you. Your request has reached our team.") appears only after the endpoint returns a 2xx status.
+- While the request is sending, the button shows a spinner and cannot be pressed again.
+- The thank-you panel ("Thanks, we have your request. We usually reply within two working days.") appears only after the endpoint returns a 2xx status.
 - If the endpoint is empty, the request fails or the network is down, the visitor sees REMO's email address and phone number, and can copy their answers.
-- Without JavaScript, the form falls back to its `mailto:` action.
+- Without JavaScript, the form is hidden and a note gives REMO's email address instead.
 - `?service=market-research` (or any option value) in the link preselects the service.
 
 ## Maps
@@ -246,7 +247,7 @@ The maps in use were made with:
 | `east-africa.svg` | `node tools/make-maps.mjs region` |
 | `map-rwanda.svg` | `node tools/make-maps.mjs country 646 rwanda 27.5 -3.6 32.5 0.4` |
 | `map-rwanda-kigali.svg` | `node tools/make-maps.mjs country 646 rwanda-kigali 27.5 -3.6 32.5 0.4 --pin 30.06,-1.95` |
-| `map-somalia.svg` | `node tools/make-maps.mjs country 706 somalia 40.5 -2.2 51.8 12.2 --size 300x340` |
+| `map-somalia.svg` | `node tools/make-maps.mjs country 706 somalia 33.5 -9.5 59 19.5 --size 300x340 --res 50m` |
 
 ## Checks
 

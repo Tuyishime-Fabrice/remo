@@ -21,9 +21,9 @@
 <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=828a2da1e6">
-<link rel="stylesheet" href="/assets/css/styles.css?v=f8b01a998d">
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("hero-go")},700)</script>
+<link rel="stylesheet" href="/assets/css/tokens.css?v=208e9aa87a">
+<link rel="stylesheet" href="/assets/css/styles.css?v=860dfe2837">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -52,7 +52,7 @@
   <div class="wrap">
     <a class="brand" href="/"><picture><source type="image/webp" srcset="/assets/img/brand/remo-mark-96.webp"><img src="/assets/img/brand/remo-mark-96.png" width="40" height="40" alt=""></picture><span class="brand-text"><b>REMO</b><small>Research Moguls</small></span></a>
     <nav class="nav" aria-label="Main">
-      <ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/team">Team</a></li><li><a href="/partners">Clients and partners</a></li></ul>
+      <ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/team">Team</a></li><li><a href="/partners">Clients and partners</a></li><li><a href="/contact" aria-current="page">Contact</a></li></ul>
     </nav>
     <a class="btn btn--lime header-cta" href="/contact">Discuss an assignment</a>
     <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="site-menu"><svg width="18" height="18" aria-hidden="true"><use href="#menu"/></svg><span class="vh">Open menu</span></button>
@@ -64,7 +64,7 @@
     <button class="dlg-close" type="button" data-close><svg width="16" height="16" aria-hidden="true"><use href="#close"/></svg><span class="vh">Close menu</span></button>
   </div>
   <nav class="wrap menu-nav" aria-label="Menu">
-    <ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/team">Team</a></li><li><a href="/partners">Clients and partners</a></li><li><a href="/contact">Contact</a></li></ul>
+    <ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/team">Team</a></li><li><a href="/partners">Clients and partners</a></li><li><a href="/contact" aria-current="page">Contact</a></li></ul>
     <a class="btn btn--lime" href="/contact">Discuss an assignment <svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a>
   </nav>
 </dialog>
@@ -81,10 +81,10 @@
 <section class="section section--white" id="consultation" aria-label="Enquiry form and office details">
   <div class="wrap contact-grid">
     <div class="form-card" data-consult>
-      <p class="eyebrow">Get in touch</p><h2 class="h3" id="form-title">Tell us about the assignment</h2>
+      <h2 class="h3" id="form-title">Tell us about the assignment</h2>
       <p class="form-intro">Include the objectives, the location, the timeline and, if you have them, the terms of reference. Fields are required unless marked optional.</p>
-      <noscript><p class="no-js-note">With JavaScript off, sending opens your email app with your answers. Attach the terms of reference there, or email <a href="mailto:info@researchmogulsea.com">info@researchmogulsea.com</a>.</p></noscript>
-      <form class="form" action="mailto:info@researchmogulsea.com" method="post" enctype="text/plain" data-endpoint="" aria-labelledby="form-title">
+      <noscript><p class="no-js-note">This form needs JavaScript to send. Email your request and the terms of reference to <a href="mailto:info@researchmogulsea.com">info@researchmogulsea.com</a> instead.</p></noscript>
+      <form class="form" method="post" enctype="multipart/form-data" aria-labelledby="form-title">
           <div class="field">
             <label for="f-name">Full name</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error">
@@ -127,7 +127,7 @@
             <label for="f-tor">Terms of reference <span class="opt">(optional)</span></label>
             <input id="f-tor" name="tor" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="f-tor-hint f-tor-error">
             <span class="field-hint" id="f-tor-hint">PDF or Word (.docx), up to 5&nbsp;MB.</span>
-            <span class="field-error" id="f-tor-error"></span>
+            <span class="file-chosen" id="f-tor-chosen" aria-live="polite" hidden></span><span class="field-error" id="f-tor-error"></span>
           </div>
           <p class="form-status" role="status"></p>
           <div class="form-foot">
@@ -136,8 +136,8 @@
           </div>
         </form>
         <div class="form-result form-result--ok" tabindex="-1" hidden>
-          <h3>Thank you. Your request has reached our team.</h3>
-          <p>We will reply to the email address you gave.</p>
+          <svg class="ok-mark" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" pathLength="1"/><path d="M13.5 22.5l6 6 11-12" pathLength="1"/></svg><h3>Thanks, we have your request.</h3>
+          <p>We usually reply within two working days.</p>
           <button class="btn btn--line" type="button" data-reset>Send another request</button>
         </div>
         <div class="form-result form-result--fail" tabindex="-1" hidden>
@@ -148,14 +148,14 @@
         </div>
     </div>
     <aside class="office" id="office" aria-labelledby="office-title">
-      <p class="eyebrow">Visit us</p><h2 class="h3" id="office-title">Office</h2>
+      <h2 class="h3" id="office-title">Office</h2>
       <dl class="fact-col">
         <div><dt>Email</dt><dd><a href="mailto:info@researchmogulsea.com">info@researchmogulsea.com</a></dd></div>
         <div><dt>Phone</dt><dd><a href="tel:+250781199611">+250&nbsp;781&nbsp;199&nbsp;611</a></dd></div>
         <div><dt>Address</dt><dd>KG 5, Kimihurura<br>Kigali, Rwanda</dd></div>
       </dl>
-      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=KG+5+Ave+Kimihurura+Kigali+Rwanda" target="_blank" rel="noopener">Get directions <span class="vh">(opens Google Maps in a new tab)</span></a>
-      <figure class="map-card"><img class="map" src="/assets/img/maps/map-rwanda-kigali.svg" width="300" height="240" alt="Map of Rwanda with Kigali marked" loading="lazy" decoding="async"><figcaption>Head office, Kigali</figcaption></figure>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=KG+5%2C+Kimihurura%2C+Kigali" target="_blank" rel="noopener">Get directions <span class="vh">(opens Google Maps in a new tab)</span></a>
+      <figure class="map-card"><span class="map-frame"><img class="map" src="/assets/img/maps/map-rwanda-kigali.svg" width="300" height="240" alt="Map of Rwanda with Kigali marked" loading="lazy" decoding="async"><span class="map-pulse" style="left:51.20%;top:58.71%" aria-hidden="true"></span></span><figcaption>Head office, Kigali</figcaption></figure>
     </aside>
   </div>
 </section>
@@ -174,7 +174,7 @@
       </nav>
       <nav aria-labelledby="ft-company">
         <h2 id="ft-company">Company</h2>
-        <ul><li><a href="/about">About</a></li><li><a href="/team">Team</a></li><li><a href="/partners">Clients and partners</a></li><li><a href="/projects">Projects</a></li><li><a href="/privacy">Privacy notice</a></li></ul>
+        <ul><li><a href="/about">About</a></li><li><a href="/team">Team</a></li><li><a href="/partners">Clients and partners</a></li><li><a href="/projects">Projects</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy notice</a></li></ul>
       </nav>
       <div>
         <h2>Contact</h2>
@@ -191,6 +191,6 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=f777f848f5" defer></script>
+<script src="/assets/js/main.js?v=5b340ee98a" defer></script>
 </body>
 </html>

@@ -11,6 +11,7 @@
 // Options for country maps:
 //   --size 300x340     canvas in px (default 300x240)
 //   --pin 30.06,-1.95  add a marker at longitude,latitude (for example an office)
+//   --res 50m          coarser borders for a wide view (default 10m)
 //
 // Files are written to assets/img/maps/: east-africa.svg and map-<name>.svg.
 // The region command also prints where to place the text labels on the About page.
@@ -77,6 +78,8 @@ const opt = (name, fallback) => {
 };
 const size = opt('size', '300x240').split('x').map(Number);
 const pinArg = opt('pin', null);
+// --res 50m draws coarser borders: enough for a wide view such as Somalia, and a smaller file.
+const res = opt('res', '10m');
 const [mode, ...args] = argv;
 
 if (mode === 'region') {
@@ -97,7 +100,7 @@ if (mode === 'region') {
   const [width, height] = size;
   const proj = projection([+w, +s, +e, +n], width, height);
   const pin = pinArg ? Object.assign(pinArg.split(',').map(Number), { r: 4.5 }) : null;
-  const svg = draw({ proj, width, height, all: countries('10m'), lit: new Map([[+code, '']]), maxRank: 9, pin });
+  const svg = draw({ proj, width, height, all: countries(res), lit: new Map([[+code, '']]), maxRank: res === '10m' ? 9 : 5, pin });
   writeFileSync(new URL(`map-${name}.svg`, OUT), svg);
 } else {
   console.log('Usage: node tools/make-maps.mjs region\n       node tools/make-maps.mjs country <iso-numeric> <name> <west> <south> <east> <north> [--size WxH] [--pin lon,lat]');

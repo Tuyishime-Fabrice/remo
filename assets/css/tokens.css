@@ -53,10 +53,21 @@
   /* Motion */
   --ease:cubic-bezier(.2,.7,.2,1);
   --ease-in:cubic-bezier(.4,0,1,1);
+  --ease-out:cubic-bezier(.2,.7,.2,1);   /* entrances, reveals, settles */
   --t-fast:160ms;
   --t-ui:260ms;
   --t-morph:460ms;
   --t-slow:640ms;
+  --dur-fast:160ms;                      /* presses, nudges, colour */
+  --dur-base:280ms;                      /* header, dialogs, menu, filters */
+  --dur-slow:560ms;                      /* scroll reveal, line drawing */
+  --stagger:60ms;                        /* between items of one grid */
+  --rise:16px;                           /* how far revealed content travels */
+
+  /* Depth */
+  --shadow-1:0 10px 24px -18px rgba(9,77,28,.35);          /* cards at rest */
+  --shadow-2:0 18px 36px -20px rgba(9,77,28,.5);           /* cards on hover */
+  --shadow-header:0 8px 24px -14px rgba(15,26,20,.22);     /* header once scrolled */
 }
 
 @view-transition{navigation:auto}

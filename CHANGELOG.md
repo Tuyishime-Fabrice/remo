@@ -1,5 +1,26 @@
 # Changelog
 
+## Design refinement and motion
+
+- The contact form now sends with a real POST to the address in `FORM_ENDPOINT` (top of `assets/js/main.js`), including the terms of reference file. The button shows a spinner while it sends, a thank-you panel with a drawn tick replaces the form on success, and an inline message appears if sending fails. Fields that need attention shake once.
+- The file and date fields match the other fields, and the chosen file name and size show under the file field.
+- "Get directions" opens a Google Maps search for KG 5, Kimihurura, Kigali in a new tab.
+- Contact is now in the desktop menu and the footer Company column, so all three menus match.
+- The blue hero button is now a white outline button. Blue is no longer used for buttons.
+- The email address is set in one place (`site.json`, read by `build/build.mjs`), with a note on switching it to info@remo.rw.
+- The hero no longer has the map card, and the photo has less green over it. A strip under the hero shows the year REMO was founded and the number of assignments, clients and partners, and consultants, taken from the site data.
+- Section labels above headings now appear only on three home page sections.
+- Service icons sit above each title in forest green instead of in a badge on the card edge.
+- The VIBE card lists its methods and has its map in the bottom right corner.
+- The Somalia map now shows the whole country.
+- Team photos share one crop and background.
+- Partner logos are grey until hovered or focused, are sized to look equally heavy, and show the number of assignments under each linked logo. Logos without linked work do not react to the pointer.
+- The lines above Years and Assignments in the partner popup are gone.
+- Project rows show client, country and year in one format.
+- On phones the project filters open from a Filter button as a sheet from the bottom of the screen, with an Apply button and a count of active filters.
+- About lists the number of assignments in each country.
+- Motion: the header shrinks a little and gains a shadow once the page scrolls; a line under the menu slides between links; the hero heading rises in line by line and the photo settles; sections and cards fade in as they come into view; the numbers in the strip count up; the line between the assignment steps draws and the step circles fill; the About map lights each country in turn; the Kigali dot on Contact pulses while on screen; project rows move into place when filters change; the partner popup and the phone menu fade and slide in. All of it is off, or a plain fade, when the device asks for reduced motion.
+
 ## Home page order, plain hero on phones and tablets
 
 - The home page now runs: hero, What we do, Clients and partners, then the rest as before, on every screen size.
