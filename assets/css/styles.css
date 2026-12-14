@@ -453,12 +453,10 @@ dialog{padding:0;border:0;color:var(--ink);background:#fff;max-width:none;max-he
   .js .menu-btn{display:grid}
   html:not(.js) .site-header .wrap{flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
   html:not(.js) .nav{margin-left:0;width:100%}
-  .hero{grid-template-columns:1fr;min-height:0;padding-bottom:44vw;background:var(--forest-900)}
+  .hero{grid-template-columns:1fr;min-height:0;background:var(--forest-900)}
   .hero-copy{padding:56px var(--gutter) 40px}
   .hero-map{position:relative;left:auto;bottom:auto;width:auto;max-width:360px;margin:0 var(--gutter) 40px}
-  .hero-photo{top:auto;height:66vw}
-  .hero-photo img{left:-14%;right:auto;width:140%;max-width:none;object-position:50% 22%}
-  .hero-photo::after{background:linear-gradient(180deg,rgba(9,77,28,1) 0%,rgba(9,77,28,.7) 22%,rgba(9,77,28,.15) 48%,rgba(9,77,28,0) 62%)}
+  .hero-photo{display:none}
   .split,.contact-grid,.contact-band .wrap{grid-template-columns:1fr}
   .case-aside,.profile-aside,.office{position:static}
   .case-aside .fact-col{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;border-bottom:1px solid var(--line)}

@@ -141,7 +141,7 @@ function head(p) {
   if (p.preload) {
     pre = '<link rel="preload" as="image" href="/assets/img/photos/office-04.webp" ' +
       'imagesrcset="/assets/img/photos/office-04-1000.webp 1000w, /assets/img/photos/office-04.webp 2000w" ' +
-      'imagesizes="(max-width: 1080px) 100vw, 150vw" type="image/webp" fetchpriority="high">\n';
+      'imagesizes="150vw" type="image/webp" media="(min-width: 1081px)" fetchpriority="high">\n';
   }
   const blocks = (p.ld || []).map(jsonld).join('\n');
   const robots = '<meta name="robots" content="noindex">\n';
@@ -480,9 +480,6 @@ function home() {
   const live = HOME_LOGOS.some((i) => partnerLive(P_BY_ID[i]));
   const lead = 'UN agencies, donors, Rwandan public bodies and research firms that REMO has worked for or with.' +
     `<span data-live-note${live ? '' : ' hidden'}> Select an organisation marked with a green dot to see the work we did together.</span>`;
-  const clients = split(b(), 'clients', 'Clients and partners', lead,
-    '<ul class="logo-grid logo-grid--home">' + HOME_LOGOS.map((i) => logoTile(P_BY_ID[i])).join('') + '</ul>',
-    `<a class="link" href="/partners">All ${PARTNERS.length} organisations</a>`, 'Who we work with');
   const cards = PRACTICES.map((p) => `<li><a class="svc-card" href="/services/${p.slug}"><span class="svc-badge">${sym(p.icon)}</span>` +
     `<h3>${p.title}</h3><p>${p.home}</p><span class="svc-more">Read more ${arrow()}</span></a></li>`).join('');
   const practices = `<section class="section ${b()}" id="practices" aria-labelledby="practices-title">
@@ -491,6 +488,9 @@ function home() {
     <ul class="svc-cards">${cards}</ul>
   </div>
 </section>`;
+  const clients = split(b(), 'clients', 'Clients and partners', lead,
+    '<ul class="logo-grid logo-grid--home">' + HOME_LOGOS.map((i) => logoTile(P_BY_ID[i])).join('') + '</ul>',
+    `<a class="link" href="/partners">All ${PARTNERS.length} organisations</a>`, 'Who we work with');
   const feat = featuredProjects();
   const work = `<section class="section ${b('forest')}" id="work" aria-labelledby="work-title">
   <div class="wrap">
@@ -527,14 +527,14 @@ function home() {
     </div>
   </div>
   <figure class="hero-photo">
-    <picture><source type="image/webp" srcset="/assets/img/photos/office-04-1000.webp 1000w, /assets/img/photos/office-04.webp 2000w" sizes="(max-width: 1080px) 100vw, 150vw"><img src="/assets/img/photos/office-04.jpg" srcset="/assets/img/photos/office-04-1000.jpg 1000w, /assets/img/photos/office-04.jpg 2000w" sizes="(max-width: 1080px) 100vw, 150vw" width="2000" height="1125" alt="A speaker addressing participants seated at tables with laptops in a meeting room" fetchpriority="high" decoding="async"></picture>
+    <picture><source media="(max-width: 1080px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><source type="image/webp" srcset="/assets/img/photos/office-04-1000.webp 1000w, /assets/img/photos/office-04.webp 2000w" sizes="150vw"><img src="/assets/img/photos/office-04.jpg" srcset="/assets/img/photos/office-04-1000.jpg 1000w, /assets/img/photos/office-04.jpg 2000w" sizes="150vw" width="2000" height="1125" alt="A speaker addressing participants seated at tables with laptops in a meeting room" fetchpriority="high" decoding="async"></picture>
   </figure>
   <figure class="hero-map">
     ${heroMapSvg()}
     <figcaption>Rwanda, Burundi, Uganda and Kenya</figcaption>
   </figure>
 </section>`;
-  const main = [hero, clients, practices, work, how, people,
+  const main = [hero, practices, clients, work, how, people,
     contactBand(b(), 'Have terms of reference? Send them to us and we will reply with questions or a proposal.')].join('\n\n');
   page({ file: 'index.html', path: '/', nav: 'home', main, preload: true,
     title: 'Evaluation and Research Consultancy, East Africa | REMO',

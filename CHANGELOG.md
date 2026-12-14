@@ -1,5 +1,10 @@
 # Changelog
 
+## Home page order, plain hero on phones and tablets
+
+- The home page now runs: hero, What we do, Clients and partners, then the rest as before, on every screen size.
+- On phones and tablets (1080 px wide and under) the hero has no photo: the text, buttons and map sit on plain green. The photo is not downloaded there either, so the page loads faster. On larger screens the hero is unchanged.
+
 ## New home hero photo
 
 - The home page hero now uses the photo of a speaker addressing a room of participants (office-04, 2000 by 1125 px). On wide screens the photo is drawn larger and anchored left, so the speaker stands just past the middle, clear of the heading, with the participants to the right. On tablets and phones it is zoomed in on the speaker and the front tables.
