@@ -1,5 +1,10 @@
 # Changelog
 
+## New home hero photo
+
+- The home page hero now uses the photo of a speaker addressing a room of participants (office-04, 2000 by 1125 px). On wide screens the photo is drawn larger and anchored left, so the speaker stands just past the middle, clear of the heading, with the participants to the right. On tablets and phones it is zoomed in on the speaker and the front tables.
+- The meeting room photo stays on the Services page.
+
 ## Partner logos
 
 - 42 client and partner logos, from the files REMO sent, now show on the Clients and partners page, on the home page and in the popups. Each is trimmed, fitted inside 600 by 300 px and saved as a small PNG, with a WebP copy where that is smaller. SVG files were turned into PNG, so nothing from them runs on the site.
