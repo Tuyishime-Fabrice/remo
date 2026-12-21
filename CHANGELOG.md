@@ -1,5 +1,11 @@
 # Changelog
 
+## Header images on project pages
+
+- Each of the 31 project pages now opens with a wide image of a place that fits the assignment, for example tea hills for the Kibeho-Munini resettlement studies and an irrigation canal for the Ndego baseline. The images were generated with Canva's image tool, show no people, and carry the caption "Illustration, not a photo from this assignment".
+- The image is also used as the preview when a project page is shared.
+- Alt text for each image is in `assets/data/project-images.json`. To replace an image with a real photo, save it over the four files in `assets/img/projects/` (1600 by 800 and 800 by 400, JPEG and WebP) and update the caption in `build/build.mjs`.
+
 ## Design refinement and motion
 
 - The contact form now sends with a real POST to the address in `FORM_ENDPOINT` (top of `assets/js/main.js`), including the terms of reference file. The button shows a spinner while it sends, a thank-you panel with a drawn tick replaces the form on success, and an inline message appears if sending fails. Fields that need attention shake once.

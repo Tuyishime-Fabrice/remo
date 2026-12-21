@@ -239,6 +239,11 @@ p{text-wrap:pretty}
 .photo--wide{margin-top:clamp(48px,6vw,72px)}
 .photo--wide img{aspect-ratio:16/10;object-fit:cover}
 @media (min-width:801px){.photo--wide img{aspect-ratio:3/1;object-position:50% 40%}}
+.case-image{margin-bottom:clamp(40px,5vw,64px)}
+.photo--case{position:relative}
+.photo--case img{aspect-ratio:16/10;object-fit:cover}
+@media (min-width:801px){.photo--case img{aspect-ratio:2/1}}
+.photo--case figcaption{position:absolute;right:12px;bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:var(--fs-xs);line-height:1.4}
 .more-wrap{margin:32px 0 0;text-align:center}
 .reg-collapsed .reg-row[data-more]{display:none}
 .more-wrap--left{margin-top:20px;text-align:left}

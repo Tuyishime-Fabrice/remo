@@ -102,6 +102,11 @@ const PRACTICES = [
 const PR_BY_SLUG = Object.fromEntries(PRACTICES.map((p) => [p.slug, p]));
 
 const PROJECTS = readJSON('assets/data/projects.json').projects;
+// Header images for case pages: assets/img/projects/<slug>.jpg and .webp at 1600 by 800 px, plus
+// <slug>-800 at 800 by 400 px. They are generated illustrations, not photos from the assignment, so
+// every one carries a caption saying so. The alt text for each lives in project-images.json; a
+// project without an entry there, or without the files, simply has no header image.
+const PROJECT_IMAGES = readJSON('assets/data/project-images.json').images;
 for (const p of PROJECTS) {
   p.practice = p.service;
   p.short = p.shortTitle || p.title;
@@ -254,6 +259,17 @@ function pageHero(crumbs, title, lead = null, extra = '') {
 }
 
 // A photo from assets/img/photos/: <name>.jpg and .webp at 1600 px, and <name>-800 at 800 px.
+function caseImage(slug) {
+  const alt = PROJECT_IMAGES[slug];
+  const base = `/assets/img/projects/${slug}`;
+  if (!alt || !existsSync(join(ROOT, base.slice(1) + '.jpg'))) return '';
+  const set = (ext) => `${base}-800.${ext} 800w, ${base}.${ext} 1600w`;
+  const sizes = '(max-width: 1280px) 100vw, 1240px';
+  return `<figure class="photo photo--case"><picture><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">` +
+    `<img src="${base}.jpg" srcset="${set('jpg')}" sizes="${sizes}" width="1600" height="800" alt="${e(alt)}" decoding="async"></picture>` +
+    `<figcaption>Illustration, not a photo from this assignment</figcaption></figure>`;
+}
+
 function photo(name, alt, sizes, cls = 'photo') {
   const set = (ext) => `/assets/img/photos/${name}-800.${ext} 800w, /assets/img/photos/${name}.${ext} 1600w`;
   return `<figure class="${cls}"><picture><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">` +
@@ -821,7 +837,9 @@ function projects() {
     others = [...others.filter((q) => q.practice === p.practice), ...others.filter((q) => q.practice !== p.practice)].slice(0, 4);
     const rel = register(others.map((q) => [`/projects/${q.slug}`, `<span class="kind">${e(q.type)}</span><h3>${e(q.title)}</h3>`,
       rowMeta(q), null, '']));
-    const body = `<section class="section ${b()}" aria-label="Assignment details">
+    const img = caseImage(p.slug);
+    const body = `<section class="section ${b()}" aria-label="Assignment details">${img ? `
+  <div class="wrap case-image">${img}</div>` : ''}
   <div class="wrap split">
     <aside class="split-head case-aside" aria-label="Facts">
       <dl class="fact-col">${dl}</dl>
@@ -835,6 +853,7 @@ function projects() {
 </section>`;
     const [t, desc] = caseMeta(p);
     page({ file: `projects/${p.slug}.html`, path: `/projects/${p.slug}`, nav: 'projects', title: t, desc,
+      ...(img ? { og: `/assets/img/projects/${p.slug}.jpg` } : {}),
       main: [hero, body, contactBand(b(), e(CTA[p.type] ?? 'Planning similar work? Send us the terms of reference and the deadline.'), 'Send terms of reference', `/contact?service=${pr.slug}`)].join('\n\n'),
       ld: [breadcrumbLd(crumbs)] });
   }
