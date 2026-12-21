@@ -55,7 +55,6 @@ const SITE = readJSON('assets/data/site.json');
 // The one email address every page shows: the footer, the contact bands, the Contact and Privacy pages
 // and the structured data all read EMAIL. It comes from "email" in assets/data/site.json (also editable
 // in the admin portal at /admin), so changing that one value changes it everywhere.
-// TODO: switch to info@remo.rw once that mailbox receives mail.
 const EMAIL = esc(strip(SITE.email));
 const PHONE = esc(strip(SITE.phone)).replaceAll(' ', '&nbsp;');
 const PHONE_HREF = 'tel:' + SITE.phone.replace(/[^0-9+]/g, '');

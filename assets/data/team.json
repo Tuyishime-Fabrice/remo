@@ -74,7 +74,7 @@
       "name": "Solomon Nsereko",
       "role": "Managing Partner",
       "group": "Leadership",
-      "portrait": null,
+      "portrait": "/assets/img/team/solomon-nsereko-j61bz.jpg",
       "location": null,
       "yearsExperience": null,
       "expertise": [],
@@ -86,7 +86,7 @@
       "selectedAssignments": [],
       "linkedin": null,
       "cv": null,
-      "consentToPublish": false
+      "consentToPublish": true
     },
     {
       "id": "david-muganwa",
@@ -112,7 +112,7 @@
       "name": "Zainab Musoni",
       "role": "Senior Associate",
       "group": "Leadership",
-      "portrait": null,
+      "portrait": "/assets/img/team/zainab-musoni-de29e.jpg",
       "location": null,
       "yearsExperience": null,
       "expertise": [],
@@ -124,14 +124,14 @@
       "selectedAssignments": [],
       "linkedin": null,
       "cv": null,
-      "consentToPublish": false
+      "consentToPublish": true
     },
     {
       "id": "fiona-gatere",
       "name": "Fiona Gatere",
       "role": "Associate Consultant",
       "group": "Associate consultants",
-      "portrait": null,
+      "portrait": "/assets/img/team/fiona-gatere-q67ng.jpg",
       "location": null,
       "yearsExperience": null,
       "expertise": [],
@@ -143,7 +143,7 @@
       "selectedAssignments": [],
       "linkedin": null,
       "cv": null,
-      "consentToPublish": false
+      "consentToPublish": true
     },
     {
       "id": "meghan-charkowitz",
@@ -169,7 +169,7 @@
       "name": "Nthati Rose Lesaoana",
       "role": "Associate Consultant",
       "group": "Associate consultants",
-      "portrait": null,
+      "portrait": "/assets/img/team/nthati-rose-lesaoana-opidm.jpg",
       "location": null,
       "yearsExperience": 10,
       "expertise": [
@@ -212,7 +212,7 @@
       "name": "Benon Karara",
       "role": "Associate Consultant",
       "group": "Associate consultants",
-      "portrait": "/assets/img/team/benon-karara-zazjp.jpg",
+      "portrait": "/assets/img/team/benon-karara-6rlel.jpg",
       "location": "Kigali, Rwanda",
       "yearsExperience": 6,
       "expertise": [],
