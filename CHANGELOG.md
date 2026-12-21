@@ -1,5 +1,11 @@
 # Changelog
 
+## Project cards with photos, and the Projects page scrolls again
+
+- Fixed: on screens wider than 720 px the Projects page could not be scrolled. A rule meant to stop the page scrolling behind an open popup also caught the filter panel, which sits open in the page on those screens. The rule now applies only while a popup (menu, partner, profile or the phone filter sheet) is actually open.
+- The featured project cards on Home and Projects now show the project's image behind the green, with the country map still on top.
+- Projects lists all 31 assignments as cards in the same style, two to a row on wide screens and one on phones and tablets. The Service and Country filters work on the cards as they did on the list, and the "Show all" button is no longer needed.
+
 ## Header images on project pages
 
 - Each of the 31 project pages now opens with a wide image of a place that fits the assignment, for example tea hills for the Kibeho-Munini resettlement studies and an irrigation canal for the Ndego baseline. The images were generated with Canva's image tool, show no people, and carry the caption "Illustration, not a photo from this assignment".

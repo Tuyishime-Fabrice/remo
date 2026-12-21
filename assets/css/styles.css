@@ -183,6 +183,13 @@ p{text-wrap:pretty}
 .case dd{color:#fff}
 .case-map{position:absolute;right:0;bottom:0;width:44%;z-index:-1;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
 .case--feature .case-map{width:58%}
+.case-photo{position:absolute;inset:0;z-index:-3;border-radius:inherit;overflow:hidden;background:var(--forest-950)}
+.case-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.case-photo::after{content:"";position:absolute;inset:0;background:var(--case-overlay)}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.case-cell{display:flex}
+.case-cell>.case{flex:1}
+.case-cell.is-filtered{display:none}
 .title-link{background:linear-gradient(var(--lime),var(--lime)) 0 100%/0 2px no-repeat;transition:background-size var(--t-ui) var(--ease)}
 .case:hover .title-link,.case:focus-visible .title-link{background-size:100% 2px}
 
@@ -453,7 +460,7 @@ dialog{padding:0;border:0;color:var(--ink);background:#fff;max-width:none;max-he
   .case-aside .fact-col>div:last-child:nth-child(odd){grid-column:1/-1}
   .case-aside .fact-col dd{font-size:var(--fs-small);line-height:1.4}
   .case-aside .map-card{display:none}
-  .mosaic,.case-row,.case-row--one{grid-template-columns:1fr}
+  .mosaic,.case-row,.case-row--one,.case-grid{grid-template-columns:1fr}
   .case--feature{min-height:420px}
   .case h2,.case h3,.case dl{max-width:none}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
@@ -578,6 +585,8 @@ dialog{padding:0;border:0;color:var(--ink);background:#fff;max-width:none;max-he
 .svc-card:hover::after,.case:hover::after{opacity:1}
 .case .case-map{transition:transform 900ms var(--ease-out)}
 .case:hover .case-map{transform:scale(1.03)}
+.case-photo img{transition:transform 900ms var(--ease-out)}
+.case:hover .case-photo img{transform:scale(1.03)}
 .reg-title,.reg-desc{transition:transform var(--t-ui) var(--ease)}
 .reg-row>a:hover .reg-title,.reg-row>a:hover .reg-desc{transform:translateX(12px)}
 .portrait::after{transition:transform var(--t-ui) var(--ease)}

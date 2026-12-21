@@ -10,6 +10,7 @@
   /* Colour */
   --forest-950:#063A15;   /* footer, tiles on forest, map card */
   --forest-900:#094D1C;   /* hero field, selected work band: the deep green of the old remo.rw */
+  --case-overlay:linear-gradient(90deg,rgba(6,58,21,.94) 0%,rgba(6,58,21,.84) 48%,rgba(6,58,21,.62) 100%); /* green over project card photos */
   --green:#0B4E1A;        /* REMO brand green: links, small headings, active states */
   --green-700:#006C48;    /* the old remo.rw icon green: category labels, section labels, icons (6.5:1 on white) */
   --lime:#88CD2C;         /* primary button (dark text), lit countries, focus on dark */
@@ -76,7 +77,7 @@
 ::view-transition-old(root),::view-transition-new(root){animation-duration:240ms}
 
 html{scrollbar-gutter:stable}
-html:has(dialog[open]){overflow:hidden}
+html:has(dialog:modal){overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important;scroll-behavior:auto!important}

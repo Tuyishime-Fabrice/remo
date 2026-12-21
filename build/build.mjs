@@ -347,17 +347,28 @@ function mapImg(name, alt = '', cls = 'map') {
 // Tiles show three short facts; the case page has the rest.
 const TILE_FACTS = [['client', 'Client'], ['country', 'Country'], ['year', 'Period']];
 
+// The project's header image as a card background, behind the green overlay and the map. It is
+// decorative here (the card's text names the project), so the alt text is empty.
+function casePhoto(slug, sizes) {
+  const base = `/assets/img/projects/${slug}`;
+  if (!PROJECT_IMAGES[slug] || !existsSync(join(ROOT, base.slice(1) + '.jpg'))) return '';
+  const set = (ext) => `${base}-800.${ext} 800w, ${base}.${ext} 1600w`;
+  return `<span class="case-photo"><picture><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">` +
+    `<img src="${base}-800.jpg" srcset="${set('jpg')}" sizes="${sizes}" width="800" height="400" alt="" loading="lazy" decoding="async"></picture></span>`;
+}
+
 function caseTile(p, feature = false, level = 3) {
   const facts = TILE_FACTS.filter(([key]) => p[key]).map(([key, label]) => [label, p[key]]);
   let dl = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('');
   dl = dl ? `<dl>${dl}</dl>` : '';
   const mp = p.map ? `<span class="case-map">${mapImg(p.map)}</span>` : '';
-  const cls = feature ? 'case case--feature' : 'case';
+  const photo = casePhoto(p.slug, feature ? '(max-width: 1080px) 100vw, 720px' : '(max-width: 1080px) 100vw, 620px');
+  const cls = (feature ? 'case case--feature' : 'case') + (photo ? ' case--photo' : '');
   // "Baseline, quarterly monitoring, mid-term and end-term evaluations" becomes three short facts.
   const parts = feature && p.method ? p.method.split(/,\s*/).map(strip).filter(Boolean) : [];
   const method = parts.length ? '<ul class="case-method">' + parts.map((m) => `<li>${e(cap(m))}</li>`).join('') + '</ul>' : '';
   return `<a class="${cls}" href="/projects/${p.slug}"><div class="case-top"><span class="kind">${e(p.type)}</span>` +
-    `<h${level}><span class="title-link">${e(p.title)}</span></h${level}>${method}</div>${dl}${mp}</a>`;
+    `<h${level}><span class="title-link">${e(p.title)}</span></h${level}>${method}</div>${dl}${photo}${mp}</a>`;
 }
 
 function mosaic(projects, level = 3) {
@@ -791,11 +802,8 @@ function projects() {
       `<button type="button" data-value="${slugify(v)}" aria-pressed="false">${e(v)} <span class="n">${n}</span></button>`).join('');
     groups.push(`<div class="filter-group" role="group" aria-labelledby="f-${key}" data-filter="${key}"><span class="filter-label" id="f-${key}">${label}</span>${btns}</div>`);
   }
-  const FIRST = 8;
-  const rows = PROJECTS.map((p, i) => {
-    const attrs = ` data-service="${slugify(practiceTitle(p))}" data-country="${slugify(p.country || '')}"${i >= FIRST ? ' data-more' : ''}`;
-    return [`/projects/${p.slug}`, `<span class="kind">${e(p.type)}</span><h3>${e(p.title)}</h3>`, rowMeta(p), null, attrs];
-  });
+  const cards = PROJECTS.map((p) =>
+    `<li class="case-cell" data-service="${slugify(practiceTitle(p))}" data-country="${slugify(p.country || '')}">${caseTile(p)}</li>`).join('');
   const reg = `<section class="section ${b()}" id="all" aria-labelledby="all-title">
   <div class="wrap">
     <div class="sec-head"><div><h2 class="sec-title" id="all-title">All assignments</h2></div></div>
@@ -808,8 +816,7 @@ function projects() {
       </dialog>
       <p class="filter-status" role="status" aria-live="polite"></p>
     </div>
-    <div id="assignments">${register(rows, 'assignment-list')}</div>
-    ${PROJECTS.length > FIRST ? `<p class="more-wrap" data-more-for="#assignment-list" hidden><button type="button" class="btn btn--line more-btn" aria-controls="assignment-list" aria-expanded="false" data-label-more="Show all ${PROJECTS.length} assignments" data-label-less="Show fewer assignments">Show all ${PROJECTS.length} assignments</button></p>` : ''}
+    <div id="assignments"><ul class="case-grid" id="assignment-list">${cards}</ul></div>
   </div>
 </section>`;
   const main = [hero, featured, reg, contactBand(b(), 'Planning a similar study? Send us your terms of reference and the deadline.', 'Send terms of reference')].join('\n\n');

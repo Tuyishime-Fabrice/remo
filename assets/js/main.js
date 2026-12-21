@@ -121,7 +121,7 @@ var FORM_ENDPOINT = "";
     if (!list) return;
     var reg = list.querySelector(".register[id]");
     var more = reg ? moreSync["#" + reg.id] : null;
-    var items = Array.prototype.slice.call(list.querySelectorAll(".reg-row, .partner-cat"));
+    var items = Array.prototype.slice.call(list.querySelectorAll(".reg-row, .partner-cat, .case-cell"));
     var status = $(".filter-status", box);
     var countBadge = $(".filter-count", box);
     var state = {};
@@ -695,7 +695,7 @@ var FORM_ENDPOINT = "";
        up to six; the rest come in with the sixth. */
     var reveal = document.querySelectorAll(
       "main .sec-head, main .split-head, .svc-cards > li, .mosaic .case, .case-row > .case, " +
-      ".register > .reg-row, .people > li, .steps, .contact-band h2, .logo-grid--home, .partner-cat, .form-card");
+      ".register > .reg-row, .case-grid > .case-cell, .people > li, .steps, .contact-band h2, .logo-grid--home, .partner-cat, .form-card");
     if (!reduceMotion && canObserve) {
       forEach(reveal, function (el) { el.classList.add("reveal"); });
       var revealIo = new IntersectionObserver(function (entries) {
